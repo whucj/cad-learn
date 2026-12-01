@@ -1,0 +1,54 @@
+[
+ {
+  "id": "e731bbf6ab3d",
+  "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+  "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Chris Alexiuk",
+  "published": "2026-11-30T17:00:00.000Z",
+  "fetched": "2026-12-01T02:58:38.922119Z",
+  "snippet": "Train Nemotron 3.5 Super VL on a browser workflow with NeMo Gym and NeMo RL, then measure where its behavior changes Computer-use agents must understand what is...",
+  "ai": {
+   "summary": "NVIDIA 教程介绍如何用 NeMo Gym 与 NeMo RL 对 Nemotron 3.5 Super VL 多模态模型做强化学习后训练，使其成为能操作浏览器界面的 computer-use agent。方法是将客服工单流程封装成可验证奖励的环境，用 GRPO 收集多步 rollout 并更新模型。在 support-workflow-v1 数据集上，20 个留出任务的成功率从 50% 提升到 85%，原先失败的 7 个任务全部成功且无回退。文章属于 AI agent 训练教程，与 CAD 几何内核和 GPU 渲染无关。",
+   "points": [
+    "用 NeMo Gym 搭建可重置、可打分的浏览器工单环境，NeMo RL 以 GRPO 做多步 rollout 训练。",
+    "留出任务成功率由 50% 升至 85%，7 个原失败任务转成功、无性能回退。",
+    "对比 rollout 显示定制模型能正确设置 Urgent 优先级并通过 verifier。",
+    "内容为多模态 agent 后训练流程，不涉及几何建模或图形渲染技术。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "c0a0483bbbab",
+  "url": "https://arxiv.org/abs/2611.38391",
+  "title": "SHrank: A Memory-Efficient Optimizer for Spherical Harmonics in 3D Gaussian Splatting",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Rahul Goel",
+  "published": "2026-11-28T00:29:46.000Z",
+  "fetched": "2026-12-01T02:58:45.354112Z",
+  "snippet": "We propose a memory-efficient optimizer for training 3D Gaussian Splatting that preserves the underlying scene representation and reconstruction quality. We target the memory overhead of Adam when optimizing Spherical Harmonics, which account for a substantial fraction of training memory. By droppin…",
+  "ai": {
+   "summary": "该文针对 3D Gaussian Splatting 训练中优化 Spherical Harmonics 时 Adam 优化器内存开销大的问题，提出 SHrank：去掉一阶动量、在单个 Gaussian 内池化二阶动量，并利用梯度的低秩结构，在保持场景表示与重建质量不变的前提下大幅降低显存占用。标准基准上静态内存降低 3.3×、峰值内存降低 1.7×（大规模下 2.5×），训练速度提升 2.5×，同一 GPU 可容纳 2.5× 更多 primitives。该优化器可直接替换 Adam，并兼容 CPU offload 与多 GPU 训练。",
+   "points": [
+    "针对 Spherical Harmonics 优化中的 Adam 内存开销，去掉一阶动量并池化二阶动量，利用梯度低秩结构压缩优化器状态。",
+    "静态内存降低 3.3×、峰值内存降低 1.7–2.5×，大规模训练速度提升 2.5×，质量与 Adam 持平。",
+    "同卡可容纳 2.5× 更多 primitives，CPU offload 下 PCIe 流量降 3.7×、CPU RAM 降 2.6×，多 GPU 每卡内存降 1.7×。",
+    "作为 drop-in 替换可集成到现有训练系统，属于 3DGS 训练效率优化而非几何内核或 CAD 渲染主题。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "性能优化",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ }
+]

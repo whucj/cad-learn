@@ -7,6 +7,13 @@
    "cacheMissTokens": 214703,
    "outputTokens": 74247,
    "costUsd": 0.0785
+  },
+  "2026-12": {
+   "calls": 2,
+   "cacheHitTokens": 768,
+   "cacheMissTokens": 2083,
+   "outputTokens": 586,
+   "costUsd": 0.0013
   }
  }
 }
