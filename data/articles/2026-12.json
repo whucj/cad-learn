@@ -1109,7 +1109,22 @@
   "author": "Tyler H. Chang",
   "published": "2026-11-28T23:23:41.000Z",
   "fetched": "2026-12-01T08:38:19.843834Z",
-  "snippet": "The Delaunay graph is a $d$-dimensional spatial network, induced by connecting pairs of spatially-oriented nodes that share an edge in their Delaunay triangulation. Current state-of-the-art software for computing the Delaunay graph in arbitrary dimensions requires computation of the entire $d$-dimen…"
+  "snippet": "The Delaunay graph is a $d$-dimensional spatial network, induced by connecting pairs of spatially-oriented nodes that share an edge in their Delaunay triangulation. Current state-of-the-art software for computing the Delaunay graph in arbitrary dimensions requires computation of the entire $d$-dimen…",
+  "ai": {
+   "summary": "本文研究高维 Delaunay 图的计算问题。Delaunay 图由 Delaunay 三角剖分中共享边的节点对连接而成；现有最先进软件在任意维度下都需要先计算完整的 d 维 Delaunay 三角剖分。文章提出一种无需构造整个三角剖分即可直接得到 Delaunay 图的方法，从而降低高维下的计算开销。该工作属于计算几何理论方向，与 CAD 几何内核中的网格生成和几何鲁棒性有间接关联。",
+   "points": [
+    "Delaunay 图定义为 Delaunay 三角剖分中共享边的节点对构成的 d 维空间网络",
+    "现有方法需先计算完整的高维 Delaunay 三角剖分，代价高昂",
+    "文章给出直接计算 Delaunay 图、绕开完整剖分的思路",
+    "属于计算几何理论，对网格生成与高维几何处理有参考价值"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
  },
  {
   "id": "f028c842839a",
@@ -1120,7 +1135,21 @@
   "author": "Miaowei Wang",
   "published": "2026-11-28T22:06:59.000Z",
   "fetched": "2026-12-01T08:38:26.720506Z",
-  "snippet": "4D novel view synthesis (NVS) methods require many input frames to faithfully reconstruct long, complex, and dynamic scenes. However, current Transformer-based methods are bottlenecked by the quadratic scaling of softmax attention. Test-time training (TTT) attempts to address this limitation by comp…"
+  "snippet": "4D novel view synthesis (NVS) methods require many input frames to faithfully reconstruct long, complex, and dynamic scenes. However, current Transformer-based methods are bottlenecked by the quadratic scaling of softmax attention. Test-time training (TTT) attempts to address this limitation by comp…",
+  "ai": {
+   "summary": "该论文针对 4D 新视角合成（动态场景重建）中输入帧多、Transformer 注意力二次复杂度瓶颈的问题，提出一种基于 test-time training（TTT）的求解器，在测试时对模型进行适配以处理长序列动态场景，并引入不确定性感知机制提升重建可靠性。核心在于用 TTT 替代 softmax 注意力的二次缩放，从而支持更多输入帧和更长的动态序列。属于神经渲染/动态场景重建方向，与 CAD 几何内核及 GPU 驱动 CAD 渲染无直接关系。",
+   "points": [
+    "面向 4D 动态场景的新视角合成，解决长序列输入下 Transformer 注意力二次复杂度瓶颈。",
+    "采用 test-time training 在测试阶段适配模型，以处理更多输入帧和复杂动态。",
+    "引入不确定性感知，提升重建结果的可靠性。",
+    "属于神经渲染/动态重建方向，与 B-Rep、NURBS、GPU 剔除等核心主题无关。"
+   ],
+   "tags": [
+    "神经渲染"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
  },
  {
   "id": "d7b8c5c661df",
@@ -1131,7 +1160,21 @@
   "author": "Oleg R. Musin",
   "published": "2026-11-28T22:01:26.000Z",
   "fetched": "2026-12-01T08:38:19.843834Z",
-  "snippet": "We study binary trees in which each cut bisects every class of a finite training sample. Each leaf therefore retains the original class proportions. A new observation is classified by a single local network, using its coordinates within the leaf. We give conditions for strict polynomial bisection an…"
+  "snippet": "We study binary trees in which each cut bisects every class of a finite training sample. Each leaf therefore retains the original class proportions. A new observation is classified by a single local network, using its coordinates within the leaf. We give conditions for strict polynomial bisection an…",
+  "ai": {
+   "summary": "该论文研究一种用于分类的平衡切树：每个内部节点的切分都使训练样本中每个类别的数量被二分，因此每个叶子节点保持原始类别比例；新样本落入某叶子后，由该叶子上的局部神经网络根据其叶内坐标进行分类。作者给出了严格多项式二分（strict polynomial bisection）成立的条件，属于计算几何与机器学习交叉的理论工作。",
+   "points": [
+    "提出按类别比例平衡的二叉切树，每个叶子保持训练样本的原始类别分布。",
+    "分类时只使用叶子内的局部神经网络，输入为样本在叶子内的坐标。",
+    "给出严格多项式二分成立的条件与理论分析。",
+    "与 CAD 几何内核、GPU 渲染均无直接关系。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
  },
  {
   "id": "a48f122a627a",
@@ -1142,7 +1185,20 @@
   "author": "Yannick Bosch",
   "published": "2026-11-28T13:21:25.000Z",
   "fetched": "2026-12-01T08:38:19.843834Z",
-  "snippet": "Map matching is a fundamental task in trajectory analysis. The input is an embedded graph with travel time costs, and a trajectory in the form of a spatio-temporal measurement sequence recorded by an entity moving in this graph. The goal is to associate each measurement with a location in the graph …"
+  "snippet": "Map matching is a fundamental task in trajectory analysis. The input is an embedded graph with travel time costs, and a trajectory in the form of a spatio-temporal measurement sequence recorded by an entity moving in this graph. The goal is to associate each measurement with a location in the graph …",
+  "ai": {
+   "summary": "该论文研究带旅行时间约束的连续地图匹配问题：输入是带时间代价的嵌入图与时空测量序列，目标是把每个测量点关联到图上的位置。方法属于轨迹分析与计算几何范畴，与 CAD 几何内核或 GPU 渲染无直接关系。",
+   "points": [
+    "问题定义：在带旅行时间代价的嵌入图上做连续地图匹配",
+    "输入为时空测量序列，输出为每个测量点在图上的对应位置",
+    "属于轨迹分析/计算几何方向，不涉及 B-Rep、NURBS 或渲染管线"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
  },
  {
   "id": "f55d6e9c0473",
@@ -1153,7 +1209,22 @@
   "author": "Lynn Delcon",
   "published": "2026-11-28T11:08:14.000Z",
   "fetched": "2026-12-01T08:38:19.843834Z",
-  "snippet": "We introduce a cone-based local geometric statistic for characterizing the angular configuration of candidate boundary points in high-dimensional point clouds and investigate its impact on cosine-similarity-based metrics when reducing embedding dimensions. Our boundary score, between 0 and 1, measur…"
+  "snippet": "We introduce a cone-based local geometric statistic for characterizing the angular configuration of candidate boundary points in high-dimensional point clouds and investigate its impact on cosine-similarity-based metrics when reducing embedding dimensions. Our boundary score, between 0 and 1, measur…",
+  "ai": {
+   "summary": "本文提出一种基于锥体的局部几何统计量，用于刻画高维点云中候选边界点的角度构型，并研究降维对余弦相似度度量的影响。边界分数取值在 0 到 1 之间，用于衡量局部形态特征。该工作属于高维点云与计算几何分析范畴，与 CAD 几何内核和 GPU 渲染的核心主题关联较弱。",
+   "points": [
+    "提出基于锥体的局部几何统计量，刻画高维点云边界点的角度分布",
+    "定义 0–1 的边界分数以量化局部形态",
+    "分析降维对余弦相似度度量的影响",
+    "面向高维点云分析，未涉及 B-Rep、曲面或渲染管线"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
  },
  {
   "id": "04d283c67325",
@@ -1164,7 +1235,21 @@
   "author": "Maike Buchin",
   "published": "2026-11-28T10:00:59.000Z",
   "fetched": "2026-12-01T08:38:19.843834Z",
-  "snippet": "We introduce discrete and continuous Fréchet distances for partially ordered point sets. Each linear extension of a partial order defines one possible polygonal curve, and the distance between two input posets is the minimum Fréchet distance over all such curves. This includes the classical Fréchet …"
+  "snippet": "We introduce discrete and continuous Fréchet distances for partially ordered point sets. Each linear extension of a partial order defines one possible polygonal curve, and the distance between two input posets is the minimum Fréchet distance over all such curves. This includes the classical Fréchet …",
+  "ai": {
+   "summary": "本文把经典的 Fréchet 距离推广到偏序点集：每个偏序的线性扩展对应一条折线，两个偏序点集之间的距离定义为所有可行折线组合上的最小 Fréchet 距离。作者给出了离散与连续两种定义，并讨论了与经典 Fréchet 距离的关系及计算性质。该工作属于计算几何中的曲线相似性度量理论，与 CAD 几何内核和 GPU 渲染均无直接关联。",
+   "points": [
+    "提出偏序点集的离散与连续 Fréchet 距离定义",
+    "以线性扩展枚举所有可能折线并取最小距离",
+    "推广了经典 Fréchet 距离框架",
+    "属于计算几何理论，未涉及 B-Rep、曲面或渲染"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
  },
  {
   "id": "c0a0483bbbab",
