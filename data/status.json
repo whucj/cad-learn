@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T11:59:09.754624Z",
+ "generatedAt": "2026-12-01T22:57:48.310459Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -14,16 +14,14 @@
   {
    "name": "arXiv cs.CG 计算几何",
    "topic": "geometry",
-   "ok": true,
-   "items": 30,
-   "added": 0
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "arXiv NURBS / B-Rep",
    "topic": "geometry",
-   "ok": true,
-   "items": 30,
-   "added": 0
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "OCCT Releases",
@@ -44,7 +42,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "Manifold Releases",
@@ -63,9 +61,8 @@
   {
    "name": "arXiv cs.GR 图形学",
    "topic": "rendering",
-   "ok": true,
-   "items": 30,
-   "added": 0
+   "ok": false,
+   "error": "HTTP 403"
   },
   {
    "name": "Graphics Programming Weekly",
@@ -100,7 +97,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 0
+   "added": 5
   },
   {
    "name": "AMD GPUOpen",
