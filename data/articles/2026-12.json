@@ -1,5 +1,31 @@
 [
  {
+  "id": "b841d6414f90",
+  "url": "https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/",
+  "title": "Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Shane Caldwell",
+  "published": "2026-12-02T15:10:00.000Z",
+  "fetched": "2026-12-02T15:13:54.907639Z",
+  "snippet": "Designed for low-latency AI inference, the language processing units (LPUs) within NVIDIA Groq 3 LPX offer a new approach to quantum error correction decoding....",
+  "ai": {
+   "summary": "NVIDIA 介绍 Groq 3 LPX 机架系统（256 个 LPU）用于量子纠错（QEC）实时解码。LPU 采用全片上 SRAM、无乱序执行、编译期固定时钟级调度，使程序执行时间可预测，适合 belief propagation、union-find 等数据流固定的解码算法。在 surface code 与 gross code 上，TCBP+UF 与 Relay-BP 解码器的逻辑错误率与 CPU/GPU/FPGA 相当或更优，延迟比 CPU PyMatching 低一个数量级以上，比 GPU Relay-BP 低两个数量级。",
+   "points": [
+    "LPU 采用扁平片上 SRAM 与编译期固定调度，实现微秒级确定性推理延迟。",
+    "单 tray 16 个 LPU 全互连，整机架 256 个 LPU 通过铜背板组成低直径网络。",
+    "belief propagation、union-find 等固定数据流解码算法适合映射到 LPU，分支密集的 blossom 算法不适合。",
+    "在 surface/gross code 上解码延迟显著优于 CPU、GPU 与 FPGA 方案。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
   "id": "8d8cb1a77023",
   "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.12.02",
   "title": "FreeCAD Development Build weekly-2026.12.02",
@@ -131,6 +157,157 @@
   }
  },
  {
+  "id": "2a1942fd413e",
+  "url": "https://arxiv.org/abs/2612.02373",
+  "title": "Cognitive Map as Reference Path Measure: The Hippocampus as a Schrödinger Bridge Sampler",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Yuhang He",
+  "published": "2026-12-01T18:26:41.000Z",
+  "fetched": "2026-12-02T15:13:57.938162Z",
+  "snippet": "A cognitive map enables animals to recall past journeys, plan future routes, and imagine unexperienced paths. How a single neural circuit generates such diverse sequential experiences from learned knowledge remains a fundamental open question. We propose that a cognitive map defines a reference path…",
+  "ai": {
+   "summary": "该论文提出海马体认知地图可视为序列空间上的参考路径测度，并将目标导向的情节生成建模为端点约束下的 Schrödinger bridge 问题。模型用循环松弛计算 continuation field、树突增益调制集合转换、抑制竞争控制事件完成，离线 replay 提供内部端点期望以校准边界表示。在网络仿真与大规模海马电生理记录（HC-3、HC-11、DANDI 000978）上，模型恢复了精确路径律、可复用时间结构，并预测了边界条件下的完整事件轨迹与时长。该工作统一了吸引子动力学与条件生成建模，为记忆提取、前瞻规划与离线巩固提供共同计算基础。",
+   "points": [
+    "将认知地图形式化为序列空间上的参考路径测度，用 Schrödinger bridge 在端点约束下生成目标导向情节。",
+    "用海马回路动力学实现该计算：循环松弛算 continuation field，树突增益调制状态转换，抑制竞争控制事件完成。",
+    "离线 replay 提供内部端点期望，对边界表示进行对比校准，解释经验依赖的睡眠 replay 变化。",
+    "在仿真与多组电生理数据上恢复精确路径律并预测完整事件轨迹与时长。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "4875a18b595f",
+  "url": "https://arxiv.org/abs/2612.02301",
+  "title": "Approximating the Geometric Graph Distance: A Metric Relaxation, an Approximation Scheme, and Hardness",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Vitaliy Kurlin",
+  "published": "2026-12-01T17:45:16.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "The geometric graph distance (GGD) compares graphs embedded in a Euclidean space--molecules, road networks, line drawings--by matching their vertices and charging vertex displacements and changes of edge length. It is a metric on graphs without isolated vertices, and it is NP-hard to compute. We sho…",
+  "ai": {
+   "summary": "本文研究嵌入欧氏空间的图之间的几何图距离（GGD）的近似计算问题。GGD 通过匹配顶点并惩罚顶点位移和边长变化来比较图，是 NP 难问题。作者提出一种松弛匹配（每条边独立选择伙伴）并强制单射性，得到一个多项式时间可计算的度量，其与 GGD 的近似比依赖于最长边与最小顶点间距之比 L/s 以及最大度 Δ。该近似在 O(Δn log n) 时间内达到 O(Δ(1+C_E/C_V)L/s) 因子，并证明在 L/s 有界时存在 EPTAS，但 L/s=2 时已 NP 难且无 FPTAS，L/s 多项式增长时 APX 难。实验表明松弛度量在分子和字母绘图上与精确距离的中位比值为 1.1–2.3，并在四个基准上接近最优。",
+   "points": [
+    "提出一种松弛匹配的度量，多项式时间可计算，与 GGD 的近似比依赖于 L/s 和最大度 Δ。",
+    "证明在 L/s 有界时 GGD 存在 EPTAS，但 L/s=2 时已 NP 难且无 FPTAS，L/s 多项式增长时 APX 难。",
+    "近似算法复杂度为 O(Δn log n)（固定维度），且线性依赖于 L/s 是必要的。",
+    "实验显示松弛度量在分子和字母绘图上与精确距离的中位比值为 1.1–2.3，在四个基准上接近最优。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "c410a822a8f6",
+  "url": "https://arxiv.org/abs/2612.02255",
+  "title": "Realizing the worst-case complexity for barcode reduction of Vietoris-Rips filtrations",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Barbara Giunti",
+  "published": "2026-12-01T17:21:35.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "We present the first (to the best of our knowledge) Vietoris--Rips filtrations realizing the worst-case complexity for the barcode reduction (in dimension 1). Previous constructions were restricted to truncated Vietoris--Rips filtrations, or clique filtrations that were not geometrically realized as…",
+  "ai": {
+   "summary": "本文研究 Vietoris–Rips 过滤（VR filtration）在持久同调条码归约中的最坏情况复杂度问题。此前的最坏情况构造要么只针对截断的 VR 过滤，要么基于无法几何实现的 clique 过滤，要么边与三角形数量仅为线性。作者给出两种构造：一种实现边界矩阵（boundary matrix）的最坏情况，另一种实现余边界矩阵（coboundary matrix）的最坏情况，并证明随着顶点数增长，随机得到最坏情况构造的概率趋于零。该结果属于计算拓扑与持久同调的理论分析，与 CAD 几何内核或 GPU 渲染无直接关联。",
+   "points": [
+    "首次给出真正几何实现的 Vietoris–Rips 过滤，使一维条码归约达到最坏情况复杂度。",
+    "分别针对边界矩阵与余边界矩阵给出两种构造。",
+    "证明随机情形下出现最坏情况构造的概率随顶点数增长趋于零。",
+    "属于计算几何/拓扑理论，不涉及 B-Rep、曲面求交或渲染管线。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "2add54b96423",
+  "url": "https://arxiv.org/abs/2612.02179",
+  "title": "LiRA-Bench: Fine-Grained Evaluation of Lighting Robustness and Augmentation for Robotic Manipulation",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Jinghao Sun",
+  "published": "2026-12-01T16:35:45.000Z",
+  "fetched": "2026-12-02T15:14:01.154030Z",
+  "snippet": "Existing robotic manipulation benchmarks typically treat illumination as a coarse distribution shift, obscuring factor-specific failures and the targeted benefits of training-time lighting augmentation. We introduce LiRA-Bench, a fine-grained benchmark for illumination robustness in robotic manipula…",
+  "ai": {
+   "summary": "LiRA-Bench 针对机器人操作策略在光照变化下的鲁棒性问题，指出现有 benchmark 把光照当作粗粒度分布偏移，掩盖了具体光照因素导致的失败。它构建了细粒度评测：7 个任务、31 个单因素外观维度、9 种复合光照条件、3 个严重等级，并用两阶段协议分别评测策略对光照变化的鲁棒性和在同等训练预算下光照数据增强带来的成功率增益。实验发现阴影、高光、光照方向等空间光照结构变化比全局亮度变化造成更大性能退化，颜色敏感度依赖任务语义，增强收益也因因素和任务而异；粗粒度聚合分数会掩盖严重的单因素失败。",
+   "points": [
+    "提出细粒度光照鲁棒性 benchmark，覆盖 31 个单因素外观维度与 9 种复合光照条件。",
+    "两阶段协议分别度量策略鲁棒性与训练时光照增强在同等预算下的成功率增益。",
+    "空间光照结构（阴影、高光、方向）比全局亮度更易导致操作失败。",
+    "粗粒度光照评分会掩盖因素级严重失败与局部增强收益。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "bb5f40b44cd9",
+  "url": "https://arxiv.org/abs/2612.01989",
+  "title": "Rectangulations in any Dimension: Geometry and Combinatorics",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Jean Cardinal",
+  "published": "2026-12-01T15:05:02.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "Rectangulations, defined as tilings of an axis-aligned rectangle by smaller rectangles, are well-studied geometric objects finding applications, among others, to integrated circuit design. Combinatorial equivalence classes of rectangulations exhibit rich structures involving algebraic, analytic, ord…",
+  "ai": {
+   "summary": "该论文研究任意维度 d 的矩形剖分（d-rectangulations），即用更小的轴对齐盒子剖分 d 维盒子，并限制为泛型情形（无点属于超过 d+1 个盒子）。作者证明这类泛型 d-rectangulations 恰好等价于 Bonichon 等人最近定义的泛型 d-floorplans，并给出核心结论：所有 d-rectangulations 都可由二维矩形剖分通过“加厚”（thickening）和“替换”（substitution）两种基本操作构造。基于此，作者得到弱等价类的生成函数表达式及计数系数的渐近估计（d=2,3 时指数 α=4，d≥4 时 α=3/2），并证明面积普适性以及可嵌入一般位置点集的几何表示。",
+   "points": [
+    "证明泛型 d-rectangulations 与泛型 d-floorplans 等价，统一了高维矩形剖分的组合定义。",
+    "提出加厚与替换两种基本操作，证明所有 d-rectangulations 均可由二维矩形剖分构造。",
+    "导出弱等价类的生成函数及计数渐近式，指数 α 在 d=2,3 时为 4，d≥4 时为 3/2。",
+    "证明弱等价类中存在实现任意预设面积的唯一代表（面积普适性），以及容纳一般位置点集的代表。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "74f4e57e74af",
+  "url": "https://arxiv.org/abs/2612.01955",
+  "title": "When to End, Which to Invoke Next: Transition-Aware Tokenized Procedural Memory for LLMs",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Ruochen Cui",
+  "published": "2026-12-01T14:48:11.000Z",
+  "fetched": "2026-12-02T15:13:57.938162Z",
+  "snippet": "One-Token Procedural Memory TokMem has recently emerged as a parameter-efficient paradigm for storing and reusing task-solving procedures in large language models (LLMs), where each procedure is encoded as a compact memory token. This paper investigates a more challenging scenario in which a LLM mus…",
+  "ai": {
+   "summary": "该论文研究 LLM 中程序化记忆 token（TokMem）的多步连续调用问题，指出记忆 token 只提供单个程序的入口，程序之间的切换（handoff）是隐式的，导致程序链变长时下一步选择变得脆弱。作者提出 TapMem 框架，把每次程序切换建模为边界条件选择问题：先用 Explicit Termination Signal 让当前程序引导的 span 结束边界可观测，再用 Transition-Conditioned Routing Adapter 对候选记忆 token 的 logits 做上下文相关的修正。方法只在切换位置、只作用于记忆 token logits，保留原有全词表自回归生成，实验显示多步程序编排性能提升。",
+   "points": [
+    "指出 TokMem 式程序链的核心缺陷：程序间切换隐式、链越长下一步选择越脆弱",
+    "用 Explicit Termination Signal 显式标记当前程序引导 span 的结束边界",
+    "Transition-Conditioned Routing Adapter 仅在切换位置修正记忆 token logits，不破坏原生成过程",
+    "属于 LLM 程序记忆与任务编排方向，与 CAD 几何内核及 GPU 渲染无关"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
   "id": "d1ff1ba1860a",
   "url": "https://github.com/CGAL/cgal/releases/tag/v6.3-beta1",
   "title": "CGAL 6.3-beta1",
@@ -156,6 +333,312 @@
     "版本发布"
    ],
    "relevance": 4,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "ca43b127375c",
+  "url": "https://arxiv.org/abs/2612.01803",
+  "title": "A Simple Bootstrap for Constant-Factor Approximation of the Discrete Fréchet Distance",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Matthew J. Katz",
+  "published": "2026-12-01T13:37:53.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "We give a simple deterministic hierarchy of constant-factor approximation algorithms for the discrete Fréchet distance between two polygonal curves with $n$ vertices each in fixed dimension $d$. For every fixed integer $r\\ge1$ and every $\\varepsilon>0$, the hierarchy yields a $(2^{r+1}-1+\\varepsilon…",
+  "ai": {
+   "summary": "本文研究离散 Fréchet 距离的常数因子近似算法，目标是降低传统二次时间精确算法的复杂度。核心方法是针对离散自由空间矩阵中的近似可达性查询设计了一种简单的自举（bootstrap）技术：若两条曲线可独立预处理，使近似因子为 c 的可达性查询在 O(m^p) 时间内回答，则可将查询时间改进为 O(m^{2-1/p})，代价是近似因子增至 2c+1。从标准二次时间精确过程出发反复应用该变换，再对原始曲线分块处理，最终得到 (7+ε)-近似、O(n^{8/5}) 时间的算法，并可推广到任意常数因子近似。",
+   "points": [
+    "提出离散自由空间矩阵中近似可达性查询的自举改进：查询时间从 O(m^p) 降至 O(m^{2-1/p})，近似因子从 c 增至 2c+1。",
+    "通过反复应用自举变换并分块处理，得到 (7+ε)-近似、O(n^{8/5}) 时间的离散 Fréchet 距离算法。",
+    "算法可推广到任意固定 γ>0，在 O(n^{3/2+γ}) 时间内获得常数因子 2^{O(1/γ)} 的近似。",
+    "方法为确定性算法，适用于固定维度 d 下的多边形曲线，属于计算几何中曲线相似性度量的近似算法研究。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "9b25556d258e",
+  "url": "https://arxiv.org/abs/2612.01728",
+  "title": "Near-Linear-Time Plane Intersection Supports for Non-Piercing Axis-Parallel Rectangles",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Suryendu Dalal",
+  "published": "2026-12-01T12:59:54.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "Let $P$ be a set of points in the plane and let $\\mathcal{R}$ be a set of axis-parallel rectangles that are \\emph{non-piercing}, i.e., for any two rectangles $R,R'\\in\\mathcal{R}$, each of $R\\setminus R'$ and $R'\\setminus R$ is empty or path-connected. A \\emph{primal support} is a graph $G$ on $P$ su…",
+  "ai": {
+   "summary": "本文研究非穿透轴平行矩形集合的支撑图构造问题。首先给出了在 O(n log^2 n) 时间内构造平面 dual support 的算法，解决了 Pal 等人提出的开放问题；其次将 primal 和 dual 支撑推广为 intersection support，并给出 O(N log^3 N) 时间的平面 intersection support 构造算法。这些结果属于计算几何中矩形交集图与连通性支撑结构的高效算法，与 CAD 几何内核中的空间划分和相交检测有间接关联。",
+   "points": [
+    "提出 O(n log^2 n) 时间构造非穿透矩形集合的平面 dual support 算法。",
+    "定义 intersection support 作为 primal 和 dual support 的推广。",
+    "给出 O(N log^3 N) 时间构造两个非穿透矩形族平面 intersection support 的算法。",
+    "算法基于非穿透矩形的特殊几何性质，属于计算几何理论结果。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "35da83441b61",
+  "url": "https://arxiv.org/abs/2612.01700",
+  "title": "Optimal coverage of outdoor events using aerial robots",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "O. Aichholzer",
+  "published": "2026-12-01T12:45:29.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "Task allocation is an important aspect of many multi-robot systems. In this paper, we consider a new task allocation problem that appears in multi-robot aerial cinematography. The main goal is to distribute a set of tasks (shooting actions) among the team members optimizing a certain objective funct…",
+  "ai": {
+   "summary": "本文研究多无人机航拍中的任务分配问题：给定带时间区间的航点序列（场景），将拍摄任务分配给 k 架无人机以最大化总拍摄时长。作者证明，在无人机无需充电时该问题可在多项式时间内求解；对于单架无人机电池容量有限、需周期性返回固定基站的情形，也给出多项式时间算法。而 k 架无人机均受续航限制的一般情形已被证明是 NP-hard。该工作属于计算几何与多机器人任务分配交叉方向，与 CAD 几何内核及 GPU 渲染无直接关联。",
+   "points": [
+    "将航拍任务建模为带时间窗的航点序列分配问题，目标最大化总拍摄时间。",
+    "无充电约束的 k 无人机情形可多项式时间求解。",
+    "单机有限电池、需周期返回基站的情形同样有多项式算法。",
+    "k 机均受续航限制的一般版本为 NP-hard。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "70ba2fd3f164",
+  "url": "https://arxiv.org/abs/2612.01636",
+  "title": "On the Arithmetic Complexity of Hypervolume Indicator Computation and Klee's Measure Problem: Lower Bounds via Reduction from the Permanent",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Michael T. M. Emmerich",
+  "published": "2026-12-01T12:02:40.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "The hypervolume indicator is used in multiobjective optimization to assess solution sets and guide selection in evolutionary algorithms. Hypervolume Indicator Computation (HVC) asks for the union volume of axis-aligned boxes sharing a reference corner. The Klee Measure Problem (KMP) allows arbitrary…",
+  "ai": {
+   "summary": "该论文研究超体积指标计算（HVC）与 Klee 测度问题（KMP）在盒子数量和维度同时增长时的精确计算复杂度。作者通过多项式开销的无条件算术归约，将积和式（permanent）的计算归约到 HVC，从而证明若存在多项式大小的算术电路计算 HVC，则积和式也有此类电路；在 VP_R ≠ VNP_R 的假设下（该假设依赖 Claude AI 预印本的正确性），HVC 和 KMP 均不存在多项式大小算术电路。该下界仅适用于维度增长的情形，对固定维度无结论，且不涉及经典比特模型下的 P vs NP 问题。",
+   "points": [
+    "将积和式的计算归约到 HVC，建立了 HVC 与 KMP 的算术复杂度下界。",
+    "下界结论条件依赖于 VP_R ≠ VNP_R 假设，而该假设的证明仍为预印本状态。",
+    "归约和精确恒等式是无条件的，但仅适用于维度增长的情形，对固定维度无下界。",
+    "结果不解决经典比特模型下 0-1 矩阵积和式的计算下界，也不涉及 P vs NP。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "da134bb339af",
+  "url": "https://arxiv.org/abs/2612.01602",
+  "title": "SteerSlider: Continuous Appearance Editing of 3D Assets",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Yiping Han",
+  "published": "2026-12-01T11:46:38.000Z",
+  "fetched": "2026-12-02T15:14:01.154030Z",
+  "snippet": "Generative models now produce high-quality 3D assets in seconds, but refining them requires fine control over appearance: making a car slightly more rusted, or turning a statue partway to gold. Semantic sliders provide this control: a text prompt names the attribute, and a single scalar sets how far…",
+  "ai": {
+   "summary": "该论文提出 SteerSlider，一种面向生成式 3D 资产的连续外观编辑方法：用文本提示指定属性（如锈蚀、镀金），再用单个标量控制编辑强度。核心做法是训练一个以文本为条件的编码器，在冻结的视觉编码器特征空间中，把图像特征变换为“属性已施加”后的特征，仅用 2D 图像编辑器监督，无需成对 3D 数据；由于 image-to-3D 生成器正是以这些特征为条件，原始特征与变换特征之间的插值路径就构成了生成器内部的语义滑块。这是首个针对 3D 资产的语义滑块，在各项滑块与编辑指标上优于将 2D 滑块提升到 3D 的方案，过渡平滑度提升 2.2 倍。",
+   "points": [
+    "用文本提示选择属性、用单个标量控制强度，实现 3D 资产外观的连续编辑。",
+    "在冻结视觉编码器的特征空间中学习文本条件变换，仅靠 2D 图像编辑器监督，无需配对 3D 数据。",
+    "特征空间中的插值路径直接映射为 image-to-3D 生成器内部的语义滑块。",
+    "过渡平滑度比 2D 滑块提升到 3D 的方案高 2.2 倍，各项编辑指标全面领先。"
+   ],
+   "tags": [
+    "神经渲染",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "ee8f0c0a5092",
+  "url": "https://arxiv.org/abs/2612.01283",
+  "title": "Augmented Reality for Lexical Learning in French as a Foreign Language: The Textbook Story as a Support for Interactive Reading in the Second Year of Middle School",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Soraya Refrafi",
+  "published": "2026-12-01T08:45:16.000Z",
+  "fetched": "2026-12-02T15:14:01.154030Z",
+  "snippet": "This study examines the integration of augmented reality into the didactic use of a French textbook story for second-year middle school learners in Algeria, focusing on lexical learning. The Contarium application combines audio narration, visual elements, and interactive activities based on ''The Li…",
+  "ai": {
+   "summary": "该研究探讨将增强现实（AR）应用于阿尔及利亚初中二年级法语外语词汇教学，以教材故事《小王子与女巫》为支撑。作者开发了 Contarium 应用，结合音频叙述、视觉元素与交互活动。研究结合 20 名教师的问卷调查和 2 名学习者的实验，结果显示学习者参与度提升，并在选定词汇的理解与记忆方面出现积极迹象。结论认为，AR 在与具体教学目标对齐时可作为教材的潜在补充。",
+   "points": [
+    "研究对象为 AR 辅助法语词汇学习，而非图形学算法或系统",
+    "Contarium 应用整合音频、视觉与交互活动",
+    "方法为教师问卷加小样本学习者实验",
+    "结论为参与度与词汇记忆有积极迹象"
+   ],
+   "tags": [
+    "神经渲染"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "0ad6d7826a35",
+  "url": "https://arxiv.org/abs/2612.01186",
+  "title": "Faster Sum-of-Radii Clustering with Few Balls",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Guilherme D. da Fonseca",
+  "published": "2026-12-01T07:36:31.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "In the $k$-MinSumRadius problem, we must cover $n$ points in $\\mathbb{R}^d$ by $k$ balls with arbitrary centers, minimizing the sum of the radii. We give an algorithm that, for every fixed $k$, runs in $\\tilde{O}(n^{k-1})$ time in the plane and in $O(n^{k-δ})$ time in $\\mathbb{R}^d$ for fixed $d$, f…",
+  "ai": {
+   "summary": "本文研究 k-MinSumRadius 问题：用 k 个任意中心的球覆盖 R^d 中的 n 个点，最小化半径之和。作者提出一种递归分割算法，利用最小包围球中心到支撑点的至多 d+1 个方向的正交超平面来划分点集，在平面和固定维数下分别达到 O~(n^{k-1}) 和 O(n^{k-δ}) 时间，改进了 k≥3 时的已知最好界。分析中用适用于任意 k 和 d 的简短证明替代了 SoCG 2024 论文中对三个圆盘的繁琐分类讨论。结合剪枝规则，实现可在 0.1 秒内求解 3000 个点、5 个植入簇的平面 5-MinSumRadius 实例，且平均运行时间随 n 近似线性增长。",
+   "points": [
+    "提出递归超平面分割算法，将 k-MinSumRadius 的时间复杂度降至平面 O~(n^{k-1})、高维 O(n^{k-δ})，改进了 k≥3 的已知界。",
+    "利用最小包围球中心到支撑点的至多 d+1 个方向构造分割超平面，简化了原有对三个圆盘的分类讨论。",
+    "给出适用于任意 k 和 d 的简短证明，替代 SoCG 2024 中针对 k=2 和 k=3 的特殊分析。",
+    "实现结合剪枝规则，在 3000 点、5 簇的平面实例上运行时间小于 0.1 秒，且平均时间随 n 近似线性增长。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "2babd4bc4bc8",
+  "url": "https://arxiv.org/abs/2612.00575",
+  "title": "Decomposing Persistence Modules Efficiently in Theory and Practice",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Tamal K. Dey",
+  "published": "2026-11-30T23:55:05.000Z",
+  "fetched": "2026-12-02T15:13:54.098285Z",
+  "snippet": "We consider the problem of computing a decomposition of a finitely generated persistence module into indecomposables from its presentation. Over a fixed finite field, a polynomial-time algorithm for the problem is known, but the existing general-purpose software (Meat-Axe) runs slowly on typical lar…",
+  "ai": {
+   "summary": "该论文研究如何从有限生成持久模的表示出发，将其分解为不可分解模。现有通用软件 Meat-Axe 在 TDA 典型大规模输入上运行缓慢，而 AIDA 算法虽在实践中更快，但复杂度对“共享同一 grade 的最大关系数”呈指数依赖。作者提出多项式时间预处理技术：将输入模拆分为更小的直和项、识别已不可分解的项，并对剩余项通过基变换和 grade 细化使生成元 grade 互异，再对反置矩阵应用 AIDA，从而在多项式时间内恢复剩余不可分解模。实验表明整个多项式时间流水线比现有最优方法快数倍。",
+   "points": [
+    "提出多项式时间预处理，将持久模拆分为更小直和项并识别已不可分解项。",
+    "通过生成元基变换和 grade 细化，使剩余项的生成元 grade 互异且保持不可分解分解。",
+    "对细化后的反置矩阵应用 AIDA，在多项式时间内恢复剩余不可分解模。",
+    "实验显示完整流水线比现有最优方法快数倍。"
+   ],
+   "tags": [
+    "计算几何",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "44bbf59a2f96",
+  "url": "https://arxiv.org/abs/2612.00551",
+  "title": "Plausible Is Not Executable: What Text-to-Motion Metrics Miss on a Simulated Humanoid Robot",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Saeed Ghorbani",
+  "published": "2026-11-30T23:35:12.000Z",
+  "fetched": "2026-12-02T15:14:01.154030Z",
+  "snippet": "Text-to-motion generators are judged by kinematic metrics such as foot skating, ground penetration and floating, and their output now drives humanoid robots. We test whether these metrics predict which generated motions a simulated Unitree G1 can execute. We send 7,920 motions from four generators t…",
+  "ai": {
+   "summary": "该论文检验了 text-to-motion 生成领域常用的运动学指标（脚滑、穿地、漂浮）能否预测生成动作在仿真 Unitree G1 人形机器人上的可执行性。作者将四个生成器的 7920 条动作经同一 retargeting 管线送入两个独立训练的跟踪控制器，发现执行成功率主要由动作强度（尤其是腾空高度与时长）决定，成功率从短腾空的 87–91% 降至长腾空的 23–26%；在固定强度后，这些指标对可执行性的预测增益极小（AUROC 提升不超过 0.013）。剩余失败大多源于姿态有效性，例如左右腿骨骼标签互换导致 84–95% 的失败。作者建议按强度分档报告成功率，并指出 best-of-N 选择会偏向对机器人要求最低的样本。",
+   "points": [
+    "运动学指标（脚滑、穿地、漂浮）对仿真人形机器人可执行性的预测能力很弱，固定动作强度后 AUROC 提升不超过 0.013。",
+    "执行成功率主要由动作强度决定，腾空时长从 0.2 s 以下增至 0.4 s 以上时成功率从约 90% 跌至约 25%。",
+    "多数失败来自姿态有效性问题，尤其是左右腿骨骼标签互换，修正标签后成功率与同类动作相当。",
+    "建议按强度分档报告成功率，并警惕 best-of-N 选择偏向低强度样本带来的生成器间差异。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c39182c96ebe",
+  "url": "https://arxiv.org/abs/2612.00535",
+  "title": "QUADify: Extracting Meshes with Pixel-level Details and Materials from Images",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Maximilian Fruehauf",
+  "published": "2026-11-30T23:22:25.000Z",
+  "fetched": "2026-12-02T15:14:01.154030Z",
+  "snippet": "Despite exciting progress in automatic 3D reconstruction from images, excessive and irregular triangular faces in the resulting meshes still constitute a significant challenge when it comes to adoption in practical artist workflows. Therefore, we propose a method to extract regular quad-dominant mes…",
+  "ai": {
+   "summary": "该论文提出 QUADify 方法，从多视角图像中提取规则的四边主导网格，并同时分解出位移、材质和光照等像素级细节。核心方法是通过可微重网格化目标对神经隐式表示进行端到端学习，结合无伪影的 Catmull-Clark 细分与顶点位移来关联基础几何与细节，最后利用可微渲染进行材质和光照分解以优化图像重建。实验表明该方法在几何精度上达到最优，且生成的轻量网格可直接兼容专业渲染器和游戏引擎。",
+   "points": [
+    "提出可微重网格化目标，实现从神经隐式表示到四边主导网格的端到端学习。",
+    "利用 Catmull-Clark 细分与顶点位移提取像素级细节，避免细分伪影。",
+    "通过可微渲染分解材质与光照，优化图像重建质量。",
+    "输出轻量网格与纹理，可直接用于专业渲染器和游戏引擎。"
+   ],
+   "tags": [
+    "网格处理",
+    "神经渲染",
+    "光线追踪"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "3cd32bc19485",
+  "url": "https://arxiv.org/abs/2612.00528",
+  "title": "Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Camilo Cruz Gambardella",
+  "published": "2026-11-30T23:17:53.000Z",
+  "fetched": "2026-12-02T15:14:01.154030Z",
+  "snippet": "Generative models for floor plan design are becoming more capable of synthesising layouts from scratch, obscuring the connection between computational output and the design knowledge black-boxed in their weights. This paper presents a framework that instead makes the RPLAN corpus of 80,000 human-des…",
+  "ai": {
+   "summary": "该论文针对生成式户型设计模型黑箱化、难以追溯设计知识来源的问题，提出一个以 RPLAN 数据集（8 万张人工户型图）为检索资源的框架。每张平面图被编码为 64 维描述子（Fourier 边界签名、入口几何、房间组成），给定输入边界后通过最近邻检索相似先例，再用相似变换对齐与 ARAP 变形将先例拟合到目标边界，最后经几何感知精化阶段在不变式保护下修正残余缺陷，视觉语言模型仅用于成对偏好判断。在 100 个 RPLAN 平面上平均适配得分 0.883，入口对齐 99 例正确，且保持了先例来源的可解释性与设计师的主导地位。",
+   "points": [
+    "用 64 维描述子（Fourier 边界签名+入口几何+房间组成）对户型图编码并做最近邻检索，替代黑箱生成。",
+    "通过相似对齐与 ARAP 变形把检索到的先例平面拟合到输入边界，并加几何感知精化与防退化保护。",
+    "视觉语言模型只承担成对偏好判断，不参与几何生成，保证流程可解释。",
+    "在 100 个 RPLAN 平面上平均适配分 0.883，入口对齐 99/100。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "9219dc736371",
+  "url": "https://arxiv.org/abs/2612.00468",
+  "title": "$HTP$: Hessian Tube Priors on Neural SDFs for Sparse Vessel Reconstruction",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Ashish Sinha",
+  "published": "2026-11-30T22:26:46.000Z",
+  "fetched": "2026-12-02T15:14:01.154030Z",
+  "snippet": "Accurately reconstructing a vessel from sparse annotations is an ill-posed problem and often fails to model thin, highly-branched anatomies due to discrete resolutions, and results in disconnected vessel segments, and merging of nearby vessels. Neural signed distance functions (SDFs) offers to repre…",
+  "ai": {
+   "summary": "该文针对稀疏标注下血管重建的病态问题，提出 HTP（Hessian Tube Priors）：一种尺度不变的 Hessian 先验，将管状能量定义为高斯曲率与平均曲率平方之比，并在未观测区域做空间调制，从而把神经 SDF 偏向管状几何，避免薄管收缩、平面片和漂浮岛。在脑血管、气道、脑动脉瘤等数据上，Dice 与 clDice 均优于现有正则项，且与稠密重建的 Dice 差距在 0.5% 以内；重建结果还可用于训练以半径、长度等属性为条件的隐扩散模型，实现可控的 3D 血管合成。",
+   "points": [
+    "用高斯曲率与平均曲率平方之比构造尺度不变的管状能量，避免惩罚细小血管。",
+    "在未观测区域对管状能量做空间调制，抑制平面片与漂浮岛。",
+    "在脑血管、气道、动脉瘤的稀疏重建上 Dice/clDice 优于 eikonal、曲率等正则项。",
+    "稀疏重建结果可驱动属性条件的隐扩散模型，合成可控 3D 血管。"
+   ],
+   "tags": [
+    "计算几何",
+    "神经渲染"
+   ],
+   "relevance": 2,
    "level": "专业"
   }
  },
@@ -567,6 +1050,35 @@
   }
  },
  {
+  "id": "acfd6fe6daff",
+  "url": "https://costrice.github.io/remedi/",
+  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
+   "points": [
+    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
+    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
+    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
+    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
+   ],
+   "tags": [
+    "PBR",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "3d1139b148e4",
   "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
   "title": "Being Preemptive With UDIM Atlases",
@@ -622,35 +1134,6 @@
     "性能优化"
    ],
    "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
-  "id": "acfd6fe6daff",
-  "url": "https://costrice.github.io/remedi/",
-  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
-   "points": [
-    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
-    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
-    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
-    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
-   ],
-   "tags": [
-    "PBR",
-    "神经渲染"
-   ],
-   "relevance": 2,
    "level": "进阶"
   }
  },

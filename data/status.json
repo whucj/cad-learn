@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T11:09:46.333989Z",
+ "generatedAt": "2026-12-02T15:15:43.726578Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -14,14 +14,16 @@
   {
    "name": "arXiv cs.CG 计算几何",
    "topic": "geometry",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 30,
+   "added": 9
   },
   {
    "name": "arXiv NURBS / B-Rep",
    "topic": "geometry",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 30,
+   "added": 2
   },
   {
    "name": "OCCT Releases",
@@ -35,7 +37,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 1
+   "added": 0
   },
   {
    "name": "CGAL Releases",
@@ -61,8 +63,9 @@
   {
    "name": "arXiv cs.GR 图形学",
    "topic": "rendering",
-   "ok": false,
-   "error": "HTTP 403"
+   "ok": true,
+   "items": 30,
+   "added": 7
   },
   {
    "name": "Graphics Programming Weekly",
@@ -81,9 +84,8 @@
   {
    "name": "Aras Pranckevičius 博客",
    "topic": "rendering",
-   "ok": true,
-   "items": 40,
-   "added": 0
+   "ok": false,
+   "error": "网络错误：TimeoutException after 0:00:25.000000: Future not completed"
   },
   {
    "name": "Interplay of Light",
@@ -97,7 +99,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 0
+   "added": 1
   },
   {
    "name": "AMD GPUOpen",
