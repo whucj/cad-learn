@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T22:57:48.310459Z",
+ "generatedAt": "2026-12-02T11:09:46.333989Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -35,14 +35,14 @@
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "CGAL Releases",
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 1
+   "added": 0
   },
   {
    "name": "Manifold Releases",
@@ -97,7 +97,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 5
+   "added": 0
   },
   {
    "name": "AMD GPUOpen",

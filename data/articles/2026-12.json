@@ -1,5 +1,30 @@
 [
  {
+  "id": "8d8cb1a77023",
+  "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.12.02",
+  "title": "FreeCAD Development Build weekly-2026.12.02",
+  "source": "FreeCAD Releases",
+  "topic": "geometry",
+  "author": "github-actions[bot]",
+  "published": "2026-12-02T04:31:21.000Z",
+  "fetched": "2026-12-02T11:09:36.523121Z",
+  "snippet": "ImportantBleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment. Changes since last weekly: weekly-2026.11.25...weekly-2026.12.02 How-to use Download the appropriate asset for your OS below Unpack the bund…",
+  "ai": {
+   "summary": "这是 FreeCAD 每周开发构建（weekly-2026.12.02）的发布说明页面，仅提供各平台下载与启动方式，并提示该构建用于测试 bugfix、回归和新功能，不建议用于生产环境。页面未列出本周具体变更内容，变更对比链接指向 weekly-2026.11.25...weekly-2026.12.02，但正文中变更列表加载失败。因此该发布说明对几何内核或渲染技术没有可提取的技术信息。",
+   "points": [
+    "发布的是 FreeCAD 前沿开发构建，定位为测试 bugfix 与回归问题",
+    "提供 Windows、macOS、Linux（AppImage）三平台打包下载与启动说明",
+    "本周具体变更未在正文中呈现，变更对比链接加载失败",
+    "无 B-Rep、NURBS、渲染管线等具体技术改动说明"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
   "id": "0e8d132be248",
   "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
   "title": "Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX",
