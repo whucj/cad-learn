@@ -1,5 +1,31 @@
 [
  {
+  "id": "2d22143c58aa",
+  "url": "https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/",
+  "title": "Shader Model 6.10 is now in retail: AMD support for Agility SDK 1.621 and DirectStorage 1.4",
+  "source": "AMD GPUOpen",
+  "topic": "rendering",
+  "published": "2026-12-02T20:00:00.000Z",
+  "fetched": "2026-12-03T04:06:11.505791Z",
+  "snippet": "Microsoft® DirectX® 12 Agility SDK 1.621 brings Shader Model 6.10 to retail, including Linear Algebra, and DirectStorage 1.4 adds Zstd compression. See which AMD Radeon™ GPUs support each feature and which AMD driver you need.",
+  "ai": {
+   "summary": "AMD GPUOpen 宣布 DirectX 12 Agility SDK 1.621 将 Shader Model 6.10 带入正式版，新增线性代数（Linear Algebra）支持；DirectStorage 1.4 增加 Zstd 压缩。文章列出了各 AMD Radeon GPU 对上述特性的支持情况及所需驱动版本，并介绍了用于 Advanced Shader Delivery 的 AMD D3D12 State Object Compiler 插件。",
+   "points": [
+    "Shader Model 6.10 进入零售版，包含线性代数（Linear Algebra）特性，面向 D3D12 着色器编程。",
+    "DirectStorage 1.4 新增 Zstd 压缩支持，可提升资源加载效率。",
+    "文章给出 AMD Radeon GPU 对各特性的支持矩阵及最低驱动要求。",
+    "提供 AMD D3D12 State Object Compiler 插件，辅助游戏准备 Advanced Shader Delivery。"
+   ],
+   "tags": [
+    "D3D12",
+    "着色器",
+    "版本发布"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "3c39eb1510bc",
   "url": "https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b/",
   "title": "Boost Protein Expression and Predict Variant Effects with CodonFM 5B",
@@ -22,6 +48,33 @@
    ],
    "relevance": 1,
    "level": "专业"
+  }
+ },
+ {
+  "id": "ec3da55321a5",
+  "url": "https://arxiv.org/abs/2612.04156",
+  "title": "SimSure: Towards Behavior Guarantees for Interactive 3D Assets",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Snehal Jauhri",
+  "published": "2026-12-02T16:51:41.000Z",
+  "fetched": "2026-12-03T04:06:17.794446Z",
+  "snippet": "Large 3D datasets have transformed 3D vision and graphics, making it possible to train models that produce assets with high visual fidelity. However, visually convincing assets can fail under simulated interaction: a cabinet may tip over when its door is pulled, or its door may swing open by itself.…",
+  "ai": {
+   "summary": "针对大规模3D数据集生成的资产在物理仿真中行为不可靠的问题（如柜门自动打开或拉动时倾倒），提出SimSure方法，通过定义行为规范（稳定静止姿态、关节在合理力下开合等）自动测试并针对性修正资产的关节、碰撞体、静止姿态或质量。在8个公开数据集共145K资产上，仅36%通过仿真验证，SimSure将其提升至80%，并构建了包含100K验证资产的SimSure-100K数据集。应用表明，基于该数据集训练的image-to-3D模型能生成带关节、碰撞体和部件质量/材质的铰接资产，关节准确率比先前最佳方法翻倍；在机器人任务生成中，按交互配置选择资产显著提升训练策略的成功率。",
+   "points": [
+    "提出行为规范定义资产需支持的物理交互属性，并自动检测失败案例。",
+    "针对失败测试对关节、碰撞体、静止姿态或质量进行定向修正，将仿真通过率从36%提升至80%。",
+    "发布SimSure-100K数据集，包含10万验证资产，每个资产带有 joints、masses、materials、colliders 和交互配置。",
+    "在image-to-3D生成和机器人任务生成两个应用中验证了数据集的价值。"
+   ],
+   "tags": [
+    "网格处理",
+    "几何鲁棒性",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -51,6 +104,113 @@
   }
  },
  {
+  "id": "43b91225e419",
+  "url": "https://arxiv.org/abs/2612.03919",
+  "title": "PL Dowker: Dowker persistent homology of point clouds witnessed by simplicial complexes",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "David Lanners",
+  "published": "2026-12-02T14:32:44.000Z",
+  "fetched": "2026-12-03T04:06:11.003671Z",
+  "snippet": "Dowker persistent homology is a persistent homology (PH) theory of relations, and has emerged as a promising tool to study the shape of interactions of pairs of point clouds. However, modern data is often naturally represented by higher-dimensional structures such as lines and meshes, where point cl…",
+  "ai": {
+   "summary": "本文提出 PL Dowker，首次实现支持点云与几何单纯复形配对的 Dowker 持久同调（PH）计算。方法通过求解有限个二次规划与距离查询来构造过滤，相比对几何单纯复形进行子采样的现有方法效率显著提升，并证明了 Dowker PH 的新稳定性结果。该工作扩展了 Dowker PH 对高维几何结构（如线段、网格）的直接处理能力。",
+   "points": [
+    "PL Dowker 支持点云与几何单纯复形（如网格）之间的 Dowker 持久同调计算。",
+    "过滤构造转化为有限个二次规划与距离查询，实现高效计算。",
+    "相比子采样方法，实现效率显著提升。",
+    "证明了 Dowker PH 的新稳定性定理。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "8616c9159590",
+  "url": "https://arxiv.org/abs/2612.03899",
+  "title": "BRepFacetGen: Reverse Engineering B-Reps By Generative Face Segmentation",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Ka-Hei Hui",
+  "published": "2026-12-02T14:18:25.000Z",
+  "fetched": "2026-12-03T04:06:14.545929Z",
+  "snippet": "Boundary representations (B-Reps) are fundamental to computer-aided design (CAD), as they encode editable parametric surfaces together with the precise topological structure required by downstream engineering workflows. In contrast, modern 3D generative models produce meshes or implicit fields, leav…",
+  "ai": {
+   "summary": "BRepFacetGen 针对从网格或隐式场逆向恢复 B-Rep 时，因 CAD 面分解存在歧义而导致拓扑恢复不稳定的问题，将 CAD 结构推断建模为以连续曲面几何为条件的隐变量问题。方法耦合预训练几何隐变量集与几何条件标签隐空间，建模多种可能的稠密曲面分割，以处理排列歧义与结构非唯一性；联合解码得到分面网格，每段映射为可通过曲面拟合与拓扑重建恢复的 B-Rep 面。实验表明分割与下游 B-Rep 恢复更可靠，并在图像/点云条件生成上表现良好。",
+   "points": [
+    "将 B-Rep 逆向工程中的面分割视为生成式隐变量问题，显式建模 CAD 面分解的歧义性。",
+    "联合解码几何隐变量与标签隐空间，输出分面网格并逐段拟合为 B-Rep 面。",
+    "相比确定性分割+拟合流程，拓扑恢复更稳定，分割与下游 B-Rep 重建指标提升。",
+    "支持图像与点云条件驱动的 B-Rep 生成。"
+   ],
+   "tags": [
+    "B-Rep",
+    "网格处理",
+    "曲面求交",
+    "几何鲁棒性"
+   ],
+   "relevance": 4,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "db15bf27b543",
+  "url": "https://arxiv.org/abs/2612.03893",
+  "title": "Visualising persistence transforms and bifurcation sets: Bouquet2D and BouquetPHT",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Erin Chambers",
+  "published": "2026-12-02T14:15:56.000Z",
+  "fetched": "2026-12-03T04:06:11.003671Z",
+  "snippet": "Persistent homology transforms have emerged as a powerful topological summary for shape analysis. The Persistent Homology Transform (PHT) encodes the shape via a sublevel set persistence diagram in every possible direction. The Radial Persistence Transform (RPT) in contrast gives a persistence diagr…",
+  "ai": {
+   "summary": "该论文提出两个交互式网页工具 Bouquet2D 和 BouquetPHT，用于研究持久同伦变换（PHT 和 RPT）中的 vineyards 与单值性。通过分岔集（临界点退化或临界值重合的集合）的几何框架，分析持久图的变化。Bouquet2D 处理平面形状沿中心环的 RPT，BouquetPHT 处理 R^3 中曲线/曲面沿球面方向环的 PHT，并给出分岔集计算算法。工具允许用户编辑样条环以探索拓扑和单值性，并利用抛物面提升关联平面 RPT 与 PHT。",
+   "points": [
+    "提出两个交互式工具 Bouquet2D 和 BouquetPHT，用于可视化持久同伦变换中的 vineyards 和分岔集。",
+    "分岔集为研究持久图变化提供几何框架，并针对 R^3 中曲线和曲面给出显式计算算法。",
+    "利用经典抛物面提升将平面曲线的 RPT 与其在 R^3 中提升的 PHT 关联起来。",
+    "工具支持用户编辑样条环以探索 vineyard 拓扑和单值性现象。"
+   ],
+   "tags": [
+    "计算几何",
+    "可视化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "4a038ff42aaa",
+  "url": "https://arxiv.org/abs/2612.03191",
+  "title": "Improved Sampling Bounds for Restricted Delaunay Triangulations via Sphere Sections",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Marc Khoury",
+  "published": "2026-12-02T05:31:21.000Z",
+  "fetched": "2026-12-03T04:06:11.003671Z",
+  "snippet": "Let $V$ be a finite $\\varepsilon$-sample of a smooth, closed surface $Σ\\subset\\mathbb{R}^3$, with sampling density measured by local feature size. We prove that the restricted Delaunay subdivision is homeomorphic to $Σ$ if $\\varepsilon\\leq0.634$ and no ambient Voronoi vertex lies on $Σ$. This improv…",
+  "ai": {
+   "summary": "该论文研究光滑闭合曲面的 ε-采样与限制 Delaunay 三角剖分（restricted Delaunay triangulation）的拓扑正确性条件。作者通过分析以曲面上点为中心的小球与曲面的交线，证明了内接于该曲线的每个三角形的定向与曲面法向一致，进而建立限制 Voronoi 顶点唯一性和边连通性；另用径向流论证限制 Voronoi 胞腔为圆盘。最终将保证同胚的采样密度上界从 Shewchuk 的 0.3245 提高到 0.634，且适用于 C^{1,1} 正则曲面和允许多边形 Delaunay 面。",
+   "points": [
+    "将 restricted Delaunay 细分与曲面同胚的 ε-采样上界从 0.3245 提升至 0.634，保持原有假设。",
+    "核心工具是球截面曲线的内接三角形定向一致性，证明依赖投影弦旋转与对侧空切球。",
+    "定向一致性推出限制 Voronoi 顶点唯一与限制 Voronoi 边连通；径向流论证给出胞腔为圆盘。",
+    "结论适用于 C^{1,1} 曲面并允许多边形 Delaunay 面，采样常数由显式代数不等式确定。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理",
+    "几何鲁棒性"
+   ],
+   "relevance": 4,
+   "level": "专业"
+  }
+ },
+ {
   "id": "8d8cb1a77023",
   "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.12.02",
   "title": "FreeCAD Development Build weekly-2026.12.02",
@@ -73,6 +233,162 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "cb032632ddf4",
+  "url": "https://arxiv.org/abs/2612.03120",
+  "title": "PrimAsm: A Benchmark and Learning Framework for Primitive Geometric Constraint Prediction in CAD Assembly",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Zhen Xia",
+  "published": "2026-12-02T04:21:25.000Z",
+  "fetched": "2026-12-03T04:06:14.545929Z",
+  "snippet": "In parametric CAD, assembly intent is specified through primitive geometric constraints, such as coincident and concentric relations between boundary-representation (B-Rep) entities. Existing learning-based assembly methods predict either global part poses or joint or mate labels, rather than primit…",
+  "ai": {
+   "summary": "论文提出原始几何约束预测任务：给定两个局部坐标系下的 B-Rep 零件，预测跨零件的带类型面片对约束（如重合、同心）及对齐属性，用于几何约束求解器。构建了 PrimAsm 基准，包含 884K 个 STEP 零件实例和 1.8M 条设计师标注的七类约束。提出 GeCoNet，结合拓扑感知 B-Rep 编码器、类型无关的 Top-K 面片提议和类型感知关系解码器。在面级评估中，GeCoNet 配合 AAGNet 达到 73.02% 召回率和 54.48% CoverAcc，且对输入零件的独立旋转几乎不受影响，对随机平移仅适度下降，无需重训练。",
+   "points": [
+    "定义了从 B-Rep 面片对预测原始几何约束的新任务，直接服务于几何约束求解器。",
+    "构建了大规模基准 PrimAsm，含 884K 零件和 1.8M 条七类设计师约束。",
+    "GeCoNet 融合拓扑感知 B-Rep 编码、Top-K 面片提议和类型感知关系解码。",
+    "模型对零件旋转鲁棒，对平移仅适度退化，无需微调。"
+   ],
+   "tags": [
+    "B-Rep",
+    "约束求解",
+    "几何鲁棒性"
+   ],
+   "relevance": 4,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "b81ab1b7f8a6",
+  "url": "https://arxiv.org/abs/2612.02976",
+  "title": "Large, Protruding 3D Image Presentation Using Multiple Non-Aligned Monitors With Perceptual Transparency Yielding Mixed Reality Presence",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Yuri Mikawa",
+  "published": "2026-12-02T01:32:45.000Z",
+  "fetched": "2026-12-03T04:06:17.794446Z",
+  "snippet": "Conventionally, to present large three-dimensional (3D) images from multiple monitors, the monitors of the same type have been aligned, and it has been believed that 3D images are presented only behind the monitors, as the bezels obstruct the images. We propose BrickDisplay, a display presenting 3D …",
+  "ai": {
+   "summary": "该论文提出 BrickDisplay，用多台不同类型、非对齐摆放的显示器拼接呈现大尺寸 3D 图像，并借助知觉透明（perceptual transparency, PT）让图像看起来从屏幕中凸出，而非只显示在屏幕后方。作者通过用户实验评估凸出感与图像补全效果，发现显示器背景与物理缝隙之间的亮度关系是成功的关键，而严格满足 PT 条件的复杂强度调整在实际使用中往往不必要。主观实验还表明，在有利条件下该系统能带来较强的混合现实（MR）物体在场感，仅需轻量 3D 眼镜即可观看悬浮 3D 图像。",
+   "points": [
+    "用非对齐、异型多显示器拼接呈现大尺寸凸出 3D 图像，突破传统同型对齐显示器的限制。",
+    "核心机制是知觉透明（PT），让图像被感知为从屏幕前方凸出并跨缝隙补全。",
+    "用户实验表明显示器背景与物理缝隙的亮度关系是设计关键，复杂强度调整常可省略。",
+    "主观实验显示在有利条件下可产生较强的 MR 在场感，仅需轻量 3D 眼镜。"
+   ],
+   "tags": [
+    "CAD渲染"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "0a025eb18f09",
+  "url": "https://arxiv.org/abs/2612.02951",
+  "title": "v-Means: A Visible and Explainable Clustering Algorithm",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Liantian Shan",
+  "published": "2026-12-02T00:57:47.000Z",
+  "fetched": "2026-12-03T04:06:17.794446Z",
+  "snippet": "Choosing the number of clusters in k-means is difficult when the groups in a scatterplot are not clearly separated. A criterion can suggest a value for k, but that value alone does not explain why two observations belong to the same cluster or why a boundary separates them. We present v-Means, a clu…",
+  "ai": {
+   "summary": "本文提出 v-Means 聚类算法，用于解决 k-means 需要预先指定簇数、且结果难以解释的问题。方法从二维散点图出发，比较相邻角扇区的径向范围，当差异超过阈值时递归划分点集，并用逐步动画展示哪些观测决定了每条边界。作者还通过追踪决策保持不变的区间，找出使两个观测分离或重新合并的最近阈值。实验表明，0.01 间距的阈值网格漏掉了 36 对短暂改变关系的点，课堂问卷中 212 条视频级反馈有 172 条认为动画有助于解释聚类过程。",
+   "points": [
+    "无需预先指定簇数，通过比较相邻角扇区径向范围差异递归划分点集",
+    "逐步动画可视化每个簇边界的形成依据，提升聚类过程可解释性",
+    "通过阈值区间分析定位使两个观测分离或重合并的最近阈值",
+    "属于可视化/可解释聚类方法，与 CAD 几何内核及 GPU 渲染无直接关联"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "ee7b722de6d1",
+  "url": "https://arxiv.org/abs/2612.02835",
+  "title": "Faster Maximum Clique in Unit Disk Graphs Without the Disk Model",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Guilherme D. da Fonseca",
+  "published": "2026-12-01T22:09:07.000Z",
+  "fetched": "2026-12-03T04:06:11.003671Z",
+  "snippet": "A unit disk graph (UDG) is the intersection graph of a set of $n$ unit disks in the plane. When the disk model is given, a maximum clique can be computed in polynomial time, as shown in 1990, and a series of improvements has brought the running time down to $O(n^{7/3+o(1)})$ in 2025. Without the mod…",
+  "ai": {
+   "summary": "该论文研究单位圆盘图（UDG）上的最大团问题，但输入仅给出图结构而不提供圆盘模型。由于识别 UDG 是 ∃ℝ-完全的，无法高效计算模型，此前 Raghavan 和 Spinrad 的鲁棒算法需 O(n^5) 时间。本文提出两个鲁棒算法：确定性 O(n^{3+o(1)}) 时间和蒙特卡洛 O(n^{7/3+o(1)}) 期望时间，后者即使给定模型也达到已知最快速度。",
+   "points": [
+    "问题背景：无圆盘模型时，UDG 最大团需鲁棒算法，因识别 UDG 是 ∃ℝ-完全的。",
+    "核心贡献：提出确定性 O(n^{3+o(1)}) 和蒙特卡洛 O(n^{7/3+o(1)}) 期望时间算法，仅需图输入。",
+    "性能提升：相比之前 O(n^5) 直接实现和 O(n^{4+o(1)}) 数据结构优化，显著加速。",
+    "意义：即使给定圆盘模型，蒙特卡洛算法也达到已知最快复杂度，为 UDG 最大团提供高效鲁棒解法。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "a3777044b54c",
+  "url": "https://arxiv.org/abs/2612.02831",
+  "title": "3D reconstruction and phenotyping of plants in field conditions using drone-based and 360-degree panoramic imaging",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Shambhavi Joshi",
+  "published": "2026-12-01T22:04:37.000Z",
+  "fetched": "2026-12-03T04:06:17.794446Z",
+  "snippet": "Neural 3D reconstruction methods are usually compared by the quality of their rendered images rather than by the quality of the reconstructed geometry, from which plant traits are measured. Plant studies of neural reconstruction have also mostly been conducted indoors. We therefore compared the reco…",
+  "ai": {
+   "summary": "该研究针对田间植物表型测量，比较了三种成像平台（手持手机、无人机、地面机器人360度相机）和四种神经三维重建方法（Nerfacto、Instant-NGP、3DGS、2DGS）的重建几何质量与冠层性状测量可靠性。研究发现渲染图像质量与几何一致性、性状稳定性并不一致，例如无人机3DGS图像质量高但存在漂浮几何影响测量，而Nerfacto图像质量低却与参考几何最吻合。结论是神经重建方法用于植物表型时应同时评估几何一致性和性状可靠性，2DGS在图像质量与性状稳定性上表现均衡，无人机结合2DGS或Nerfacto是田间测量的实用方案。",
+   "points": [
+    "比较了Nerfacto、Instant-NGP、3DGS、2DGS在田间植物重建中的几何一致性与性状测量稳定性。",
+    "渲染图像质量不能可靠反映几何重建质量，无人机3DGS存在漂浮几何导致性状测量偏差。",
+    "Nerfacto虽图像质量较低，但与手持参考几何一致性最好。",
+    "2DGS结合了高图像质量与稳定的性状测量，无人机平台搭配2DGS或Nerfacto适合田间表型。"
+   ],
+   "tags": [
+    "神经渲染",
+    "高斯泼溅",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c7c3d3614c39",
+  "url": "https://arxiv.org/abs/2612.02776",
+  "title": "HoliLight: Holistic Lighting Understanding, Estimation, and Editing",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Zitian Zhang",
+  "published": "2026-12-01T21:10:14.000Z",
+  "fetched": "2026-12-03T04:06:17.794446Z",
+  "snippet": "We present a holistic framework for light understanding, environment-map estimation, and image relighting. Traditionally, these three problems have been addressed separately: light understanding models predict properties of the individual sources of light within that image (e.g., the sun, lamps, cei…",
+  "ai": {
+   "summary": "本文提出 HoliLight 统一框架，将光照理解（识别图像中各个光源属性）、环境贴图估计（生成 HDR 全景）与图像重打光三者联合建模，认为三者可互相增强。核心思路是把普通照片视为 360° 等距柱状全景的中心裁剪，从而用同一网络统一处理图像与全景。实验表明该方法在光照估计精度与重打光任务上优于各自专用的 SOTA 方法，并支持编辑图像中屏幕外光源、在全景原生表示下编辑环境贴图等新能力。",
+   "points": [
+    "将光照理解、环境贴图估计与图像重打光统一到一个框架中联合求解",
+    "把普通照片当作全景中心裁剪，实现图像与全景的统一处理",
+    "光照估计与重打光精度超过专用 SOTA 方法",
+    "支持屏幕外光源编辑与全景原生表示下的环境贴图编辑"
+   ],
+   "tags": [
+    "全局光照",
+    "神经渲染",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -126,6 +442,33 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "1e028211a4cf",
+  "url": "https://arxiv.org/abs/2612.02631",
+  "title": "VISTA-CAD: Vision-Informed Structured Text-to-Parametric CAD with Deterministic Verification",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Mohammed Musthafa Rafi",
+  "published": "2026-12-01T19:11:58.000Z",
+  "fetched": "2026-12-03T04:06:17.794446Z",
+  "snippet": "Large language models (LLMs) can generate parametric CAD programs from text and images, but the generated programs often contain geometric errors. These errors can be made worse by self-correction loops, in which a vision-language model (VLM) inspects a render of the generated part and revises the p…",
+  "ai": {
+   "summary": "VISTA-CAD 针对 LLM 从文本/图像生成参数化 CAD 程序时几何错误多、VLM 自校正反而恶化的问题，提出由 VLM 仅提出编辑、由确定性评判器基于固定视角渲染的轮廓、边线与外观一致性打分来决定是否接受编辑的迭代精化框架。在 OpenSCAD 的 NopSCADlib/ABC 与 CadQuery 的 BenchCAD 基准上，精化后体素 IoU 高于一次性生成，且以平均分作为接受准则效果最好；单视角输入与四视角输入的 IoU 差异不显著。",
+   "points": [
+    "VLM 只负责提出 CAD 程序编辑，不参与评估，避免自校正循环放大几何错误。",
+    "确定性评判器按固定视角计算轮廓、边线与外观一致性得分，仅当平均分提升且单视角下降不超过容差时接受编辑。",
+    "在 OpenSCAD 与 CadQuery 基准上，精化后体素 IoU 优于一次性 LLM 生成，但 ABC 上初始程序已达同等 IoU。",
+    "BenchCAD 上单视角与四视角输入的 IoU 无显著差异，表明多视角信息并非必需。"
+   ],
+   "tags": [
+    "CAD渲染",
+    "几何鲁棒性",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -1075,35 +1418,6 @@
   }
  },
  {
-  "id": "acfd6fe6daff",
-  "url": "https://costrice.github.io/remedi/",
-  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
-   "points": [
-    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
-    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
-    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
-    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
-   ],
-   "tags": [
-    "PBR",
-    "神经渲染"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "3d1139b148e4",
   "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
   "title": "Being Preemptive With UDIM Atlases",
@@ -1371,6 +1685,35 @@
     "CAD渲染"
    ],
    "relevance": 4,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "acfd6fe6daff",
+  "url": "https://costrice.github.io/remedi/",
+  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
+   "points": [
+    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
+    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
+    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
+    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
+   ],
+   "tags": [
+    "PBR",
+    "神经渲染"
+   ],
+   "relevance": 2,
    "level": "进阶"
   }
  },
