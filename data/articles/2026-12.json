@@ -1,5 +1,59 @@
 [
  {
+  "id": "34b6cb99c4dc",
+  "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
+  "title": "FreeCAD 26.3",
+  "source": "FreeCAD Releases",
+  "topic": "geometry",
+  "author": "maxwxyz",
+  "published": "2026-12-03T15:11:20.000Z",
+  "fetched": "2026-12-03T15:16:26.437534Z",
+  "snippet": "🎉 FreeCAD 26.3 is out! This is the first release on our new schedule of three releases per year with calendar-based version numbers, so 26.3 follows 1.1: nothing was skipped and nothing was renamed. The next release will be 27.1. Highlights: Core: Multiple documents can be edited at the same time, …",
+  "ai": {
+   "summary": "FreeCAD 26.3 是采用日历版本号新发布节奏后的首个版本，核心改进包括多文档并行编辑与后台细粒度重算，使大型模型保持响应；Part Design 新增参数化去特征、装饰螺纹、多种阵列与起始偏移；Sketcher 支持跨模型边标注与更稳定的约束；FEM 引入自动六面体网格，BIM 增加查询报表工具。该版本基于 OpenCASCADE 8 构建并保留 OCCT 7 兼容性，同时修复了大量缺陷。",
+   "points": [
+    "核心支持多文档同时编辑，每个文档拥有独立的任务与撤销/重做栈，重算在后台细粒度执行以提升大模型响应性。",
+    "Part Design 新增参数化 Defeaturing、孔装饰螺纹、点/路径/圆周阵列以及 Pad/Pocket/Hole 等特征的起始偏移。",
+    "Sketcher 支持直接对草图外模型边标注尺寸，重叠几何的内部面更可靠，约束翻转问题减少。",
+    "FEM 通过 Gmsh 改进实现自动六面体网格，BIM 新增类 SQL 查询的 Report 工具，TechDraw 出图速度大幅提升。"
+   ],
+   "tags": [
+    "版本发布",
+    "OCCT",
+    "约束求解",
+    "网格处理",
+    "CAD渲染"
+   ],
+   "relevance": 4,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f24c40e4b4af",
+  "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+  "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Thomas Tian",
+  "published": "2026-12-03T15:00:00.000Z",
+  "fetched": "2026-12-03T15:16:25.111996Z",
+  "snippet": "As robots take on more varied tasks in complex environments, reasoning models become increasingly important for guiding their mobility using task intent and...",
+  "ai": {
+   "summary": "NVIDIA 将 Alpamayo 2 Edge 驾驶模型扩展为面向机器人导航的 2B 参数视觉-语言-动作（VLA）模型，根据相机观测与自然语言指令预测 waypoint（x, y, yaw）。该模型在室内房间导航与物体目标导航基准上取得最高成功率，并支持最多四路相机、可在 Jetson Thor 上实时推理。文章给出两条适配配方：用 Unitree G1 演示数据做监督微调（SFT）以适配人形机器人导航，以及用混合专家（MoE）路由融合越野专家以提升非铺装地形轨迹精度。",
+   "points": [
+    "Alpamayo 2 Edge for robotics 是 2B 参数 VLA 模型，从多相机图像与语言指令预测 waypoint，用于室内外具身导航。",
+    "在 room-to-room、room-across-room、object-goal 导航基准上成功率最高，且是参数量最小的对比模型。",
+    "提供 SFT 配方，用 Unitree G1 在 Matterport3D 中的演示微调人形导航，闭环仿真显示目标完成率提升。",
+    "MoE 配方融合 TartanDrive 越野专家，越野 minADE 降低 13.0%，同时恢复 5.6% 的公路精度。"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
   "id": "2d22143c58aa",
   "url": "https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/",
   "title": "Shader Model 6.10 is now in retail: AMD support for Agility SDK 1.621 and DirectStorage 1.4",
@@ -23,6 +77,32 @@
    ],
    "relevance": 3,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "b08ccb407bad",
+  "url": "https://arxiv.org/abs/2612.04317",
+  "title": "Output-sensitive Algorithms for Pareto sum",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Geri Gokaj",
+  "published": "2026-12-02T18:43:14.000Z",
+  "fetched": "2026-12-03T15:16:24.493465Z",
+  "snippet": "The Pareto sum of two sets $A, B \\subseteq \\mathbb{R}^d$ is the Pareto front of their Minkowski sum $A+B$. It arises frequently when multi-criteria optimization algorithms combine partial solutions and is a major bottleneck in route planning. Recent work has led to a thorough understanding of the tw…",
+  "ai": {
+   "summary": "本文研究两个 d 维点集的 Pareto 和（即 Minkowski 和的 Pareto 前沿）计算问题，该问题在多准则优化和路径规划中频繁出现。现有方法在三维及以上维度需要显式计算并存储整个 Minkowski 和，成为瓶颈。作者提出三种新算法：Sort & Skip、Spatial Subdivision 和基于最大空正交锥的 Pareto Sum，其中后两者在时间和空间上均具有输出敏感性。实验表明，Sort & Skip 在合成和真实数据上稳定优于现有方法，而另两种算法在小输出时能带来数量级加速。",
+   "points": [
+    "提出三种计算 Pareto 和的新算法，其中两种在时间和空间上均输出敏感，避免了显式存储整个 Minkowski 和。",
+    "Sort & Skip 算法简单且保证输出敏感空间，在实验中一致优于现有方法。",
+    "Spatial Subdivision 和基于最大空正交锥的算法在小输出时实现数量级加速。",
+    "在真实数据上验证了输出敏感性在实际工程中的重要性。"
+   ],
+   "tags": [
+    "计算几何",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -1566,36 +1646,6 @@
   }
  },
  {
-  "id": "a7680c6e7ee1",
-  "url": "https://www.youtube.com/watch?v=7Nl_a8KruMo",
-  "title": "[video] NVIDIA is lying to you about DLSS 5",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• analyzes DLSS 5 as a generative final rendering stage that uses a rendered frame and material, geometry, and lighting buffers\n• argues that predicted lighting is learned image synthesis rather than a physical lighting solution\n• shows that it cannot recover scene information absent from its inputs\n• discusses the implications for art direction, temporal consistency, and ownership of the final presentation",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该视频分析 DLSS 5 作为生成式最终渲染阶段：它利用已渲染帧以及材质、几何、光照缓冲，通过神经网络预测光照与最终画面。作者认为这属于学习式图像合成，而非物理光照求解，无法恢复输入中缺失的场景信息。视频还讨论了其对美术方向、时间一致性和最终画面归属权的影响。",
-   "points": [
-    "DLSS 5 被定位为生成式最终渲染阶段，输入包含材质、几何与光照缓冲。",
-    "预测光照本质是学习式图像合成，不是物理正确的光照求解。",
-    "无法恢复输入缓冲中不存在的场景信息，存在信息论上的上限。",
-    "涉及美术控制权、时间稳定性与最终画面归属等工程与制作问题。"
-   ],
-   "tags": [
-    "神经渲染",
-    "渲染管线",
-    "GPU驱动渲染"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "dde8cc6659da",
   "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
   "title": "Roberts quasirandom sequences in fixed point",
@@ -1712,6 +1762,36 @@
    "tags": [
     "PBR",
     "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "a7680c6e7ee1",
+  "url": "https://www.youtube.com/watch?v=7Nl_a8KruMo",
+  "title": "[video] NVIDIA is lying to you about DLSS 5",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• analyzes DLSS 5 as a generative final rendering stage that uses a rendered frame and material, geometry, and lighting buffers\n• argues that predicted lighting is learned image synthesis rather than a physical lighting solution\n• shows that it cannot recover scene information absent from its inputs\n• discusses the implications for art direction, temporal consistency, and ownership of the final presentation",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该视频分析 DLSS 5 作为生成式最终渲染阶段：它利用已渲染帧以及材质、几何、光照缓冲，通过神经网络预测光照与最终画面。作者认为这属于学习式图像合成，而非物理光照求解，无法恢复输入中缺失的场景信息。视频还讨论了其对美术方向、时间一致性和最终画面归属权的影响。",
+   "points": [
+    "DLSS 5 被定位为生成式最终渲染阶段，输入包含材质、几何与光照缓冲。",
+    "预测光照本质是学习式图像合成，不是物理正确的光照求解。",
+    "无法恢复输入缓冲中不存在的场景信息，存在信息论上的上限。",
+    "涉及美术控制权、时间稳定性与最终画面归属等工程与制作问题。"
+   ],
+   "tags": [
+    "神经渲染",
+    "渲染管线",
+    "GPU驱动渲染"
    ],
    "relevance": 2,
    "level": "进阶"
