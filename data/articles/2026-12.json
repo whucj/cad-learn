@@ -1,5 +1,59 @@
 [
  {
+  "id": "bcb6cbe88cfa",
+  "url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+  "title": "Combine Tile Code and SIMT Library Calls in One Kernel with NVIDIA CUDA Tile",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Dheemanth Manur",
+  "published": "2026-12-03T18:00:00.000Z",
+  "fetched": "2026-12-03T19:47:10.397929Z",
+  "snippet": "NVIDIA CUDA Tile enables you to write GPU kernels in terms of tiles instead of threads. You load a tile of data, operate on it as a whole, and store the result....",
+  "ai": {
+   "summary": "CUDA 13.5 引入 Tile/SIMT 互操作预览，允许 tile kernel 直接调用支持 tilelib 的 SIMT 库设备函数，避免通过全局内存交换中间结果。编译器 tileiras 根据 tile 形状、数据类型和目标 GPU 查询 tilelib，选择匹配的 SIMT 实现，并在编译期完成数据布局、共享内存分配和同步插入，生成单一 kernel。示例包括 cuTile Python 中通过 nvmath.tile.fft 调用 cuFFTDx，以及 C++ 中在 __tile_global__ 内核里调用库函数。分布式 3D FFT 和曲面重建案例展示了性能提升（1.5x–2.8x）。",
+   "points": [
+    "CUDA 13.5 预览 Tile/SIMT 互操作，tile kernel 可直接调用 SIMT 库设备函数，消除全局内存中转。",
+    "tilelib 文件描述库函数对 tile 代码的接口，编译器根据 tile 形状、数据类型和 GPU 选择实现并完成布局与同步。",
+    "支持 MathDx Tile 0.5.0（cuFFTDx、cuBLASDx、cuSolverDx、nvCOMPDx）、NVSHMEM 3.9.0 和 Warp 1.20.0。",
+    "曲面重建示例融合 Tensor Core 矩阵乘、Warp 光线投射和 MathDx 三角求解/Cholesky 分解，TF32 下加速 1.5x–2.8x。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8020e0008d8d",
+  "url": "https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/",
+  "title": "How to Validate an AI Factory Software Stack Ahead of Hardware Delivery",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Usha Kodali",
+  "published": "2026-12-03T17:56:44.000Z",
+  "fetched": "2026-12-03T19:47:10.397929Z",
+  "snippet": "Test the GPU stack without GPU hardware using NVIDIA Mokka, then run it on the NVIDIA DSX Air simulation platform. AI factories bring together some of the most...",
+  "ai": {
+   "summary": "NVIDIA Mokka 是一个开源项目，在普通 CPU 节点上模拟 GPU、SuperNIC 和交换网络，通过伪造 NVML、sysfs、设备节点和内核模块状态，让未修改的 nvidia-smi、device plugin、DRA driver、DCGM、GPU Operator 等工具以为自己在真实 GPU 上运行，从而在硬件到货前验证 Kubernetes GPU 软件栈。配合 NVIDIA DSX Air 平台，还能模拟 Spectrum-X 网络拓扑、NVLink 域和多节点规模，支持故障注入（如 Xid 错误）、扩展性测试和机架设计对比。",
+   "points": [
+    "Mokka 不是 GPU 模拟器，不执行 CUDA kernel，只模拟 GPU 与上层软件之间的接口（NVML、sysfs、设备节点等）。",
+    "可在 CPU 节点上运行未修改的 nvidia-smi、GPU Operator、DCGM 等工具，并支持 GB300、H100、B200 等 8 种 GPU profile。",
+    "DSX Air 补充真实网络拓扑、NVLink 域和多节点规模，使调度器看到真实的放置距离。",
+    "支持注入 Xid 错误、在 CI 中测试 Day 2 变更，以及部署前对比机架设计。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
   "id": "34b6cb99c4dc",
   "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
   "title": "FreeCAD 26.3",
@@ -1498,37 +1552,6 @@
   }
  },
  {
-  "id": "3d1139b148e4",
-  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
-  "title": "Being Preemptive With UDIM Atlases",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
-   "points": [
-    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
-    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
-    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
-    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
-   ],
-   "tags": [
-    "CAD渲染",
-    "GPU驱动渲染",
-    "性能优化",
-    "虚拟纹理"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "524ea888fb08",
   "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
   "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
@@ -1583,35 +1606,6 @@
     "GPU驱动渲染"
    ],
    "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "8d22c534679a",
-  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
-  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
-   "points": [
-    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
-    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
-    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
-    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
-   ],
-   "tags": [
-    "全局光照",
-    "光线追踪"
-   ],
-   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -1792,6 +1786,66 @@
     "神经渲染",
     "渲染管线",
     "GPU驱动渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "3d1139b148e4",
+  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
+  "title": "Being Preemptive With UDIM Atlases",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
+   "points": [
+    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
+    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
+    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
+    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
+   ],
+   "tags": [
+    "CAD渲染",
+    "GPU驱动渲染",
+    "性能优化",
+    "虚拟纹理"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8d22c534679a",
+  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
+  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
+   "points": [
+    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
+    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
+    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
+    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
+   ],
+   "tags": [
+    "全局光照",
+    "光线追踪"
    ],
    "relevance": 2,
    "level": "进阶"
