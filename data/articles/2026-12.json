@@ -1440,32 +1440,6 @@
   }
  },
  {
-  "id": "d418c4f02858",
-  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
-  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Hiral Jasani",
-  "published": "2026-12-01T19:00:00.000Z",
-  "fetched": "2026-12-01T22:57:23.888732Z",
-  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
-  "ai": {
-   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
-   "points": [
-    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
-    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
-    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
-    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
   "id": "634d171c27b9",
   "url": "https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/",
   "title": "NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks",
@@ -1487,6 +1461,32 @@
     "GPU架构",
     "性能优化",
     "版本发布"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "d418c4f02858",
+  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
+  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Hiral Jasani",
+  "published": "2026-12-01T19:00:00.000Z",
+  "fetched": "2026-12-01T22:57:23.888732Z",
+  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
+  "ai": {
+   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
+   "points": [
+    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
+    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
+    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
+    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
    ],
    "relevance": 1,
    "level": "进阶"
@@ -2386,31 +2386,34 @@
   }
  },
  {
-  "id": "8d22c534679a",
-  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
-  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
+  "id": "8a083b5eab09",
+  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
+  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
+  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
+   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
    "points": [
-    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
-    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
-    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
-    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
+    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
+    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
+    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
+    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
    ],
    "tags": [
-    "全局光照",
-    "光线追踪"
+    "GPU驱动渲染",
+    "LOD",
+    "剔除",
+    "MeshShader",
+    "CAD渲染"
    ],
-   "relevance": 2,
+   "relevance": 4,
    "level": "进阶"
   }
  },
@@ -2504,34 +2507,31 @@
   }
  },
  {
-  "id": "8a083b5eab09",
-  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
-  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
+  "id": "8d22c534679a",
+  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
+  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
+  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
+   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
    "points": [
-    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
-    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
-    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
-    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
+    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
+    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
+    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
+    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
    ],
    "tags": [
-    "GPU驱动渲染",
-    "LOD",
-    "剔除",
-    "MeshShader",
-    "CAD渲染"
+    "全局光照",
+    "光线追踪"
    ],
-   "relevance": 4,
+   "relevance": 2,
    "level": "进阶"
   }
  },
