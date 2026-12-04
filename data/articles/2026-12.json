@@ -1,5 +1,163 @@
 [
  {
+  "id": "ce6581fcb82a",
+  "url": "https://arxiv.org/abs/2612.06302",
+  "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Maya Vishnevsky",
+  "published": "2026-12-03T18:58:47.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a di…",
+  "ai": {
+   "summary": "这篇论文研究如何通过微调扩散生成模型来提升其创造性，使生成的图像超出原始输出分布。方法是用模型自身导出的距离函数作为奖励，鼓励生成与原始输出在感知上相距较远的图像，同时用 KL 惩罚保持分布接近预训练模型，无需外部监督或奖励函数。作者进一步指出，现有的扩散模型强化学习后训练方法可以直接优化这种 KL 正则化奖励目标，因此能用模型自身的新颖性信号自我强化创造力。实验覆盖二维分布、无条件 MNIST 和大规模文本到图像模型，微调后的模型通过标准采样即可生成结构连贯且新颖的输出。",
+   "points": [
+    "用模型自身导出的感知距离作为新颖性奖励，配合 KL 惩罚约束分布偏移。",
+    "无需外部监督或奖励函数即可微调扩散模型提升创造性。",
+    "现有扩散模型 RL 后训练方法可直接复用该目标，形成自我强化循环。",
+    "在二维分布、MNIST 和文本到图像模型上验证，标准采样即可生成新颖且连贯的样本。"
+   ],
+   "tags": [
+    "神经渲染"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "251b52f3366c",
+  "url": "https://arxiv.org/abs/2612.06267",
+  "title": "Automatic Data Parallel Rendering using ANARI Auto-Splitting",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Stefan Zellmann",
+  "published": "2026-12-03T18:49:56.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "One of the dominant challenges in sci-vis rendering is the size of data, in particular so when rendering is supposed to be done on GPUs. The typical approach to bypass the memory limit of a single GPU is to perform data-parallel rendering--typically via MPI--but doing this comes with non-trivial req…",
+  "ai": {
+   "summary": "针对科学可视化渲染中单 GPU 显存不足的问题，提出利用 ANARI API 特性实现自动数据并行多 GPU 渲染的方法。后端透明地完成数据划分与并行渲染，应用无需任何修改即可像使用单个大显存 GPU 一样工作。该方法降低了 MPI 等并行编程的门槛，使应用能直接受益于 GPU 渲染。",
+   "points": [
+    "利用 ANARI API 的若干特性，在后端自动完成数据划分与多 GPU 并行渲染。",
+    "应用无需修改代码或使用 MPI，即可透明地获得多 GPU 渲染能力。",
+    "目标是让应用像使用单个大显存 GPU 一样进行科学可视化渲染。",
+    "降低了数据并行渲染对应用和用户的要求。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "2784517302c9",
+  "url": "https://arxiv.org/abs/2612.06237",
+  "title": "QAPT: Question-Aware Path Tracing for Vision-Language Models",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Jiahui Fan",
+  "published": "2026-12-03T18:36:23.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Vision-language models (VLMs) are widely applied and evaluated on rendered images inside embodied-AI or agentic loops, where they serve as a reward or critic model. Recently, physically based path tracing (PT) is increasingly adopted in such pipelines for higher-fidelity rendering, but at considerab…",
+  "ai": {
+   "summary": "本文针对 VLM 在具身智能或智能体循环中作为奖励/评判模型时，物理正确的路径追踪（PT）采样成本过高的问题，提出 QAPT：一种问题感知的路径追踪管线。它先用 relevance 模块预测每个像素与路径分量对问题的贡献，再用 budget 模块预测采样预算，并按问题相关性分配样本；随后用微调的 sample-aware VLM 忽略无有效样本的区域。在合成 VQA 数据集上，QAPT 平均仅需 0.8 spp 即可获得更高准确率，在 RTX 4090 上实现约 10 FPS 的交互式 PT+VLM 循环，成功率提升约 20/54 个百分点，端到端加速 1.6–2.8 倍。",
+   "points": [
+    "提出问题感知的采样分配：relevance 模块评估像素与路径分量对 VLM 回答的重要性，budget 模块预测采样预算。",
+    "配合 sample-aware VLM 微调，使模型能忽略无有效样本区域，从而在极低采样率下保持回答准确率。",
+    "平均仅 0.8 spp 即可超越渲染与 VLM 加速基线，在 RTX 4090 上达到约 10 FPS 的交互式循环。",
+    "该方法面向 VLM 在环的智能体场景，属于渲染与视觉语言模型交叉的加速技术，而非 CAD 几何或 GPU 渲染管线核心主题。"
+   ],
+   "tags": [
+    "光线追踪",
+    "性能优化",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "ac160f27ac32",
+  "url": "https://arxiv.org/abs/2612.06233",
+  "title": "CADRoom3D: One Image, Shared Geometry, Structured Rooms",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Can Gümeli",
+  "published": "2026-12-03T18:34:32.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "CADRoom3D recovers CAD objects and room structure from a single image in a feed-forward manner. The result is a compact 3D representation of the scene in the image. Using shared scene-wide geometric features, CADRoom3D performs object-normalized pose regression and produces CAD retrieval embeddings …",
+  "ai": {
+   "summary": "CADRoom3D 提出一种从单张图像前馈式恢复 CAD 物体与房间结构的方法，输出紧凑的 3D 场景表示。它利用场景级共享几何特征进行物体归一化位姿回归，并生成 CAD 检索嵌入与平面集；在几何 transformer 主干上接轻量头，结合无 CAD 与 CAD 条件位姿假设以容忍不完美匹配。在 ScanNet 上，检索感知对齐精度从 21.0% 提升到 35.4%，相机视锥平面 AP 从 50.5% 提升到 69.6%，且 CAD 对齐可零样本泛化，8 物体图像推理仅需 63 ms。",
+   "points": [
+    "从单张图像前馈式恢复 CAD 物体与房间平面结构，输出紧凑 3D 表示。",
+    "使用场景级共享几何特征进行物体归一化位姿回归，并生成 CAD 检索嵌入与平面集。",
+    "融合无 CAD 与 CAD 条件位姿假设，提升对不完美检索匹配的鲁棒性。",
+    "在 ScanNet 上检索感知对齐精度与平面 AP 显著提升，推理速度快。"
+   ],
+   "tags": [
+    "CAD渲染",
+    "计算几何",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f1b4392593a3",
+  "url": "https://arxiv.org/abs/2612.06207",
+  "title": "Diffusion-Based View Synthesis Revisited",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Jian Zhang",
+  "published": "2026-12-03T18:18:46.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for N…",
+  "ai": {
+   "summary": "该工作重新审视了基于视频扩散模型的新视角合成（NVS）方法，提出核心原则：保留冻结骨干网络已有的能力，只训练其缺失的部分。作者通过探测发现，冻结的视频扩散模型已能将参考视角的内容迁移到目标视角，真正缺失的是精确的相机控制。为此，他们分析了现有条件范式的相机控制保真度，并提出一种能将条件信号准确路由到目标帧的架构，使单一模型同时支持稀疏视角与连续轨迹 NVS，弥合了两者长期的分野。结合训练与数据配方得到的 ViewNeXt 在多项基准上取得最佳感知质量，相机控制精度优于几何条件方法，且整个训练仅需 650 GPU 小时。",
+   "points": [
+    "发现冻结视频扩散模型已具备跨视角内容迁移能力，缺失的是精确相机控制。",
+    "提出条件信号到目标帧的精确路由架构，统一稀疏视角与连续轨迹 NVS。",
+    "ViewNeXt 在多项基准上感知质量最佳，相机控制精度超过几何条件方法。",
+    "训练课程仅 650 GPU 小时，验证了“只训练缺失部分”的原则。"
+   ],
+   "tags": [
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "a5439a4c98cd",
+  "url": "https://arxiv.org/abs/2612.06175",
+  "title": "A Mixed-Integer Optimization Approach for Finite 2D Tiling Problems",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Yossi Daniel",
+  "published": "2026-12-03T18:03:52.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Two-dimensional (2D) polygonal tiling presents challenging optimization tasks due to the combinatorial explosion of valid arrangements. We introduce a mixed-integer second-order cone programming (MI-SOCP) framework that maps the continuous search space to a discrete lattice grid, producing initial a…",
+  "ai": {
+   "summary": "该论文研究二维多边形拼图（如七巧板）的有限平铺优化问题，由于合法排列组合爆炸而难以求解。作者提出混合整数二阶锥规划（MI-SOCP）框架，先将连续搜索空间映射到离散格点网格，用网格限制的平移生成初始近似解，再通过微调优化（FTO）阶段将离散平移细化为连续坐标。为保证大规模变量空间的可计算性，设计了几何预处理流程，在优化前剪除对称和冗余的拓扑状态。在七巧板基准测试上，方法能高效得到高质量近似解，并满足严格的数值几何准则，可推广到3D及其他平铺问题。",
+   "points": [
+    "将2D多边形平铺建模为MI-SOCP问题，通过离散格点网格近似连续搜索空间。",
+    "引入FTO阶段将离散平移解精化为连续坐标，满足严格数值几何准则。",
+    "几何预处理剪除对称与冗余拓扑状态，提升大规模问题可计算性。",
+    "在七巧板基准上验证有效性，并可推广至3D平铺与空间优化应用。"
+   ],
+   "tags": [
+    "计算几何",
+    "约束求解",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "bcb6cbe88cfa",
   "url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
   "title": "Combine Tile Code and SIMT Library Calls in One Kernel with NVIDIA CUDA Tile",
@@ -54,6 +212,134 @@
   }
  },
  {
+  "id": "8138831afade",
+  "url": "https://arxiv.org/abs/2612.06154",
+  "title": "TEMPLE: Coarse and Uniform Local Linear Embeddings of Persistence Measures, and Which Windows Detect a Difference",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Pramita Bagchi",
+  "published": "2026-12-03T17:43:52.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "When two populations of persistence diagrams differ, where do they differ? In cosmological halo catalogs much of the difference lies in the collective behavior of thousands of short-lived features. Populations are compared through their mean measures, so we want coordinates that are linear, hence co…",
+  "ai": {
+   "summary": "本文研究持久性测度（persistence measures）的线性嵌入问题：希望找到既线性（可与平均运算交换）又局部的坐标，每个坐标只读取 birth-death 平面上的一个有界窗口，从而回答两组持久图（persistence diagram）究竟在平面何处不同。作者用 Lipschitz 常数定义上规范（upper gauge）、用从窗口合成最优传输势的代价定义下规范（lower gauge），在 Whitney 型覆盖上对每个二进半径使用局部截断帽函数，构造出 TEMPLE 嵌入，对任意 p-Wasserstein 距离都粗粒度且一致，并给出幅度引理来界定最优势。论文还分析了基于该嵌入的置换检验的局部功效，给出从先导数据选择窗口的闭式规则，以及有限截断的放置算法（线性时间常数因子近似与 PTAS），并在宇宙学晕星表与动力系统轨道上验证了理论预测。",
+   "points": [
+    "提出 TEMPLE：在 Whitney 覆盖上用各二进半径的局部截断帽函数构造线性、局部的持久性测度嵌入，适用于任意 p-Wasserstein 距离。",
+    "用上/下规范刻画嵌入质量，证明下规范为 t/polylog(t,n)、上规范为 n^{1-1/p} 且对加性映射是必需的，核心是界定最优传输势的幅度引理。",
+    "给出基于该嵌入的置换检验局部功效分析，以及从先导数据自动选择窗口的闭式规则和有限截断的放置算法（常数因子近似与 PTAS）。",
+    "实验表明窗口不仅能检测差异，还能在 birth-death 平面上定位差异位置；仅做检测时出生/死亡直方图往往效果相当。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "695d72ba20fc",
+  "url": "https://arxiv.org/abs/2612.06102",
+  "title": "Guillotine Cuts for Rectangle Packings and Independent Sets",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Rishikesh Gajjala",
+  "published": "2026-12-03T17:21:06.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Given a packing of $n$ axis-parallel rectangles, how many can we always separate by horizontal and vertical guillotine cuts? We show that the worst-case size of a largest guillotine-separable subfamily is $Θ(n/\\log^* n)$. For every fixed $\\varepsilon>0$, we also give a simple polynomial-time $(2+\\va…",
+  "ai": {
+   "summary": "该论文研究轴对齐矩形排布（packing）中可用水平/垂直 guillotine 切割分离的子族规模问题，证明最坏情况下最大 guillotine 可分子族大小为 Θ(n/log* n)，并给出对矩形最大独立集（maximum independent set of rectangles）的简单多项式时间 (2+ε)-近似算法，达到当前最优水平。属于计算几何中矩形排布与近似算法的理论工作，与 CAD 几何内核和 GPU 渲染核心主题关联较弱。",
+   "points": [
+    "证明矩形排布中最大 guillotine 可分子族的最坏规模为 Θ(n/log* n)",
+    "给出矩形最大独立集的 (2+ε)-近似多项式算法，匹配现有最优结果",
+    "方法基于 guillotine 切割结构分析，偏组合几何理论",
+    "与 B-Rep、NURBS、曲面求交、GPU 渲染等核心方向无直接关联"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "655b7b280074",
+  "url": "https://arxiv.org/abs/2612.06099",
+  "title": "Remaking left-to-right barcode reductions",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Jake Cordes",
+  "published": "2026-12-03T17:20:41.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Given a (co)boundary matrix, there are common reduction procedures that produce the barcode of its underlying filtration via matrix reduction. These procedures are each well-suited for different contexts, but the resulting reduction may need to be updated when different needs arise, such as recoveri…",
+  "ai": {
+   "summary": "本文研究持久同调中条形码（barcode）矩阵约简的维护问题：当过滤（filtration）发生变化或需要恢复代表（余）循环时，通常只能从头重算。作者提出两个算法：cosirup 是 sirup 的上同调版本，可在给定用从左到右列加法约简过的上边界矩阵及被移除单纯形集合时高效更新约简结果；第二个算法把从左到右约简矩阵的代表（余）循环恢复为标准条形码约简所得的结果。两者都要求约简过程中只做从左到右的列操作。实验表明在标准设定下优于已有方法和从头重算。",
+   "points": [
+    "cosirup 在过滤中删除单纯形后增量更新已约简的上边界矩阵，避免整体重算。",
+    "第二个算法将左到右约简得到的代表（余）循环转换为标准约简对应的循环。",
+    "两个算法都依赖约简仅使用从左到右列操作这一前提条件。",
+    "实验与现有方法及从头重算对比，在标准场景下效率更优。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "c5f38c809e4a",
+  "url": "https://arxiv.org/abs/2612.05985",
+  "title": "Tokenized Avatar Composition in a USD-ECS Runtime for Mixed Reality",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Llogari Casas",
+  "published": "2026-12-03T16:04:02.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Real-time avatars are central to games, social computing, and Mixed Reality (MR), but existing pipelines often resolve modular asset descriptions into monolithic runtime objects, making live customization and generative updates difficult.",
+  "ai": {
+   "summary": "该文章针对实时虚拟形象（avatar）在游戏、社交计算与混合现实（MR）中的模块化定制难题，提出在 USD-ECS 运行时中对 avatar 进行 token 化组合的方案。现有管线通常把模块化资产描述解析为单体运行时对象，导致实时定制与生成式更新困难；文章的核心思路是用 token 化表示配合 USD 场景描述与 ECS 运行时，实现可组合、可动态替换的 avatar 资产。摘要未给出具体算法与实验结论，属于系统架构层面的探索。",
+   "points": [
+    "问题：模块化 avatar 资产被烘焙为单体运行时对象，难以实时定制与生成式更新。",
+    "方法：在 USD-ECS 运行时中引入 token 化的 avatar 组合机制。",
+    "面向混合现实等实时场景，强调运行时可组合性与动态更新能力。",
+    "摘要未涉及几何内核或 GPU 渲染细节，与 CAD 渲染主题关联较弱。"
+   ],
+   "tags": [
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "bb9b6314bb9d",
+  "url": "https://arxiv.org/abs/2612.05934",
+  "title": "An Optimal Algorithm for Computing Minimal Homology Presentation and Resolution in $2$-parameter",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Tamal K. Dey",
+  "published": "2026-12-03T15:40:10.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Algorithms for computing minimal homology presentations from input chain complexes in $2$-parameter are known to run in cubic time $O(n^3)$, where $n$ is the largest rank of the input free chain modules in three consecutive degrees defining the homology. We show that these presentations and their ex…",
+  "ai": {
+   "summary": "该论文研究从2-参数链复形计算最小同调表示及其分解的算法。已有算法时间复杂度为O(n^3)，作者证明该问题可在Θ(n^ω)时间内完成（ω为矩阵乘法指数），并给出O(n^ω)算法，同时证明矩阵乘法可归约到该问题。算法基于Bauer等人的双序矩阵约简和Morozov-Skraba的核基计算，实现采用F2上的稀疏列约简，在2、3维同调上优于mpfree，在1维上较慢，多数分解基准上优于2pac。",
+   "points": [
+    "将最小同调表示与分解的计算复杂度从O(n^3)改进到Θ(n^ω)，达到矩阵乘法时间。",
+    "证明矩阵乘法可归约到该问题，建立了等价性。",
+    "算法结合双序矩阵约简与1-参数核基计算。",
+    "实现基于F2稀疏列约简，在2、3维同调上优于mpfree，多数分解基准上优于2pac。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
   "id": "34b6cb99c4dc",
   "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
   "title": "FreeCAD 26.3",
@@ -105,6 +391,554 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "2256bc521e43",
+  "url": "https://arxiv.org/abs/2612.05853",
+  "title": "Hardness of Approximation in $\\exists\\mathbb{R}$: Collinearity Logic, Order Types, and Stretchability",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Joseph Dorfer",
+  "published": "2026-12-03T14:54:44.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Given a set of variables and a set of constraints of the form \"$x,y$ and $z$ should be collinear, noncollinear, oriented clockwise or counterclockwise\", is it possible to place one point per variable in the plane such that all triples of points fulfill all the constraints imposed on their correspond…",
+  "ai": {
+   "summary": "本文研究 ∃ℝ 中两个问题的近似硬度：共线逻辑（collinearity logic）和序型可实现性（order type realizability），目标是在给定部分三元组约束下最大化满足的约束数。作者基于 Stade 的 ETR-INV 的 PCP 定理，证明当约束仅覆盖部分三元组时，这两个问题在特定精度内近似是 ∃ℝ-完全的，并提供了多个类似 ETR-INV 的 ∃ℝ-难近似问题工具箱。反之，当至少常数比例的三元组被约束时，问题存在 PTAS，从而在 P≠∃ℝ 假设下排除了近似硬度。该 PTAS 结合了半代数超图的正则引理与稠密约束满足问题的近似方案，并进一步扩展到伪线可拉伸性（pseudoline stretchability）的稠密实例。",
+   "points": [
+    "证明部分约束下的共线逻辑和序型可实现性在特定精度内近似是 ∃ℝ-完全的。",
+    "构造了多个类似 ETR-INV 的 ∃ℝ-难近似问题工具箱。",
+    "当约束比例达到常数时，两个问题存在 PTAS，排除了近似硬度（假设 P≠∃ℝ）。",
+    "将 PTAS 扩展到稠密伪线可拉伸性问题。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "d5858e18c440",
+  "url": "https://arxiv.org/abs/2612.05811",
+  "title": "Pollock Visual Algebra: Prime-Factor Drip Paintings with Homomorphic Composition and Geometric Resilience",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Leonardo Araújo",
+  "published": "2026-12-03T14:32:26.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Inspired by Jackson Pollock's drip paintings, we develop four prime-factor visual representations in which each prime seeds a deterministic trajectory in a distinct hue. We contrast two factor-driven generative grammars (Separate Strokes and Path Extent) with two monoid homomorphisms realizing Φ(ab)…",
+  "ai": {
+   "summary": "该论文受 Jackson Pollock 滴画启发，提出四种基于素因子的视觉表示：每个素数对应一条具有独特色调的确定性轨迹。作者对比了两种由因子驱动的生成语法（Separate Strokes、Path Extent）与两种满足 Φ(ab)=Φ(a)*Φ(b) 的幺半群同态（TMG 半透明叠涂、TTS 环面轨迹求和）。在 1≤n≤120 范围内，四种变体均实现 100% 精确 RGB 唯一性与模板可逆恢复；TMG 进一步扩展为单画布二进制消息编解码器，在几何与噪声基准下达到约 99.7% 的比特准确率，配合 BCH 纠错可实现 99.00% 精确恢复。",
+   "points": [
+    "提出四种素数驱动的确定性轨迹视觉表示，并区分生成语法与幺半群同态两类构造。",
+    "TMG 在连续衰减空间中精确满足同态组合，8 位 RGB 合成误差不超过 1 LSB。",
+    "1≤n≤120 时四种变体均实现 100% 精确 RGB 唯一性与模板可逆恢复。",
+    "TMG 扩展为二进制消息编解码器，结合 BCH(127,92,t=5) 纠错达到 99.00% 精确恢复。"
+   ],
+   "tags": [
+    "计算几何",
+    "神经渲染"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "43fc025f918f",
+  "url": "https://arxiv.org/abs/2612.05732",
+  "title": "Crossing Numbers in the Annulus Revisited",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Grzegorz Gutowski",
+  "published": "2026-12-03T14:01:46.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Given a drawing of a graph in the plane, one can count the number of crossings in different ways: the crossing number counts the total number of crossings, the pair crossing number counts the number of pairs of edges that cross, and the odd crossing number counts the number of pairs of edges that cr…",
+  "ai": {
+   "summary": "该论文研究环形区域（annulus）中图绘制的交叉数问题，即顶点按给定循环顺序放置在两个同心圆上、边绘制在环形区域内的二分图。作者通过一个简单的平均论证，证明了交叉数与对交叉数在环形设置下相等，解决了持续二十年的猜想；并将交叉数计算归约为网络中的单个最小 s-t 割问题。此外，证明了加权情况下奇交叉数是弱 NP 难的，并将结果推广到三孔球面，给出了首个多项式时间算法。",
+   "points": [
+    "证明了环形设置下交叉数等于对交叉数，解决了 Pelsmajer 等人提出的猜想。",
+    "将环形设置下交叉数的计算归约为单个最小 s-t 割问题，简化了原有线性规划方法。",
+    "证明了加权情况下奇交叉数的计算是弱 NP 难的。",
+    "将结果推广到三孔球面，给出了首个多项式时间算法，解决了 Schaefer 的开放问题。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "273eb83e5c4a",
+  "url": "https://arxiv.org/abs/2612.05618",
+  "title": "Boundary versus Coboundary Reduction: Geometry and Complexity",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Nello Blaser",
+  "published": "2026-12-03T12:54:09.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Coboundary reduction with clearing and apparent pairs often outperforms standard boundary reduction in practice, although both compute the same persistence barcode. We investigate how geometry constrains reduction cost for degree-one persistence of dense Vietoris--Rips and Čech filtrations on $m$ po…",
+  "ai": {
+   "summary": "本文研究持久同调计算中 boundary reduction 与 coboundary reduction 两种算法的几何复杂度差异。针对欧氏空间中 m 个点的稠密 Vietoris–Rips 与 Čech 过滤，作者证明相对邻域图中不属于最小生成树的边恰好对应 modified boundary pivots 与存活的 coboundary 列，并借助该图的稀疏性给出固定维数下 boundary reduction 为 O_d(m^6)、coboundary reduction 为 O_d(m^5) 的上界，排除了任意 clique 过滤的 Θ(m^7) 最坏情况；平面 Čech 过滤用 Gabriel 图得到相同界。文章还用直线点集与扰动正多边形两个构造给出紧界，说明几何构型会显著改变两种约化的代价。",
+   "points": [
+    "相对邻域图中非 MST 边精确刻画了 modified boundary pivots 与存活 coboundary 列。",
+    "固定维数下 Rips 过滤的约化代价上界为 boundary O_d(m^6)、coboundary O_d(m^5)。",
+    "平面 Čech 过滤借助 Gabriel 图得到相同复杂度界。",
+    "直线与扰动正多边形构造给出 Θ(m^4) 与 Θ(m^3) 的紧界，显示几何对约化代价的约束。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "7baff36c497e",
+  "url": "https://arxiv.org/abs/2612.05607",
+  "title": "Covering Things with Disjoint Things: From Segments to Planar Patches",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Madhumita Kundu",
+  "published": "2026-12-03T12:50:08.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Given a finite point set \\(P\\) and an integer \\(k\\), can we cover \\(P\\) with at most \\(k\\) pairwise disjoint geometric objects? A planar patch is a closed, bounded subset of a plane that contains the line segment between any two of its points. We study this question for covering with line segments a…",
+  "ai": {
+   "summary": "本文研究用至多 k 个两两不相交的几何对象覆盖给定点集的问题，对象分为线段和紧凸平面片。对于自由选择的线段，在任意维度 d 下给出了运行时间为 2^{O(k log(k+2))}|I|^{O(1)} 的固定参数可解算法，算法通过识别必须支撑解中线段所在的直线、有界搜索额外支撑线以及保持覆盖与不相交性的局部修复过程实现。对于候选线段由输入给出的离散情形，问题在平面内即 W[1]-难；对于自由选择的紧凸平面片，在 R^3 中已是 W[1]-难，即使要求每个片是至多 13 个顶点的凸多边形。",
+   "points": [
+    "自由选择线段覆盖点集且要求线段两两不相交的问题，在任意固定维度下是固定参数可解的，算法基于支撑线识别与局部修复。",
+    "当候选线段作为输入的一部分时，即使平面内该问题也是 W[1]-难的。",
+    "自由选择紧凸平面片覆盖点集的问题在 R^3 中 W[1]-难，且限制为二维凸多边形（顶点数≤13）时仍难。",
+    "研究区分了离散与连续两种覆盖设置，并给出了参数化复杂性的清晰边界。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "bac0439f6f97",
+  "url": "https://arxiv.org/abs/2612.05606",
+  "title": "TopoRefine: Geometry-Guided Topology Refinement for Native 3D Generation",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Dongfang Sun",
+  "published": "2026-12-03T12:49:43.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Recent advances in 3D generation have enabled the direct mesh generation with explicit vertices and faces, but their outputs may still lack fine details or contain unintended surface gaps. These defects can stem from misplaced or insufficient local vertices and may persist despite connectivity chang…",
+  "ai": {
+   "summary": "TopoRefine 针对 3D 生成网格中顶点位置错误或局部顶点不足导致的细节缺失与表面缝隙问题，提出几何引导的网格细化框架。该方法先将输入顶点编码为共享的隐式形状表示，据此预测局部顶点分配以指导坐标重建，使顶点数量与位置在同一几何上下文中耦合修正；随后通过 vertex-to-face 模块从细化后的顶点重建面片连接。实验表明其在几何精度与连接质量上达到 SOTA，可改善主流网格生成器的输出。",
+   "points": [
+    "联合细化顶点位置与局部顶点数量，再重建连接关系，解决顶点错位与不足导致的缺陷。",
+    "利用共享隐式形状表示耦合顶点数量与位置，保证局部修正与整体形状一致。",
+    "vertex-to-face 模块将几何修正融入最终网格的面片重建。",
+    "在多个领先网格生成器输出上取得 SOTA 的几何精度与连接质量。"
+   ],
+   "tags": [
+    "网格处理",
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "a8d01c8a0428",
+  "url": "https://arxiv.org/abs/2612.05581",
+  "title": "EditableWorlds: Editing Infinite Diffusion Worlds Without Retraining",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Vardhan Dongre",
+  "published": "2026-12-03T12:32:47.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Diffusion models can generate large and diverse worlds, but making persistent edits to specific regions remains difficult. We introduce EditableWorlds, a training-free framework for making local, persistent edits to diffusion-generated worlds using natural language. EditableWorlds represents a world…",
+  "ai": {
+   "summary": "EditableWorlds 提出一种无需重新训练的框架，用自然语言对扩散模型生成的大规模世界做局部、持久编辑。它把世界表示为随机种子加有序编辑历史，只重算编辑区域所需部分，复用未受影响内容。在地形实验中，该方法在四类编辑上达到与完全重生成相当的保真度，边界分数约为羽化粘贴的一半，编辑区域外像素完全保留，而完全重生成会改动 96.7% 的像素。回放 100 条编辑历史均与从头生成结果一致，局部更新重算窗口减少约 81%–99%。",
+   "points": [
+    "以种子加编辑历史表示世界，实现无需重训练的持久局部编辑",
+    "只重算编辑影响区域，编辑区域外像素完全不变",
+    "边界质量优于羽化粘贴，回放结果与从头生成一致",
+    "局部更新重算窗口比完全重生成少 81%–99%"
+   ],
+   "tags": [
+    "神经渲染",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "139e1ddf8692",
+  "url": "https://arxiv.org/abs/2612.05543",
+  "title": "ISSES: Real-Time Visualization of Solvent-Excluded Surfaces via Image-Space Construction",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Donggang Jia",
+  "published": "2026-12-03T11:56:54.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "The solvent-excluded surface (SES) reveals how molecular pockets and channels change along a molecular dynamics trajectory. During playback, a full-molecule rebuild generates patches throughout the assembly at each coordinate update, even for a close-up of one pocket or channel. To reduce this cost,…",
+  "ai": {
+   "summary": "ISSES 针对分子动力学轨迹中溶剂排除表面（SES）的实时可视化问题，提出了一种图像空间构建方法。传统方法在每次坐标更新时重建整个分子的表面补丁，开销巨大。ISSES 利用 van der Waals 深度限制每条相机射线可能首次击中 SES 的区间，并选择支撑区域与该区间重叠的原子，证明该选择保留了所有可能形成或裁剪可见补丁的原子（包括被遮挡原子）。然后从选中原子的完整三维邻域构建解析补丁，并渲染最近的合法交点。在三个轨迹和两个静态结构上，SES 构建速度比最快基线快 1.55–6.28 倍，GPU 内存峰值低，首次命中深度和覆盖率与 CPU 参考接近。",
+   "points": [
+    "利用 van der Waals 深度界定相机射线首次命中 SES 的区间，仅选择支撑区域重叠的原子，减少重建范围。",
+    "证明所选原子集合包含所有可能形成或裁剪可见补丁的原子，保证图像正确性。",
+    "从选中原子的完整三维邻域构建解析补丁，并渲染最近的合法交点。",
+    "在多个数据集上实现 1.55–6.28 倍加速，GPU 内存占用低，结果与 CPU 参考一致。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "性能优化",
+    "计算几何"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "75fc22780551",
+  "url": "https://arxiv.org/abs/2612.05455",
+  "title": "Persistent Homology of Full Flood Complexes",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Marco Campos",
+  "published": "2026-12-03T10:49:29.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "The Flood complex was introduced to approximate the persistent homology of large point clouds in low ambient dimension. We study full Flood, where every point is also a landmark, for finite point clouds $X\\subset\\mathbb{R}^d$ in general position, with $d\\ge2$. We give a four-point configuration in $…",
+  "ai": {
+   "summary": "该论文研究 full Flood 复形（所有点均为 landmark）的持久同调，用于近似低维空间中大规模点云的拓扑特征。作者构造了 R^3 中的四点反例，说明平面情形下 full Flood 与 Alpha 复形的同伦等价在高维不成立；但证明 full Flood 持久性可分解为 Alpha 持久性与相对持久性的直和。借助 Delaunay 纤维几何与离散 Morse 理论，证明额外区间只出现在 1 到 d-2 维，并给出瓶颈界与几何上界，将平面 landmark Flood 的近似保证推广到任意维点云。",
+   "points": [
+    "给出 R^3 四点反例，否定 full Flood 与 Alpha 在高维的同伦等价",
+    "证明 full Flood 持久性 = Alpha 持久性 ⊕ 相对持久性",
+    "用 Delaunay 纤维与离散 Morse 理论限定额外区间仅出现在 1..d-2 维",
+    "导出瓶颈界并将平面近似保证推广到任意维点云"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "9e085bcd0d32",
+  "url": "https://arxiv.org/abs/2612.05415",
+  "title": "Almost all pairs of convex polyhedra have no common unfolding",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Erik D. Demaine",
+  "published": "2026-12-03T10:18:18.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "A common unfolding of two convex polyhedra of equal surface area is a simple polygon that is an unfolding of each of them, obtained by cutting the surface along a tree that need not follow the edges. To our knowledge, no pair of convex polyhedra was known to have none. We show that almost all pairs …",
+  "ai": {
+   "summary": "该论文研究两个等表面积的凸多面体是否存在共同的展开（common unfolding），即一个简单多边形能分别展开两个多面体。此前未知是否存在没有共同展开的多面体对。作者证明几乎所有的凸多面体对都没有共同展开：对于给定的顶点数，具有共同展开的多面体对的曲率集合是零测集。证明通过将共同展开的面积表示为闭合折线的有符号面积，并利用线性方程组和域嵌入（Galois separation）来分离曲率条件。",
+   "points": [
+    "证明几乎所有的凸多面体对都没有共同展开，具有共同展开的曲率集合是零测集。",
+    "给出两个凸多面体没有共同展开的充分条件：顶点曲率不能划分为三个非空集合使曲率差为π的倍数，且存在域嵌入将曲率映射为满足特定符号条件的角度。",
+    "将共同展开的面积表示为闭合折线的有符号面积，该折线顶点满足有限线性方程组。",
+    "通过域嵌入后两个表达式分别非正和非负，从而导出矛盾。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "0bd0bb2ffc47",
+  "url": "https://arxiv.org/abs/2612.05392",
+  "title": "Optimal Balanced Separators for Mixed Ball and Sphere Graphs",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Jack Spalding-Jamieson",
+  "published": "2026-12-03T10:07:12.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "For any dimension $d$, we show that the intersection graph of a set of balls and spheres in $\\mathbb{R}^d$ admits a $2/3$-balanced vertex separator of size $O(\\sqrt{d}m^{1/d}n^{1-2/d})$, and that such a separator can be found in expected linear time when the adjacency lists are given together with t…",
+  "ai": {
+   "summary": "该论文研究球与球面（balls and spheres）混合交图的平衡顶点分隔符问题。证明了在任意维度 d 下，存在大小为 O(√d·m^{1/d}·n^{1-2/d}) 的 2/3-平衡分隔符，并给出在给定几何表示与邻接表时期望线性时间的构造算法。该结果将 Fox 与 Tidor 近期结果中对 d 的指数依赖改进为 √d，且统一处理球、球面及其混合情形，分隔符大小在常数因子内最优。",
+   "points": [
+    "证明球与球面混合交图存在大小为 O(√d·m^{1/d}·n^{1-2/d}) 的 2/3-平衡顶点分隔符。",
+    "给出期望线性时间的构造算法，前提是同时给定邻接表与几何表示。",
+    "将维度 d 的依赖从指数级改进为 √d，并统一了球、球面及混合情形的处理。",
+    "分隔符大小在常数因子内达到最优，即使 d 不是常数。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "70fad20c47e1",
+  "url": "https://arxiv.org/abs/2612.05360",
+  "title": "The Complexity of Connecting Polygons",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Tonan Kamata",
+  "published": "2026-12-03T09:46:28.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "We study the computational complexity of Connected Polygon Assembly (CONN), which isolates the connectivity requirement in polygon assembly. Given simple polygons with rational vertices, the problem asks whether they can be translated and rotated with pairwise disjoint interiors so that the interior…",
+  "ai": {
+   "summary": "本文研究连通多边形装配问题（CONN）的计算复杂性，该问题要求将简单多边形通过平移和旋转放置，使内部两两不相交且并集内部连通。作者证明 CONN 与一个新的问题 Planar-Length-List ETR（PLL-ETR）多项式时间多一等价，后者的复杂性介于 NP 与 ∃ℝ 之间。此外，CONN 属于 NP 当且仅当 Planar Square-Root Sum 属于 NP。最后，仅允许平移时 CONN 是强 NP 完全的，而允许旋转时任意有限非空凸多边形族均可装配成简单多边形。",
+   "points": [
+    "CONN 问题被证明与 PLL-ETR 多项式时间等价，其复杂性介于 NP 和 ∃ℝ 之间。",
+    "CONN 属于 NP 当且仅当 PlanarSqrtSum 属于 NP，建立了与平方根和问题的联系。",
+    "仅允许平移时 CONN 是强 NP 完全的，而允许旋转时凸多边形族总能装配成简单多边形。",
+    "该工作从计算复杂性角度刻画了多边形装配中连通性约束的难度。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "8c8f0e1ea741",
+  "url": "https://arxiv.org/abs/2612.05199",
+  "title": "SARe++: Appearance-Aware 3D Fragment Reassembly with Online Diffusion Reinforcement",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Hanze Jia",
+  "published": "2026-12-03T08:08:56.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Real-world fragment reassembly often requires both surface appearance and assembly-level structural feedback. However, existing generative methods remain largely geometry-centric, leaving texture cues under-exploited. They also suffer from a mismatch between training and evaluation, as local denoisi…",
+  "ai": {
+   "summary": "SARe++ 针对 3D 碎片重组任务，指出现有生成式方法偏重几何而忽略纹理线索，且训练目标与最终装配质量不匹配。作者构建了保持几何的纹理增强流程，提出 SARe-Tex 机制在相同表面查询点融合几何与纹理 token 来条件化整流流生成器，并引入 Reassembly Reinforcement Fine-Tuning (RRF) 用装配级奖励微调流模型。实验表明纹理条件与强化微调互补，在多种碎片重组设置下取得最佳性能。",
+   "points": [
+    "构建几何保持的纹理增强管线，为碎片重组补充表面外观数据。",
+    "SARe-Tex 在相同表面查询位置对齐并融合几何与纹理 token，条件化整流流生成器。",
+    "RRF 以完整候选装配的装配级奖励对基于流的重组生成器进行强化微调。",
+    "在增强与原生纹理数据集上，外观线索与装配反馈互补提升重组质量。"
+   ],
+   "tags": [
+    "网格处理",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "5a9b62ca66cf",
+  "url": "https://arxiv.org/abs/2612.05183",
+  "title": "Lip Readers Are Good Teachers but Blind Critics: Lip-Reading-Supervised Latent Diffusion for a Photoreal Digital Human",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Kaloyan Chernev",
+  "published": "2026-12-03T07:54:33.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "We make the mouth of a photoreal game-engine character (a MetaHuman) readable by fine-tuning a latent-diffusion lip-sync model, LatentSync 1.6, with the loss of an automatic lip reader. The lip reader scores a one-step estimate of the clean frames. Alongside it are a regulariser towards the stock mo…",
+  "ai": {
+   "summary": "该论文针对逼真数字人（MetaHuman）的嘴部可读性问题，提出用自动唇读器作为损失函数来微调潜扩散唇同步模型 LatentSync 1.6，使渲染出的嘴部动作更易被读唇。方法上结合了向原始模型的正则项、时间项和嘴部重建项，并引入两个不同模型家族的唇读器（auto_avsr 和 AV-HuBERT）进行评分。实验表明，在未见过的 Harvard 句子测试集上，词错误率从原始渲染的 75%/78% 降至 22%/32%，且增益主要来自唇读监督而非角色适应。研究还发现唇读器是“好老师但盲评论家”，无法捕捉闪烁、抽搐等视觉缺陷，并针对抽搐问题通过时间平滑、时间联合去噪和原生帧率渲染进行了修复。",
+   "points": [
+    "使用自动唇读器（auto_avsr 和 AV-HuBERT）作为损失函数微调 LatentSync 1.6，显著提升数字人嘴部可读性。",
+    "在 60 个 Harvard 句子测试集上，词错误率从 75%/78% 降至 22%/32%，控制实验证明增益来自唇读监督。",
+    "唇读器无法感知闪烁、抽搐等视觉缺陷，需额外时间平滑和重建项来修复。",
+    "整个流程仅使用 73 美元租用 GPU 时间，并公开了完整协议和配方。"
+   ],
+   "tags": [
+    "神经渲染",
+    "数字人",
+    "唇读",
+    "扩散模型"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "a94b698f389b",
+  "url": "https://arxiv.org/abs/2612.04915",
+  "title": "Wayfarer: Expanding Explorable 3D Worlds via Consistency-Driven Image Generation",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Zhaorong Wang",
+  "published": "2026-12-03T03:37:11.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "We present Wayfarer, a training-free method that builds and expands 3D Gaussian Splatting (3DGS) worlds from an image or text prompt, supporting all-direction viewing and exploration far from the starting position. Maintaining consistency over such expansion is challenging: video-based methods build…",
+  "ai": {
+   "summary": "Wayfarer 是一种无需训练的方法，它从单张图像或文本提示出发，构建并扩展 3D Gaussian Splatting (3DGS) 世界，支持全方向观察，并支持在远离起始位置处探索。针对长路径扩展中的一致性问题，该方法把已累积的 3D 世界同时作为图像生成的条件和一致性校验的参照：生成器只补全未见区域与缺失细节，避免破坏已观测内容；并用 VLM agent 系统检查生成全景与更新后 3D 世界的一致性，反馈指导修复与后续扩展。实验表明，在长路径上，该方法比现有方法生成的世界更清晰、更完整，并支持编辑世界与引导探索方向等交互。",
+   "points": [
+    "以累积 3D 世界为条件约束图像生成，只补全未见区域，减少长路径上的不一致累积",
+    "用 VLM agent 校验全景图与 3D 世界的一致性，并据此修复和指导扩展",
+    "在长路径探索中比基于视频或全景融合的现有方法更清晰、更完整",
+    "支持用户编辑世界与引导探索方向等交互"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "全局光照"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "56c0c89eab19",
+  "url": "https://arxiv.org/abs/2612.04761",
+  "title": "Space between Views",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Gurutva Patle",
+  "published": "2026-12-03T00:22:33.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "Reliable virtual walkthroughs require consistent reconstruction between captured viewpoints, yet practical requirements for sparse capture remain difficult to establish. We introduce a real-world database that combines measured, forward-facing camera grids with independently captured dense trajector…",
+  "ai": {
+   "summary": "该论文针对稀疏视角采集下虚拟漫游重建质量难以评估的问题，构建了一个真实世界数据集：将实测的正向相机网格与独立采集的密集轨迹、离网格测试视角相结合，从而可控地研究相机间距、视角数量与空间排布（线、面、体）对重建的影响。评估发现视角数量本身不足以刻画稀疏性，聚合指标会掩盖训练视角之间的局部失败。基于对重复伪影的分析，作者提出 RoMa-based 几何初始化，改善了训练视角之间的重建；固定预算的相机放置研究表明，按场景内容分布相机可提升测试轨迹上的质量。",
+   "points": [
+    "构建了含实测相机网格、密集轨迹与离网格测试视角的真实数据集，可系统控制相机间距、数量与空间排布。",
+    "实验表明视角数量不能单独表征稀疏性，聚合指标会掩盖训练视角间的局部重建失败。",
+    "提出基于 RoMa 的几何初始化，显著改善训练视角之间的重建质量。",
+    "固定预算放置实验显示按场景内容分布相机可提升测试轨迹上的合成质量。"
+   ],
+   "tags": [
+    "神经渲染",
+    "三维重建",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "13f1c3a2970d",
+  "url": "https://arxiv.org/abs/2612.04759",
+  "title": "Nostos: Towards Place Permanence in Interactive World Generation",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Guoxi Huang",
+  "published": "2026-12-03T00:20:18.000Z",
+  "fetched": "2026-12-04T05:27:15.611549Z",
+  "snippet": "When a user explores an interactive video world and returns to an earlier viewpoint, the surrounding scene should still be there even as characters and vehicles move on. Current streaming world models lack this place permanence: even with a full lifelong key-value (KV) cache, past tokens remain in t…",
+  "ai": {
+   "summary": "Nostos 针对交互式视频世界生成中的“地点持久性”问题：用户返回先前视角时，场景应保持不变，但现有流式世界模型因过去 token 保留在原相机视角而导致场景漂移。该方法提出一种视图对齐的投影记忆，仅增加 0.115% 可训练参数，不修改骨干网络或 KV 缓存；通过 3D 视锥重叠检索近期与长期历史视图，在像素空间 warp 到当前相机，并利用因果可靠性线索重新编码。为避免将运动主体拖回过去姿态，采用基于因果过去前缀训练的 reader，结合静态表面先验与 Null-slotted 交叉注意力，仅在高噪声去噪步注入条件以锚定粗 3D 布局。实验表明，在第三人称游戏循环和 CARLA 中，重访背景 PSNR 分别从 10.78 提升至 16.46 dB、8.55 提升至 14.46 dB，并优于 Matrix-Game 3.5 等方法。",
+   "points": [
+    "提出视图对齐的投影记忆机制，通过 3D 视锥重叠检索历史视图并 warp 到当前相机，实现流式视频扩散 Transformer 中的地点持久性。",
+    "仅增加 0.115% 可训练参数，不修改骨干网络与 KV 缓存，保持轻量高效。",
+    "设计因果 reader 与 Null-slotted 交叉注意力，利用静态表面先验区分静态结构与运动主体，避免运动物体被拖回过去姿态。",
+    "仅在高噪声去噪步注入条件以锚定 3D 布局，低噪声步不加条件以避免单目 warp 误差导致的纹理模糊。"
+   ],
+   "tags": [
+    "神经渲染",
+    "光线追踪",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "516ab2b5e756",
+  "url": "https://arxiv.org/abs/2612.04742",
+  "title": "Thrackle-based Optimization of Simplicial Refinement with the Reduced Coxeter-Freudenthal-Kuhn Decomposition",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "John I. Parks",
+  "published": "2026-12-02T23:21:39.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Adaptive refinement refers to locally subdividing a triangulation near an object or region of interest. In practice, it is crucial to control both the number of simplices and their shape quality. Despite extensive work in two and three dimensions, meeting these requirements remains challenging in hi…",
+  "ai": {
+   "summary": "针对高维单纯形网格自适应细分中单元数量激增和形状质量难以控制的问题，提出基于 Coxeter-Freudenthal-Kuhn (CFK) 分解的细分策略。利用 thrackle 图论形式化编码 CFK 分解，将几何问题转化为组合条件。引入 reduced CFK 分解，以完整 CFK 为模板保留指定边中点并收缩不需要的单元，建立几何可嵌入性的组合判据。将收缩选择建模为约束优化问题，并给出 2-SAT 公式化，在最高六维进行基准测试。",
+   "points": [
+    "用 thrackle 编码 CFK 分解，将几何可嵌入性问题转化为组合条件。",
+    "提出 reduced CFK 分解，通过保留边中点并收缩单元来减少网格规模。",
+    "将收缩选择转化为约束优化问题，并利用可嵌入性判据得到 2-SAT 公式。",
+    "在最高六维的基准测试中验证了方法的有效性。"
+   ],
+   "tags": [
+    "网格处理",
+    "计算几何"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "34f23f57cb9e",
+  "url": "https://arxiv.org/abs/2612.04740",
+  "title": "Programmable Geometry using Kirigami Derived from Auxetic Mechanisms",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Niraj Kamal Karunanidhi",
+  "published": "2026-12-02T23:19:28.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "An auxetic mechanism is a structure with a negative Poisson's ratio. This means that when it is stretched in one direction, it also expands in the others. Such mechanisms have a wide range of applications, from meta-biomaterials to architecture, across different scales. Mechanisms with rotating elem…",
+  "ai": {
+   "summary": "本文研究如何用剪纸（kirigami）结构实现可编程几何形状，以替代传统依赖球铰或柔性铰链的负泊松比机构。作者从负泊松比机构的开放状态推导出一类剪纸，通过将折痕切成翻片并引入三个全长铰链来替代球铰，并通过锁定翻片与板的铰链角度来控制关节轴，从而编程从平面到目标曲面的变形轨迹。弹性模拟表明，单个驱动铰链即可使平板变形为帽形、圆柱、鞍形、脊形和钟形，且无自交、板应变低于0.1%。此外，研究揭示了由六块板围成的环构成Bricard连杆，并用三层纸原型验证了该剪纸可作为可编程多层负泊松比机构的单层。",
+   "points": [
+    "提出从负泊松比机构推导剪纸的方法，用全长铰链替代球铰，减少零件数量。",
+    "通过锁定翻片角度设定关节轴，编程平面到曲面的变形轨迹。",
+    "弹性模拟验证了多种目标形状的变形，应变低于0.1%且无自交。",
+    "发现六板环构成Bricard连杆，并制作三层纸原型演示多层机构。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "180b5f33c822",
+  "url": "https://arxiv.org/abs/2612.04694",
+  "title": "Computing Optimal Persistent Volumes: Algorithms via Search and NP-hardness in General",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Tao Hou",
+  "published": "2026-12-02T22:26:33.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Persistence representatives, especially the optimal ones, have been important augmentations to the persistence barcodes. Traditionally, one often computes optimal cycle representatives for persistence, also called persistent cycles, which represent the homology classes born and dying with the bars. …",
+  "ai": {
+   "summary": "本文研究持久体积（persistent volumes）的计算复杂性，这是持久条码的一种最优代表。作者首先证明对于 p≥2，计算最优持久 p-体积是 NP-hard 的；然后提出两个算法结果：针对 p-流形，给出近线性时间算法；针对任意过滤，给出以解大小和最大 coface 度为参数的固定参数可解（FPT）算法。该工作深化了对持久同调代表计算复杂性的理解，并为实际计算提供了理论依据。",
+   "points": [
+    "证明计算最优持久 p-体积对于 p≥2 是 NP-hard 的。",
+    "针对 p-流形，提出近线性时间算法计算最优持久 p-体积。",
+    "针对任意过滤，提出以解大小和最大 coface 度为参数的 FPT 算法。",
+    "持久体积能揭示特征死亡时 killing chain 的形成过程，补充了持久循环的信息。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "f853cd074168",
+  "url": "https://arxiv.org/abs/2612.04591",
+  "title": "Simple Linear-Time Polygon Triangulation",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Justin Dallant",
+  "published": "2026-12-02T20:13:02.000Z",
+  "fetched": "2026-12-04T05:27:08.615812Z",
+  "snippet": "Chazelle's linear-time algorithm for triangulating a simple polygon is a landmark of computational geometry, but it is notoriously complicated. We present a simplified version which we believe could be taught in a single lecture.",
+  "ai": {
+   "summary": "本文针对 Chazelle 提出的线性时间简单多边形三角剖分算法给出简化版本。Chazelle 原算法是计算几何的里程碑，但以极其复杂著称；作者将其重构为可在单次课程中讲授的形式。该工作属于计算几何理论层面的简化与教学化，不涉及 CAD 几何内核的 B-Rep、NURBS 或布尔运算，也不涉及 GPU 渲染。",
+   "points": [
+    "简化 Chazelle 线性时间简单多边形三角剖分算法，降低理解与教学门槛",
+    "原算法是计算几何里程碑但实现与讲解极为复杂",
+    "属于计算几何理论/教学性质，不直接面向 CAD 内核工程实现",
+    "与 GPU 驱动渲染和 CAD 渲染主题无关"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -1552,6 +2386,35 @@
   }
  },
  {
+  "id": "8d22c534679a",
+  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
+  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
+   "points": [
+    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
+    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
+    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
+    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
+   ],
+   "tags": [
+    "全局光照",
+    "光线追踪"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "524ea888fb08",
   "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
   "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
@@ -1576,66 +2439,6 @@
     "性能优化"
    ],
    "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
-  "id": "c73ca3ced6d9",
-  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
-  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
-   "points": [
-    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
-    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
-    "强调用实测数据验证每次优化，而非依赖计数器猜测",
-    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
-   ],
-   "tags": [
-    "性能优化",
-    "渲染管线",
-    "GPU驱动渲染"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "e126d81ebc34",
-  "url": "https://gpfault.net/posts/roughness.html",
-  "title": "What is 'Roughness' Really?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
-   "points": [
-    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
-    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
-    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
-    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
-   ],
-   "tags": [
-    "PBR",
-    "着色器",
-    "渲染管线"
-   ],
-   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -1823,31 +2626,62 @@
   }
  },
  {
-  "id": "8d22c534679a",
-  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
-  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
+  "id": "c73ca3ced6d9",
+  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
+  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
+  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
+   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
    "points": [
-    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
-    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
-    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
-    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
+    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
+    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
+    "强调用实测数据验证每次优化，而非依赖计数器猜测",
+    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
    ],
    "tags": [
-    "全局光照",
-    "光线追踪"
+    "性能优化",
+    "渲染管线",
+    "GPU驱动渲染"
    ],
-   "relevance": 2,
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "e126d81ebc34",
+  "url": "https://gpfault.net/posts/roughness.html",
+  "title": "What is 'Roughness' Really?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
+   "points": [
+    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
+    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
+    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
+    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
+   ],
+   "tags": [
+    "PBR",
+    "着色器",
+    "渲染管线"
+   ],
+   "relevance": 3,
    "level": "进阶"
   }
  },
