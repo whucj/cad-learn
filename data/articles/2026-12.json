@@ -1,5 +1,136 @@
 [
  {
+  "id": "41894592db06",
+  "url": "https://github.com/google/filament/releases/tag/v1.81.1",
+  "title": "filament v1.81.1",
+  "source": "Filament Releases",
+  "topic": "rendering",
+  "author": "poweifeng",
+  "published": "2026-12-04T19:17:09.000Z",
+  "fetched": "2026-12-04T21:07:26.550330Z",
+  "snippet": "utils: bitset is no longer over-aligned to 16 bytes, which fixes a crash (SIGBUS) creating Vulkan descriptor-set layouts on 32-bit ARM",
+  "ai": {
+   "summary": "Filament v1.81.1 是一个小型修复版本，主要改动是 utils 中的 bitset 不再强制 16 字节对齐。这一改动修复了在 32 位 ARM 平台上创建 Vulkan descriptor-set layout 时触发的 SIGBUS 崩溃。该版本没有引入新的渲染或几何功能，属于稳定性修复。",
+   "points": [
+    "bitset 取消 16 字节过度对齐，避免 32 位 ARM 上的对齐相关崩溃",
+    "修复了在 32 位 ARM 上创建 Vulkan descriptor-set layout 时的 SIGBUS 崩溃",
+    "属于补丁版本，无新增渲染特性或 API 变更"
+   ],
+   "tags": [
+    "Vulkan",
+    "版本发布",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "636a18993e60",
+  "url": "https://github.com/google/filament/releases/tag/rc%2F1.81.2-cut",
+  "title": "filament rc/1.81.2-cut",
+  "source": "Filament Releases",
+  "topic": "rendering",
+  "author": "poweifeng",
+  "published": "2026-12-04T18:37:35.000Z",
+  "fetched": "2026-12-04T21:07:26.550330Z",
+  "snippet": "Release Filament 1.81.1",
+  "ai": {
+   "summary": "这是 Google Filament 渲染引擎的 rc/1.81.2-cut 发布标签页面，正文内容主要是 GitHub 页面加载失败的错误提示，没有提供任何实际的发布说明或变更日志。因此无法判断该版本在几何建模或渲染方面有哪些具体改动。Filament 是面向移动端和桌面端的实时 PBR 渲染引擎，与 CAD 渲染有一定关联，但本条信息本身没有可学习的技术内容。",
+   "points": [
+    "页面正文为 GitHub 加载错误提示，未包含实际发布说明",
+    "无法获取 1.81.2-cut 的具体功能或修复内容",
+    "Filament 是实时 PBR 渲染引擎，与 CAD 渲染方向有间接关联"
+   ],
+   "tags": [
+    "PBR",
+    "渲染管线",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "d61545bda0eb",
+  "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+  "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Rajath Narasimha",
+  "published": "2026-12-04T17:49:23.000Z",
+  "fetched": "2026-12-04T21:07:27.087498Z",
+  "snippet": "When a new open model is released, inference teams need to get it into production quickly and efficiently. That means selecting a compatible checkpoint,...",
+  "ai": {
+   "summary": "NVIDIA 介绍了其 NIM 微服务通过自动化 agentic 调优流程，在保持模型权重、精度、GPU 拓扑和上下文长度不变的前提下，针对 KV cache 精度、批大小、CUDA graph 捕获尺寸、kernel 选择与投机解码等运行时参数进行调优，从而在 Blackwell 与 Hopper GPU 上为开源模型带来最高 2 倍的单 GPU 输出 token 吞吐。在 37 个开源模型上的基准测试显示几何平均提升 1.39 倍，并给出了 Gemma、Llama、Nemotron、GPT-OSS 等模型的具体加速数据。",
+   "points": [
+    "调优仅限运行时配置（KV cache 数据类型、批处理 token 预算、CUDA graph 尺寸、kernel 后端、投机解码），模型权重与精度固定不变。",
+    "基准以平均输出 token 吞吐为目标，约束 ITL ≤ 20ms、TTFT ≤ 10s，并在相同并发下与默认 vLLM 配置对比。",
+    "37 个开源模型在 B200/H200/GB300 上几何平均提升 1.39 倍，最高达 2.01 倍（Gemma 4 26B 于 H200）。",
+    "不同架构收益来源不同：dense 模型受益于 B200 显存带宽，MoE 模型在 H200 上更多受益于投机解码。"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "727a66b4c404",
+  "url": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
+  "title": "GenSS: Generative supersampling for real-time path tracing",
+  "source": "AMD GPUOpen",
+  "topic": "rendering",
+  "published": "2026-12-04T16:00:00.000Z",
+  "fetched": "2026-12-04T21:07:26.657875Z",
+  "snippet": "Read how GenSS, presented at SIGGRAPH Asia 2026, starts a generative model from the scene's geometry instead of noise and steers it with traced light to produce sharp path-traced frames from 0.25 samples per pixel.",
+  "ai": {
+   "summary": "GenSS 是 AMD 在 SIGGRAPH Asia 2026 展示的生成式超采样研究，用于实时路径追踪。与从噪声出发的传统降噪不同，它从场景几何（如 G-buffer 与几何信息）出发构建生成模型，并用追踪到的光照信息引导，从而在每像素仅 0.25 个采样（0.25 spp）的极低采样率下生成清晰的路径追踪画面。其意义在于大幅降低路径追踪的采样成本，为实时渲染提供新的生成式重建思路。",
+   "points": [
+    "以场景几何而非噪声作为生成模型的起点，用追踪光照引导重建。",
+    "在 0.25 samples per pixel 的极低采样率下输出清晰的路径追踪帧。",
+    "属于生成式超采样/降噪方向，与 AMD FSR Ray Regeneration 这类 ML 实时降噪器同属一条技术路线。",
+    "对 CAD 渲染的潜在价值在于低采样实时全局光照与光线追踪预览。"
+   ],
+   "tags": [
+    "光线追踪",
+    "全局光照",
+    "神经渲染",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "911ede9dcad8",
+  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Connor Pedersen",
+  "published": "2026-12-04T16:00:00.000Z",
+  "fetched": "2026-12-04T21:07:27.087498Z",
+  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+  "ai": {
+   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
+   "points": [
+    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
+    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
+    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
+    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "ce6581fcb82a",
   "url": "https://arxiv.org/abs/2612.06302",
   "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
