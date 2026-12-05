@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T01:09:18.506427Z",
+ "generatedAt": "2026-12-05T04:36:40.158533Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -84,9 +84,8 @@
   {
    "name": "Aras Pranckevičius 博客",
    "topic": "rendering",
-   "ok": true,
-   "items": 40,
-   "added": 0
+   "ok": false,
+   "error": "网络错误：TimeoutException after 0:00:25.000000: Future not completed"
   },
   {
    "name": "Interplay of Light",
@@ -142,7 +141,7 @@
    "topic": "general",
    "ok": true,
    "items": 10,
-   "added": 10
+   "added": 0
   }
  ]
 }
