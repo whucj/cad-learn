@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T21:07:42.199513Z",
+ "generatedAt": "2026-12-05T01:09:18.506427Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -100,21 +100,21 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 2
+   "added": 0
   },
   {
    "name": "AMD GPUOpen",
    "topic": "rendering",
    "ok": true,
    "items": 10,
-   "added": 1
+   "added": 0
   },
   {
    "name": "Filament Releases",
    "topic": "rendering",
    "ok": true,
    "items": 10,
-   "added": 2
+   "added": 0
   },
   {
    "name": "meshoptimizer Releases",
@@ -142,7 +142,7 @@
    "topic": "general",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 10
   }
  ]
 }
