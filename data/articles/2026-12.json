@@ -2778,32 +2778,31 @@
   }
  },
  {
-  "id": "c73ca3ced6d9",
-  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
-  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
+  "id": "8d22c534679a",
+  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
+  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
+  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
+   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
    "points": [
-    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
-    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
-    "强调用实测数据验证每次优化，而非依赖计数器猜测",
-    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
+    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
+    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
+    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
+    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
    ],
    "tags": [
-    "性能优化",
-    "渲染管线",
-    "GPU驱动渲染"
+    "全局光照",
+    "光线追踪"
    ],
-   "relevance": 3,
+   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -2839,31 +2838,32 @@
   }
  },
  {
-  "id": "8d22c534679a",
-  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
-  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
+  "id": "c73ca3ced6d9",
+  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
+  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
+  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
+   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
    "points": [
-    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
-    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
-    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
-    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
+    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
+    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
+    "强调用实测数据验证每次优化，而非依赖计数器猜测",
+    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
    ],
    "tags": [
-    "全局光照",
-    "光线追踪"
+    "性能优化",
+    "渲染管线",
+    "GPU驱动渲染"
    ],
-   "relevance": 2,
+   "relevance": 3,
    "level": "进阶"
   }
  },
