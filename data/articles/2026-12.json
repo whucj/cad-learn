@@ -1,5 +1,32 @@
 [
  {
+  "id": "f06e9b47452f",
+  "url": "https://github.com/CGAL/cgal/releases/tag/v6.1.4",
+  "title": "cgal v6.1.4",
+  "source": "CGAL Releases",
+  "topic": "geometry",
+  "author": "lrineau",
+  "published": "2026-12-07T12:52:01.000Z",
+  "fetched": "2026-12-07T15:56:24.594858Z",
+  "snippet": "Tag 6.1.4.",
+  "ai": {
+   "summary": "CGAL 发布 v6.1.4 版本标签，该版本为补丁更新，未在发布说明中列出具体功能变更或修复内容。CGAL 是计算几何算法库，广泛用于 CAD 几何内核中的布尔运算、网格生成、曲面求交等基础算法。此次发布对学习几何内核的读者而言，价值主要在于版本跟踪，而非引入新特性。",
+   "points": [
+    "CGAL 发布 v6.1.4 补丁版本，发布说明仅包含版本标签信息。",
+    "CGAL 提供计算几何算法，是 CAD 几何内核中布尔运算、网格处理等方向的重要参考库。",
+    "该版本未披露具体变更，建议关注后续更新日志以了解修复内容。"
+   ],
+   "tags": [
+    "计算几何",
+    "版本发布",
+    "布尔运算",
+    "网格处理"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "22f779b559a1",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
   "title": "wgpu-v31.0.1",
