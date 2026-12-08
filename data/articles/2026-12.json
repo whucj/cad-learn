@@ -1,5 +1,109 @@
 [
  {
+  "id": "59c220d9e66b",
+  "url": "https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/",
+  "title": "Evaluating GPU Node Health in AI Factories with NVIDIA Health Validation",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Kushal Shankar",
+  "published": "2026-12-08T18:23:01.000Z",
+  "fetched": "2026-12-08T23:44:06.680979Z",
+  "snippet": "Before assigning a workload to a GPU node or returning a repaired node to service, it’s essential to evaluate the node’s health. A single unhealthy node can...",
+  "ai": {
+   "summary": "NVIDIA 发布 Health Validation 工具，用于在分配工作负载前评估 GPU 节点健康状态。该工具提供统一的健康检查目录，通过 CLI 采集 GPU/CPU 状态、NVLink 状态、Xid 错误和 RDMA 链路中断等数据，输出包含整体严重程度、逐项检查结果和建议修复步骤的 NodeVerdict。文章以 GB200 NVL72 节点为例演示了构建与运行流程，并支持将现有遥测数据映射到其类型化测量契约。",
+   "points": [
+    "提供 NVIDIA 编写的共享健康检查目录，统一评估 GPU 节点测量值，避免多系统阈值不一致。",
+    "参考 CLI 采集 GPU/CPU、NVLink、Xid 错误与 mlx5 RDMA 链路中断等数据并生成 NodeVerdict。",
+    "NodeVerdict 包含整体严重程度、逐项结果、跳过项及 reset_gpu 等修复建议序列。",
+    "支持将已有遥测数据映射到类型化测量契约，无需使用参考工具包即可直接评估。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "0701639b9eb5",
+  "url": "https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/",
+  "title": "Reduce Reference Bias and Improve Splice Junction Detection with NVIDIA Parabricks and DeepSAP",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Chelsea Gomatam",
+  "published": "2026-12-08T17:24:54.000Z",
+  "fetched": "2026-12-08T23:44:06.680979Z",
+  "snippet": "Precision medicine is grounded in understanding how unique genetic signatures can change in individuals. These changes can occur throughout the central dogma....",
+  "ai": {
+   "summary": "NVIDIA Parabricks v4.8 将 minimap2 的 seeding 阶段迁移到 GPU 上与 chaining 并行执行，在 4 块 RTX PRO 6000 上实现 1.5x 加速；同时发布与 Genentech 合作的开源模型 DeepSAP，用 Transformer 对剪接位点打分，在 Baruzzo 模拟人类基准上剪接位点检测 F1 达 0.971。Giraffe v1.75.1 新增 CRAM 输入输出并提升比对速度，另加入 BWA-MEM 兼容、Hi-C 支持等。整体属于 GPU 加速基因组分析工具链更新。",
+   "points": [
+    "Parabricks v4.8 把 minimap2 的 seeding 移到 GPU，与 chaining 协同，短读 RNA 比对提速 1.5x。",
+    "DeepSAP 以 Transformer 做剪接位点打分（TSJS），可与 STAR 等比对器组合过滤低置信位点。",
+    "Giraffe 支持 CRAM 读写，便于接入现有流程，双端/单端比对分别提速 1.1x/1.4x。",
+    "新增 BWA-MEM 0.7.17 兼容、fq2bam 的 Hi-C 支持与 CUDA 13.3.1 支持。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "a81160ac505d",
+  "url": "https://developer.nvidia.com/blog/run-global-kilometer-scale-weather-simulations-with-50x-more-energy-efficiency/",
+  "title": "Run Global Kilometer-Scale Weather Simulations with 50x More Energy Efficiency",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Zeyuan Hu",
+  "published": "2026-12-08T17:00:00.000Z",
+  "fetched": "2026-12-08T23:44:06.680979Z",
+  "snippet": "Thunderstorms, squall lines, and the eyewalls of tropical cyclones are a few kilometers across, yet they produce much of the world’s extreme rain. They also...",
+  "ai": {
+   "summary": "NVIDIA Research 联合多个国家实验室提出 STRATA，一个自回归 AI 代理模型，用于在 4.9 km 全球网格（约 2500 万列）上以 10 分钟步长模拟风暴解析尺度的大气动力学。其核心思路是把传统物理求解器中算术强度约 1.0 的访存受限计算，转化为可充分利用 GPU tensor core 的高密度矩阵乘法，从而在相同 FLOPs 下获得更高吞吐。训练时利用 SCREAM 输出中的局部 tile 构造数百万独立样本，避免在显存中保存整个行星状态。模型可稳定进行 24 小时全球 rollout，能再现热带气旋、海洋层积云、中纬度锋面等地基公里尺度结构，能效比 SCREAM 高 50 倍以上。局限在于日尺度模拟的大尺度环流漂移，以及从粗分辨率再分析资料初始化时风暴细节尚未验证。",
+   "points": [
+    "STRATA 在 4.9 km 全球网格、10 分钟步长下实现稳定的 24 小时自回归 rollout，能效超过 SCREAM 50 倍。",
+    "关键机制是将物理求解器的访存受限计算转为计算密集型矩阵乘法，充分利用 GPU tensor core。",
+    "用 SCREAM 输出的局部 tile 训练，把有限全球快照扩增为数百万独立样本，规避全行星状态驻留显存。",
+    "仍存在日尺度大尺度环流漂移，且由粗分辨率再分析初始化时风暴尺度细节未经验证。"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "968d7b1a3780",
+  "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+  "title": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Amr Elmeleegy",
+  "published": "2026-12-08T15:33:42.000Z",
+  "fetched": "2026-12-08T23:44:06.680979Z",
+  "snippet": "Long-running coding tasks require an agent to work across source files, consult documentation, and repeatedly edit and test its changes. Serving many of these...",
+  "ai": {
+   "summary": "该文介绍 Amazon Ergo（1.1T 参数 MoE 编码智能体模型）在 NVIDIA Blackwell/Vera Rubin 上的推理优化：混合滑动窗口与全局注意力限制 KV cache 增长，稀疏专家路由仅激活 8/256 专家，配合 DSpark 投机解码；NVIDIA 与 SGLang 团队通过融合 kernel、MegaMoE 通信优化、分层 KV 缓存与 CUDA graphs 降低延迟，在 Vera Rubin NVL72 上实现单 GPU 89,500 tokens/s。",
+   "points": [
+    "混合注意力（每 4 层 1 层全局）使 KV cache 随 1M 上下文增长更慢",
+    "MegaMoE 将 token 分发、专家计算与输出合并为单个 NVLink 融合 kernel",
+    "分层 KV 缓存与 prompt-encoding 缓存复用长上下文，降低首 token 延迟",
+    "提供 SGLang/vLLM 部署配方与 NeMo 后训练支持"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
   "id": "fd33e25fcaa5",
   "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
   "title": "Turning a frozen diffusion transformer into a high-fidelity, controllable renderer",
@@ -1350,33 +1454,6 @@
   }
  },
  {
-  "id": "22f779b559a1",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
-  "title": "wgpu-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
-   "points": [
-    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
-    "无法确认 v31.0.1 的具体修复项或新特性",
-    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
-   ],
-   "tags": [
-    "WebGPU",
-    "Vulkan",
-    "D3D12",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
   "id": "d3099e0ff8bf",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
   "title": "wgpu-types-v31.0.1",
@@ -1504,6 +1581,33 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "22f779b559a1",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
+  "title": "wgpu-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
+   "points": [
+    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
+    "无法确认 v31.0.1 的具体修复项或新特性",
+    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
+   ],
+   "tags": [
+    "WebGPU",
+    "Vulkan",
+    "D3D12",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
   }
  },
  {
@@ -1952,32 +2056,6 @@
   }
  },
  {
-  "id": "911ede9dcad8",
-  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
-  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Connor Pedersen",
-  "published": "2026-12-04T16:00:00.000Z",
-  "fetched": "2026-12-04T21:07:27.087498Z",
-  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
-  "ai": {
-   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
-   "points": [
-    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
-    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
-    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
-    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "727a66b4c404",
   "url": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
   "title": "GenSS: Generative supersampling for real-time path tracing",
@@ -2001,6 +2079,32 @@
     "性能优化"
    ],
    "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "911ede9dcad8",
+  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Connor Pedersen",
+  "published": "2026-12-04T16:00:00.000Z",
+  "fetched": "2026-12-04T21:07:27.087498Z",
+  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+  "ai": {
+   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
+   "points": [
+    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
+    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
+    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
+    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 2,
    "level": "进阶"
   }
  },
