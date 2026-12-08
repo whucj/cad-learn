@@ -1,5 +1,30 @@
 [
  {
+  "id": "fd33e25fcaa5",
+  "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+  "title": "Turning a frozen diffusion transformer into a high-fidelity, controllable renderer",
+  "source": "AMD GPUOpen",
+  "topic": "rendering",
+  "published": "2026-12-07T21:00:00.000Z",
+  "fetched": "2026-12-08T02:29:22.016923Z",
+  "snippet": "Read how DAGS, presented at SIGGRAPH Asia 2026, turns a frozen image diffusion model into a controllable renderer, steering geometry and appearance independently to produce stable, high-fidelity frames from noisy path-traced input.",
+  "ai": {
+   "summary": "文章介绍在 SIGGRAPH Asia 2026 上展示的 DAGS 方法：把冻结的图像扩散模型改造成可控渲染器，从带噪的路径追踪输入生成稳定、高保真的画面，并能分别控制几何与外观。该方法属于生成式渲染/神经渲染研究，与 CAD 几何内核及 CAD 渲染管线无直接关系。",
+   "points": [
+    "将冻结的 diffusion transformer 复用为渲染器，无需重新训练主干网络。",
+    "可分别操控几何与外观两个因素，提升可控性。",
+    "输入为带噪的 path-traced 结果，输出稳定高保真帧。",
+    "属于生成式/神经渲染研究，与 CAD 几何内核和 GPU 驱动渲染关系较弱。"
+   ],
+   "tags": [
+    "神经渲染",
+    "光线追踪"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "f06e9b47452f",
   "url": "https://github.com/CGAL/cgal/releases/tag/v6.1.4",
   "title": "cgal v6.1.4",
@@ -24,6 +49,84 @@
    ],
    "relevance": 3,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "a0d78d4f45d4",
+  "url": "https://arxiv.org/abs/2612.08558",
+  "title": "Contours of edge- or vertex-connected objects in polygonal tilings",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Petra Wiederhold",
+  "published": "2026-12-05T04:30:59.000Z",
+  "fetched": "2026-12-08T02:29:21.472421Z",
+  "snippet": "This paper provides theoretical foundations to determine the borders or boundaries of digital objects given as finite connected sets of convex tiles in a plane tiling modelled as an oriented adjacency graph. Connectivity in this graph relies on the edge- or vertex- adjacency, the orientation is give…",
+  "ai": {
+   "summary": "该论文研究多边形铺砌（平面剖分）中由凸瓦片组成的有限连通数字对象的边界提取问题。对象以有向邻接图建模，连通性基于边邻接或顶点邻接，方向由每个瓦片周围邻居的逆时针或顺时针顺序给出。作者提出一种边界追踪算法来确定对象的轮廓（闭合路径集合），并证明每条轮廓都相对于补集的一个连通分量（孔洞或背景）界定对象。分析揭示了边连通与顶点连通之间的对偶性。",
+   "points": [
+    "以有向邻接图建模多边形铺砌中的数字对象，支持边邻接和顶点邻接两种连通性。",
+    "提出边界追踪算法提取对象轮廓，轮廓为闭合路径集合，一般不是数字 Jordan 曲线。",
+    "证明每条轮廓都相对于补集的一个连通分量（孔洞或背景）界定对象。",
+    "分析揭示了边连通与顶点连通之间的对偶关系。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "978ea89c212f",
+  "url": "https://arxiv.org/abs/2612.08547",
+  "title": "Border tracing in oriented adjacency graphs of polygonal tilings",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Petra Wiederhold",
+  "published": "2026-12-05T04:16:13.000Z",
+  "fetched": "2026-12-08T02:29:21.472421Z",
+  "snippet": "The paper presents a border tracing algorithm for sets of polygonal tiles which are identified with the nodes of an oriented adjacency graph. This algorithm is the first one proposed for objects in an arbitrary edge-to-edge tiling of convex polygons equipped with an adjacency relation, although it a…",
+  "ai": {
+   "summary": "该论文针对由凸多边形构成的任意边对边铺砌（edge-to-edge tiling），提出了一种边界追踪（border tracing）算法。算法将多边形瓦片视为有向邻接图（oriented adjacency graph）的节点，通过适配已知方法来确定子图的边界网格（border meshes）与轮廓。研究比较了多种邻接关系下的边界网格，并特别关注矩形、三角形和六边形铺砌中连通对象的边界追踪，可应用于数字图像分析。",
+   "points": [
+    "首次为任意边对边凸多边形铺砌提出边界追踪算法，基于有向邻接图表示。",
+    "算法适配已有方法来确定子图的边界网格和轮廓，并比较不同邻接关系下的结果。",
+    "重点分析矩形、三角形和六边形铺砌中连通对象的边界追踪，使用多种基于邻接的连通类型。",
+    "潜在应用包括分析由方形、矩形、三角形或六边形像素构成的数字图像。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "0ef7166ee134",
+  "url": "https://arxiv.org/abs/2612.08508",
+  "title": "Hard knot diagrams and hard triangulations",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Alexander He",
+  "published": "2026-12-05T02:58:25.000Z",
+  "fetched": "2026-12-08T02:29:21.472421Z",
+  "snippet": "It is widely known that there exist diagrams of knots which require additional crossings to be simplified using Reidemeister moves. However, these diagrams are hard only in theory, and experimentally they are easily handled by long-refined heuristics. In this work, we provide procedures to generate …",
+  "ai": {
+   "summary": "该论文研究纽结图与三维流形三角剖分中的“困难实例”构造问题：理论上已知存在需要额外交叉才能用 Reidemeister 移动简化的纽结图，但现有启发式方法在实践中仍能轻松处理。作者给出生成程序，构造出对 Regina 和 SnapPy 等先进软件在实践中也难以处理的纽结图（包括平凡纽结），并首次给出实心环面与 3-球面的实验性困难三角剖分，其中 8720 个三角剖分构成 Burton 猜想（所有单顶点 3-球面可用 excess height ≤ 2 简化）的反例。成果以公开仓库形式发布，包含数千个困难实例与生成实现。",
+   "points": [
+    "提出可生成理论上和实践上都困难的纽结图的构造程序，能难倒 Regina 与 SnapPy",
+    "首次给出实心环面与 3-球面的实验性困难三角剖分",
+    "给出 8720 个反例，推翻 Burton 关于单顶点 3-球面 excess height 的猜想",
+    "公开仓库收录数千困难实例及生成算法实现"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -288,6 +391,190 @@
   }
  },
  {
+  "id": "25490e495146",
+  "url": "https://arxiv.org/abs/2612.08438",
+  "title": "GeoFix: Repairing Sparse-View 3DGS Renders with Multi-View Geometric Diffusion",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Tanushree Banerjee",
+  "published": "2026-12-05T00:01:17.000Z",
+  "fetched": "2026-12-08T02:29:28.348190Z",
+  "snippet": "Sparse-view 3D Gaussian splatting (3DGS) renders often suffer from floaters, blur, and missing geometry. Diffusion models adapted to refine 3DGS renders can mitigate such artifacts. However, refiners built on single-view or video diffusion models lack explicit geometric supervision and can hallucina…",
+  "ai": {
+   "summary": "GeoFix 针对稀疏视角 3D Gaussian splatting (3DGS) 渲染中出现的浮点、模糊和几何缺失问题，提出在几何基础模型的潜空间中进行精修，而非使用单视图或视频扩散模型。该方法将全部训练视角 warp 到目标相机，结合像素对齐图像与最近训练视角作为引导，提供显式几何监督，减少与训练视角不一致的幻觉内容。在 DL3DV 及六个未见数据集上取得最高 PSNR，nuScenes 与 RealEstate10K 提升显著。",
+   "points": [
+    "用多视图 3D 重建训练的几何基础模型潜空间替代单视图/视频扩散精修器，提供几何感知表示。",
+    "将训练视角 warp 到目标相机生成像素对齐引导图像，抑制与训练视图不一致的幻觉。",
+    "在 DL3DV 测试集 PSNR 达 20.44 dB，优于此前最佳 18.13 dB。",
+    "在 nuScenes、RealEstate10K 等六个未见数据集上均取得最大幅度提升。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "光线追踪"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "6cd463efe647",
+  "url": "https://arxiv.org/abs/2612.08410",
+  "title": "Delaunay flips and refinement for complex projective structures on surfaces",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Vincent Despré",
+  "published": "2026-12-04T23:15:51.000Z",
+  "fetched": "2026-12-08T02:29:21.472421Z",
+  "snippet": "Complex projective structures provide a rich geometric framework that encompasses both Euclidean and hyperbolic geometry and plays a central role in the study of hyperbolic 3-manifolds. Their geometry is governed by Möbius transformations, which preserve circles but do not preserve any metric. This …",
+  "ai": {
+   "summary": "本文研究复射影结构（complex projective structures）在三角曲面上的算法表示与细分问题。作者用 cross-ratio 系统以有限组合数据表示该结构，并提出“good Delaunay triangulation”概念（要求每个闭外接圆盘紧致），证明在此类三角剖分中插入顶点并做边翻转（flips）必然终止且保持良好 Delaunay 性质。细分方案同时向所有三角形插点并逐步用翻转恢复 Delaunay 性质，比较了两种选点策略：基于固定基本域中欧氏外心的策略可证明点集稠密但破坏射影不变性；Möbius 不变的内蕴策略实验表现更好但稠密性仍为猜想。该工作为射影背景下的圆模式（circle patterns）给出了新的细分概念。",
+   "points": [
+    "用 cross-ratio 系统将复射影结构编码为有限组合数据，支持在三角曲面上精确保持射影结构进行细分。",
+    "提出 good Delaunay triangulation（闭外接圆盘紧致），证明插点加边翻转算法必然终止并维持该性质。",
+    "给出同时向所有三角形插点、逐步翻转恢复 Delaunay 性质的细分框架，并比较欧氏外心与 Möbius 不变两种选点策略。",
+    "欧氏外心策略可证点集稠密但破坏射影不变性；Möbius 不变策略实验更优但稠密性仍为猜想。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "caaef415c7fa",
+  "url": "https://arxiv.org/abs/2612.08355",
+  "title": "Sparse Point-Line Incidence Systems: Realizability, Universality, and Nilpotence",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Bodhayan Roy",
+  "published": "2026-12-04T22:00:22.000Z",
+  "fetched": "2026-12-08T02:29:21.472421Z",
+  "snippet": "We study the expressive power of sparse planar point-line incidence systems. A linear-size transformation preserves signed-collinearity feasibility over every infinite field, including characteristic two, while imposing triple lines, exact point degree five, three-connected Levi graphs, and exclusio…",
+  "ai": {
+   "summary": "本文研究稀疏平面点-线关联系统的表达能力与可实现性。作者给出线性规模的变换，在任意无限域（含特征 2）上保持带符号共线可行性，同时强制三线、点度恰为 5、三连通 Levi 图，并排除 Pappus 与 Desargues 构型，由此证明严格与弱单射全线识别是 ∃ℝ-完全的。文章进一步构造布尔格上任意下闭有效性谱与需指数级数域次数的线性规模系统，并给出标记剥离与块分解的固定参数算法。在特征零下刻画了精确五次系统的光滑完备与 universality，并证明三次系统几何既约性属于 BPP，而四次是更高幂零性与 Cohen–Macaulay 性失效的尖锐阈值。",
+   "points": [
+    "线性规模变换在任意无限域上保持 signed-collinearity 可行性，并强制点度 5、三连通 Levi 图等结构约束。",
+    "严格与弱单射全线识别被证明为 ∃ℝ-完全，有理见证的 universal collinearity 为 co-∃ℝ-完全。",
+    "标记剥离与块分解给出固定参数判定、forcing 与加权线保留算法。",
+    "特征零下三次系统几何既约性归入 BPP，四次是幂零指数无界与局部完全交性质失效的阈值。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "474fcd8f65ce",
+  "url": "https://arxiv.org/abs/2612.08339",
+  "title": "Adaptive Octree Contouring for Scalable High-Fidelity Mesh Representation",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Koushlendra Singh Jadon",
+  "published": "2026-12-04T21:44:03.000Z",
+  "fetched": "2026-12-08T02:29:28.348190Z",
+  "snippet": "We propose Adaptive Octree Contouring (AOC), an adaptive octree representation of 3D meshes, together with a corresponding VAE. Sparse voxel-based contouring methods as field-free representations have recently gained significant traction in 3D mesh representation and learning. Field-based methods re…",
+  "ai": {
+   "summary": "论文提出 Adaptive Octree Contouring (AOC)，一种基于自适应八叉树的 field-free 网格表示方法，用于解决均匀稀疏体素表示中每个表面体素都存储在最细分辨率、导致冗余的问题。AOC 仅在表面包含多个 patch 或无法用单个顶点在阈值内表示时细分八叉树单元，每个叶节点存储顶点、法线和边穿越方向，通过跨八叉树层级的 dual contouring 以闭式重建网格，无需场查询或 iso-surface 提取。该方法支持从 512^3 到 16384^3 的分辨率，超越均匀 field-free 方法的 2048^3，且以更少的活跃体素获得更高精度。作者还提出基于 AOC 的 VAE，在基础分辨率使用预训练 Trellis-2 核心并加入八叉树编解码阶段，目前可重建高达 2048^3 的网格并保持八叉树结构，输出面数远少于其他 field-free 方法。",
+   "points": [
+    "提出自适应八叉树 field-free 表示 AOC，仅在表面复杂处细分，每个叶节点存储顶点、法线和边穿越方向，通过跨层级 dual contouring 闭式重建网格。",
+    "AOC 支持 512^3 至 16384^3 分辨率，超越均匀 field-free 方法的 2048^3，且以更少活跃体素达到更高精度。",
+    "提出基于 AOC 的 VAE，结合预训练 Trellis-2 核心与八叉树编解码阶段，可重建高达 2048^3 的网格并保持八叉树结构。",
+    "输出网格面数远少于其他 field-free 方法，展示了在可扩展高保真网格表示方面的优势。"
+   ],
+   "tags": [
+    "网格处理",
+    "LOD",
+    "计算几何"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "5538437f771a",
+  "url": "https://arxiv.org/abs/2612.08300",
+  "title": "Cutting Circles and Parabolas into Fewer Pseudosegments",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Timothy M. Chan",
+  "published": "2026-12-04T20:35:08.000Z",
+  "fetched": "2026-12-08T02:29:21.472421Z",
+  "snippet": "We prove that any arrangement of $n$ circles or of $n$ parabolas in the plane can be cut into $O(n^{13/9+\\varepsilon})$ pseudosegments for any constant $\\varepsilon>0$, improving the previous bound of $O(n^{3/2})$. This leads to improved results for a number of problems in combinatorial geometry (e.…",
+  "ai": {
+   "summary": "该论文研究平面中圆或抛物线的排列切割问题，证明可将 n 个圆或抛物线的排列切割成 O(n^{13/9+ε}) 个伪线段，改进了之前 O(n^{3/2}) 的上界。这一组合几何结果可应用于点-曲线关联、排列中的多面、k-层、动态欧几里得最小生成树等问题，并改进了圆弧范围刺穿的数据结构。",
+   "points": [
+    "将圆或抛物线排列切割成伪线段的上界从 O(n^{3/2}) 改进到 O(n^{13/9+ε})。",
+    "该结果改进了点-曲线关联、多面、k-层等组合几何问题的界。",
+    "应用于动态欧几里得最小生成树和圆弧范围刺穿数据结构。",
+    "属于计算几何理论，与 CAD 几何内核或 GPU 渲染无直接关联。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "def5073347c4",
+  "url": "https://arxiv.org/abs/2612.08286",
+  "title": "Triangulation-Guided and Adaptive Matching for 3DGS Surface Reconstruction",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Lorenzo De Rebotti",
+  "published": "2026-12-04T20:22:33.000Z",
+  "fetched": "2026-12-08T02:29:28.348190Z",
+  "snippet": "The most accurate surface reconstruction methods built on 3D Gaussian Splatting use the multi-view loss of Multi-View Stereo (MVS). However, they select neighbor views by camera pose alone and compare small, unweighted patches. The depth is thus poorly constrained along camera paths, where adjacent …",
+  "ai": {
+   "summary": "该论文针对基于 3D Gaussian Splatting（3DGS）的表面重建方法，指出其多视图损失仅依据相机位姿选择邻域视图，并且比较的是小范围、未加权的图像块，导致在短基线相机路径和无纹理表面上深度约束不足。作者提出自适应匹配策略：在几何初步成形后，选择能以大角度三角化大部分渲染深度的邻域视图；同时采用宽双边窗口比较图像块，在几何形成阶段收集微弱纹理且不跨越强度边缘，随后收窄窗口以恢复曲面细节。在物体、室外和室内场景上，该方法无需单目先验即可取得对比方法中最准确的重建结果；在无纹理房间上，结合单目先验的方法更优，而该损失可进一步提升其效果。",
+   "points": [
+    "用三角化引导的邻域视图选择替代仅依赖相机位姿的选帧，改善短基线与无纹理区域的深度约束",
+    "采用先宽后窄的双边窗口进行图像块匹配，兼顾微弱纹理收集与曲面细节恢复",
+    "所有数据集共用一套参数，在物体、室外、室内场景上无需单目先验即达到最优表面精度",
+    "在无纹理房间上单目先验方法仍领先，但本文损失可增强其表现"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "光线追踪"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "1d9c3653db65",
+  "url": "https://arxiv.org/abs/2612.08277",
+  "title": "Parameterized Complexity of Runaway Rectangle Escape",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Matthias Bentert",
+  "published": "2026-12-04T20:17:26.000Z",
+  "fetched": "2026-12-08T02:29:21.472421Z",
+  "snippet": "In Rectangle Escape, we are given a set of $n$ axis-parallel rectangles contained in a bounding rectangle $\\mathcal{B}$ and are asked to extend each rectangle to one of the four sides of $\\mathcal{B}$ while minimizing the density, that is, the maximum number of rectangles covering any one point. Ma,…",
+  "ai": {
+   "summary": "本文研究 Runaway Rectangle Escape 问题的参数化复杂性，该问题源于 PCB 总线布线，要求将 n 个轴对齐矩形延伸至边界矩形的四条边之一，并控制最大密度。作者解决了此前遗留的输入密度等于 d 的开放情形，给出了 (d+1)^{O(d^2k^8)} n^{O(d)} d log(d+1) 时间的 FPT 算法；同时证明当 d 不是常数且输入密度可达 d 时，问题对参数 k 是 W[1]-难的。对于 d=1 的情形，利用 Chan 的算法将复杂度改进至 o(n^2)。",
+   "points": [
+    "解决了输入密度等于 d 的开放情形，给出不假设输入密度至多 d-1 的 FPT 算法。",
+    "证明当 d 不是常数且允许输入密度为 d 时，问题对参数 k 是 W[1]-难的。",
+    "对于 d=1，将先前 O(n^2 log^3 n log log n) 的算法改进为 o(n^2)。",
+    "所有困难性结果在要求所有选中矩形都延伸到底边时仍成立。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
   "id": "41894592db06",
   "url": "https://github.com/google/filament/releases/tag/v1.81.1",
   "title": "filament v1.81.1",
@@ -310,6 +597,34 @@
     "性能优化"
    ],
    "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "e282901dba78",
+  "url": "https://arxiv.org/abs/2612.08203",
+  "title": "AtlasField: Learning Textured 3D Assets as Continuous Atlases",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Slava Elizarov",
+  "published": "2026-12-04T19:00:07.000Z",
+  "fetched": "2026-12-08T02:29:28.348190Z",
+  "snippet": "AI-generated 3D assets look right, but are built poorly for graphics pipelines. Leading generators define geometry in 3D space, where nearby surfaces merge (a jacket fuses to the torso, a hand to the pocket) and unwrapped UV maps shatter into hundreds of fragments. A surface defined over its UV atla…",
+  "ai": {
+   "summary": "AtlasField 针对 AI 生成 3D 资产在图形管线中拓扑质量差的问题（3D 空间生成导致表面粘连、UV 展开碎片化），提出将几何、外观和 chart 支持表示为 UV 图集上的连续场，并用边界过渡映射连接图集切割。通过度量引导的网格化转换为保留原生 UV 的网格。针对 Chamfer 距离无法检测错误连接/分裂的缺陷，提出表面结构度量（假连接率、假分裂率、成对测地线畸变）。实验表明其 VAE 假连接率低于 1%（3D 空间模型超 80%），假分裂率低于 1%（栅格图集方法超一半），且生成器从图像到带纹理网格的速度比基线快 1.5-5 倍。",
+   "points": [
+    "将几何、外观和 chart 支持表示为 UV 图集上的连续场，避免 3D 空间中的表面粘连和 UV 展开碎片化。",
+    "引入边界过渡映射连接图集切割，并通过度量引导的网格化生成保留原生 UV 的网格。",
+    "提出假连接率、假分裂率和成对测地线畸变等表面结构度量，弥补 Chamfer 距离的不足。",
+    "AtlasField-VAE 在保持 Chamfer 距离接近最佳 3D 空间自编码器的同时，假连接率低于 1%、假分裂率低于 1%，且生成速度比基线快 1.5-5 倍。"
+   ],
+   "tags": [
+    "网格处理",
+    "CAD渲染",
+    "几何鲁棒性",
+    "神经渲染"
+   ],
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -671,6 +986,31 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "482093477ef9",
+  "url": "https://arxiv.org/abs/2612.08179",
+  "title": "Identifiability of Node Attributes and Unlabeled Functional Partitions under Markov Equivalence",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Tian Zhang",
+  "published": "2026-12-04T11:40:29.000Z",
+  "fetched": "2026-12-08T02:29:25.057408Z",
+  "snippet": "Observational data identify a Markov equivalence class (MEC) of directed acyclic graphs (DAGs). This paper studies when degree-based node attributes and the unlabeled partitions they induce are invariant across an MEC. Structural properties of joint direction-count supports in chordal graphs are est…",
+  "ai": {
+   "summary": "该论文研究在马尔可夫等价类（MEC）下，基于度数的节点属性及其诱导的无标签划分的可识别性。作者在弦图上建立了联合方向计数支持的结构性质，包括行凸/列凸性以及完美消除排序（PEO）下可达计数的整数区间性质，并据此给出了节点属性可识别性（等价于单例边际属性支持）和成对共成员不变性（刻画无标签划分可识别性）的判定准则。提出了一种精确的目标对动态规划算法来计算联合支持，并分析了最坏情况下的可达状态数。在大量五节点DAG和无人机拓扑实验上验证了理论结果。",
+   "points": [
+    "证明了弦图中非相邻顶点对的联合方向计数支持具有行凸和列凸的结构性质。",
+    "给出了节点属性可识别性与无标签划分可识别性的等价判定条件。",
+    "设计了精确动态规划算法计算联合支持，并分析了最坏情况复杂度。",
+    "在29,281个五节点DAG和无人机拓扑上进行了实验验证。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
   }
  },
  {
@@ -3470,32 +3810,33 @@
   }
  },
  {
-  "id": "dde8cc6659da",
-  "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
-  "title": "Roberts quasirandom sequences in fixed point",
+  "id": "3d1139b148e4",
+  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
+  "title": "Being Preemptive With UDIM Atlases",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents a fixed-point implementation of Roberts’ low-discrepancy R-sequences\n• replaces floating-point multiplication and fractional extraction with unsigned integer operations\n• maintains uniform precision across the full 32-bit sequence range and allows per-dimension random seeds",
+  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "文章介绍如何用定点（uint32 无符号整数）实现 Martin Roberts 的低差异准随机 R-sequences，替代传统的浮点乘法与取小数部分。核心做法是把 alpha 量化为 32 位整数并做 round-to-odd，迭代时仅用整数加法利用回绕特性，从而在整个 32 位序列范围（约 42.9 亿次迭代）内保持均匀精度，并支持按维度设置随机种子。相比 float 在约 50 万次迭代后精度退化的问题，该方法实现简单、速度快且精度恒定，适用于采样与抖动等渲染场景。",
+   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
    "points": [
-    "浮点实现的 R-sequences 在高迭代次数下精度逐渐退化，float 约 50 万次后基本不可用。",
-    "将 alpha 量化为 uint32 并 round-to-odd，迭代改为整数加法，利用无符号回绕覆盖完整 32 位范围。",
-    "整数版本在整个序列范围内保持恒定精度，且可用随机种子初始化各维度。",
-    "方法实现简单、速度快，适合渲染中的低差异采样与抖动。"
+    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
+    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
+    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
+    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
    ],
    "tags": [
-    "计算几何",
+    "CAD渲染",
+    "GPU驱动渲染",
     "性能优化",
-    "着色器"
+    "虚拟纹理"
    ],
-   "relevance": 2,
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -3649,33 +3990,32 @@
   }
  },
  {
-  "id": "3d1139b148e4",
-  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
-  "title": "Being Preemptive With UDIM Atlases",
+  "id": "dde8cc6659da",
+  "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
+  "title": "Roberts quasirandom sequences in fixed point",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
+  "snippet": "• presents a fixed-point implementation of Roberts’ low-discrepancy R-sequences\n• replaces floating-point multiplication and fractional extraction with unsigned integer operations\n• maintains uniform precision across the full 32-bit sequence range and allows per-dimension random seeds",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
+   "summary": "文章介绍如何用定点（uint32 无符号整数）实现 Martin Roberts 的低差异准随机 R-sequences，替代传统的浮点乘法与取小数部分。核心做法是把 alpha 量化为 32 位整数并做 round-to-odd，迭代时仅用整数加法利用回绕特性，从而在整个 32 位序列范围（约 42.9 亿次迭代）内保持均匀精度，并支持按维度设置随机种子。相比 float 在约 50 万次迭代后精度退化的问题，该方法实现简单、速度快且精度恒定，适用于采样与抖动等渲染场景。",
    "points": [
-    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
-    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
-    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
-    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
+    "浮点实现的 R-sequences 在高迭代次数下精度逐渐退化，float 约 50 万次后基本不可用。",
+    "将 alpha 量化为 uint32 并 round-to-odd，迭代改为整数加法，利用无符号回绕覆盖完整 32 位范围。",
+    "整数版本在整个序列范围内保持恒定精度，且可用随机种子初始化各维度。",
+    "方法实现简单、速度快，适合渲染中的低差异采样与抖动。"
    ],
    "tags": [
-    "CAD渲染",
-    "GPU驱动渲染",
+    "计算几何",
     "性能优化",
-    "虚拟纹理"
+    "着色器"
    ],
-   "relevance": 3,
+   "relevance": 2,
    "level": "进阶"
   }
  },
