@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T07:48:50.562201Z",
+ "generatedAt": "2026-12-09T18:12:27.700741Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,7 +16,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 4
+   "added": 0
   },
   {
    "name": "arXiv NURBS / B-Rep",
@@ -51,7 +51,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 1
+   "added": 0
   },
   {
    "name": "Quaoar（Analysis Situs）博客",
@@ -65,14 +65,14 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 8
+   "added": 0
   },
   {
    "name": "Graphics Programming Weekly",
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 10
+   "added": 0
   },
   {
    "name": "MJP 博客",
@@ -100,7 +100,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 0
+   "added": 1
   },
   {
    "name": "AMD GPUOpen",
