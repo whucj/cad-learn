@@ -9,11 +9,11 @@
    "costUsd": 0.0785
   },
   "2026-12": {
-   "calls": 237,
-   "cacheHitTokens": 91136,
-   "cacheMissTokens": 149037,
-   "outputTokens": 65171,
-   "costUsd": 0.0866
+   "calls": 260,
+   "cacheHitTokens": 99968,
+   "cacheMissTokens": 167055,
+   "outputTokens": 71298,
+   "costUsd": 0.0994
   }
  }
 }
