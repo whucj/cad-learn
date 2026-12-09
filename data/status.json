@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T23:44:21.347070Z",
+ "generatedAt": "2026-12-09T03:51:57.054460Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,14 +16,14 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 6
   },
   {
    "name": "arXiv NURBS / B-Rep",
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 1
   },
   {
    "name": "OCCT Releases",
@@ -37,7 +37,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "CGAL Releases",
@@ -65,7 +65,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 2
   },
   {
    "name": "Graphics Programming Weekly",
@@ -100,7 +100,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 4
+   "added": 0
   },
   {
    "name": "AMD GPUOpen",
