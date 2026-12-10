@@ -1,5 +1,57 @@
 [
  {
+  "id": "83d80ef77a47",
+  "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+  "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Richard Thomson",
+  "published": "2026-12-10T17:00:00.000Z",
+  "fetched": "2026-12-10T19:58:32.105928Z",
+  "snippet": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
+  "ai": {
+   "summary": "NVIDIA 发布 MockOptix，一个基于 Google Mock 的 OptiX API 单元测试框架，通过拦截动态加载的 OptiX 函数表，在不执行 GPU 代码的情况下验证主机端对 OptiX API 的调用参数与返回值。文章给出三种工作流：重构前编写特征测试锁定 API 交互、用严格 mock 期望驱动 TDD 开发新功能、以及逐调用注入错误以覆盖失败处理路径。该工具帮助 AI 编码代理安全地重构 OptiX 应用，在 GPU 集成测试前快速发现主机端调用错误。",
+   "points": [
+    "MockOptix 利用 OptiX 动态函数表间接层，用 Google Mock 替换全局 API 实现，实现无需 GPU 的单元测试。",
+    "特征测试可记录现有 OptiX 调用模式，确保 AI 代理重构代码时不改变 API 交互。",
+    "严格 mock 期望支持红/绿/重构 TDD 循环，并可在每个 API 调用点注入错误以测试失败处理。",
+    "提供 Matchers.h 命名匹配器和 OptixCompare.h 比较/诊断打印，简化复杂 OptiX 结构体的断言与失败输出。"
+   ],
+   "tags": [
+    "光线追踪",
+    "性能优化",
+    "GPU驱动渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "34c176541e3c",
+  "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+  "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Sushant Veer",
+  "published": "2026-12-10T17:00:00.000Z",
+  "fetched": "2026-12-10T19:58:32.105928Z",
+  "snippet": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
+  "ai": {
+   "summary": "NVIDIA 发布 Halos SAFE 自动驾驶安全评估框架，通过三个组件加速基于仿真的 AV 验证：Halos Scenario Transfer 用基于 Cosmos 3 的视频扩散模型和 agentic 工作流，将真实行车记录仪中的危险交互迁移到神经重建的驾驶场景中做压力测试；Halos Safety Reasoner 用视觉语言模型分析仿真视频与日志，解释不安全行为并排序待人工复核事件；Halos Data Science 用 Sim2Val、X4Val 等控制变量统计方法，结合有限目标策略测试与辅助数据，收紧性能估计的置信区间。示例基于 NVIDIA Alpamayo 开放平台与 AlpaSim 闭环仿真评估 Alpamayo 2 Edge 驾驶策略。",
+   "points": [
+    "Halos Scenario Transfer 结合视频扩散模型与 agentic 工作流，把真实危险场景注入重建驾驶日志以生成压力测试用例。",
+    "Halos Safety Reasoner 用 VLM 分析仿真视频和日志，识别 near miss 并解释潜在不安全行为。",
+    "Halos Data Science 用控制变量统计方法融合少量目标策略测试与历史/仿真辅助数据，降低性能估计不确定性。",
+    "整套流程在 AlpaSim 闭环仿真中演示，评估 Alpamayo 2 Edge 驾驶策略。"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
   "id": "c62968cbb7bb",
   "url": "https://github.com/google/filament/releases/tag/v1.81.2",
   "title": "filament v1.81.2",
@@ -2284,94 +2336,34 @@
   }
  },
  {
-  "id": "1b62848f4d35",
-  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
-  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
+  "id": "837bcd92d29e",
+  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
+  "title": "D3D12 Work Lists",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
+  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
+   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
    "points": [
-    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
-    "涉及纹理导入自动化与游戏内编辑工具",
-    "分享 Vampire Tactics 项目的代码质量与工作流教训",
-    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
-   ],
-   "tags": [
-    "渲染管线"
-   ],
-   "relevance": 1,
-   "level": "入门"
-  }
- },
- {
-  "id": "0b26f4794308",
-  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
-  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
-   "points": [
-    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
-    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
-    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
-    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
+    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
+    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
+    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
+    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
    ],
    "tags": [
     "GPU驱动渲染",
-    "着色器",
     "D3D12",
-    "版本发布",
-    "光线追踪"
+    "渲染管线",
+    "性能优化"
    ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "91f20ee76823",
-  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
-  "title": "Wait, we have templates in GPU shaders?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
-   "points": [
-    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
-    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
-    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
-    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
-   ],
-   "tags": [
-    "着色器",
-    "Vulkan",
-    "性能优化",
-    "GPU驱动渲染"
-   ],
-   "relevance": 3,
-   "level": "进阶"
+   "relevance": 4,
+   "level": "专业"
   }
  },
  {
@@ -2497,34 +2489,31 @@
   }
  },
  {
-  "id": "837bcd92d29e",
-  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
-  "title": "D3D12 Work Lists",
+  "id": "1b62848f4d35",
+  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
+  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
+  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
+   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
    "points": [
-    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
-    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
-    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
-    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
+    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
+    "涉及纹理导入自动化与游戏内编辑工具",
+    "分享 Vampire Tactics 项目的代码质量与工作流教训",
+    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
    ],
    "tags": [
-    "GPU驱动渲染",
-    "D3D12",
-    "渲染管线",
-    "性能优化"
+    "渲染管线"
    ],
-   "relevance": 4,
-   "level": "专业"
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -2586,6 +2575,69 @@
    ],
    "relevance": 2,
    "level": "专业"
+  }
+ },
+ {
+  "id": "0b26f4794308",
+  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
+  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
+   "points": [
+    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
+    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
+    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
+    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "着色器",
+    "D3D12",
+    "版本发布",
+    "光线追踪"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "91f20ee76823",
+  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
+  "title": "Wait, we have templates in GPU shaders?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
+   "points": [
+    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
+    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
+    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
+    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
+   ],
+   "tags": [
+    "着色器",
+    "Vulkan",
+    "性能优化",
+    "GPU驱动渲染"
+   ],
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -2981,34 +3033,6 @@
   }
  },
  {
-  "id": "1db2f38d49ae",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-v31.0.1",
-  "title": "wgpu-core-remote-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote 组件的 v31.0.1 补丁版本发布说明，但页面正文未能加载出具体的变更内容，仅显示版本号与提交哈希 c1581b3。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，其 core-remote 子 crate 用于远程/进程间 GPU 命令转发。由于缺少实际 changelog，无法判断本次修复涉及渲染管线、资源管理还是后端适配。",
-   "points": [
-    "wgpu-core-remote 发布 v31.0.1 补丁版本，提交哈希 c1581b3",
-    "页面未渲染出具体变更条目，无法确认修复内容",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 等后端",
-    "core-remote 子 crate 面向远程或进程间 GPU 命令转发场景"
-   ],
-   "tags": [
-    "版本发布",
-    "WebGPU",
-    "Vulkan",
-    "D3D12"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "d3099e0ff8bf",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
   "title": "wgpu-types-v31.0.1",
@@ -3184,6 +3208,34 @@
     "WebGPU",
     "版本发布",
     "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "1db2f38d49ae",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-v31.0.1",
+  "title": "wgpu-core-remote-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-core-remote 组件的 v31.0.1 补丁版本发布说明，但页面正文未能加载出具体的变更内容，仅显示版本号与提交哈希 c1581b3。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，其 core-remote 子 crate 用于远程/进程间 GPU 命令转发。由于缺少实际 changelog，无法判断本次修复涉及渲染管线、资源管理还是后端适配。",
+   "points": [
+    "wgpu-core-remote 发布 v31.0.1 补丁版本，提交哈希 c1581b3",
+    "页面未渲染出具体变更条目，无法确认修复内容",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 等后端",
+    "core-remote 子 crate 面向远程或进程间 GPU 命令转发场景"
+   ],
+   "tags": [
+    "版本发布",
+    "WebGPU",
+    "Vulkan",
+    "D3D12"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -6609,37 +6661,6 @@
   }
  },
  {
-  "id": "3d1139b148e4",
-  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
-  "title": "Being Preemptive With UDIM Atlases",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
-   "points": [
-    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
-    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
-    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
-    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
-   ],
-   "tags": [
-    "CAD渲染",
-    "GPU驱动渲染",
-    "性能优化",
-    "虚拟纹理"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "a7680c6e7ee1",
   "url": "https://www.youtube.com/watch?v=7Nl_a8KruMo",
   "title": "[video] NVIDIA is lying to you about DLSS 5",
@@ -6666,36 +6687,6 @@
     "GPU驱动渲染"
    ],
    "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "e126d81ebc34",
-  "url": "https://gpfault.net/posts/roughness.html",
-  "title": "What is 'Roughness' Really?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
-   "points": [
-    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
-    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
-    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
-    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
-   ],
-   "tags": [
-    "PBR",
-    "着色器",
-    "渲染管线"
-   ],
-   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -6905,6 +6896,67 @@
     "性能优化"
    ],
    "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "3d1139b148e4",
+  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
+  "title": "Being Preemptive With UDIM Atlases",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
+   "points": [
+    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
+    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
+    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
+    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
+   ],
+   "tags": [
+    "CAD渲染",
+    "GPU驱动渲染",
+    "性能优化",
+    "虚拟纹理"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "e126d81ebc34",
+  "url": "https://gpfault.net/posts/roughness.html",
+  "title": "What is 'Roughness' Really?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
+   "points": [
+    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
+    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
+    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
+    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
+   ],
+   "tags": [
+    "PBR",
+    "着色器",
+    "渲染管线"
+   ],
+   "relevance": 3,
    "level": "进阶"
   }
  },
