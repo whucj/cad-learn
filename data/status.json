@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T18:12:27.700741Z",
+ "generatedAt": "2026-12-10T03:31:23.737247Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,14 +16,14 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 3
   },
   {
    "name": "arXiv NURBS / B-Rep",
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 1
   },
   {
    "name": "OCCT Releases",
@@ -65,7 +65,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 7
   },
   {
    "name": "Graphics Programming Weekly",
@@ -100,21 +100,21 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 1
+   "added": 0
   },
   {
    "name": "AMD GPUOpen",
    "topic": "rendering",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "Filament Releases",
    "topic": "rendering",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 2
   },
   {
    "name": "meshoptimizer Releases",
