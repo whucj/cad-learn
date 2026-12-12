@@ -1,5 +1,30 @@
 [
  {
+  "id": "21a64d1a230e",
+  "url": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
+  "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Ruchika Kharwar",
+  "published": "2026-12-11T22:35:56.000Z",
+  "fetched": "2026-12-12T06:02:40.046496Z",
+  "snippet": "Third-party AI agents have opened a new channel for retailers to reach shoppers. But because those agents sit between the retailer and the shopper, a...",
+  "ai": {
+   "summary": "该文介绍 NVIDIA 面向零售购物助手的 AI Blueprint：它基于 LangChain Deep Agents 与 Nemotron 3.5 Super VL 构建参考 agent，并用 OpenTelemetry 追踪每次模型调用，从而量化推理成本。作者在四块 H100 上用 vLLM 回放 25 条脚本化购物旅程，发现关闭 prefix caching 会使首 token 延迟约翻倍、吞吐下降最多 40%；开启后约 60% 的 prompt token 命中缓存，prefill 计算减少约 2.5 倍，吞吐提升 1.4–1.7 倍。文章进一步用实测吞吐估算 GPU 数量，并指出 Dynamo 的 KV-aware routing 与 KV cache offload 可服务最多 8 倍用户。全文属于 LLM 推理服务优化，与 CAD 几何内核及 GPU 图形渲染无关。",
+   "points": [
+    "Blueprint 用 OpenTelemetry 追踪 agent 每轮仅 3 次模型调用，其余为确定性代码。",
+    "四卡 H100 回放显示关闭 prefix caching 使 TTFT 翻倍、吞吐降 40%。",
+    "开启缓存后约 60% prompt token 命中，prefill 降约 2.5 倍、吞吐升 1.4–1.7 倍。",
+    "Dynamo KV-aware routing 与 KV cache offload 可服务最多 8 倍用户。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "fe1a7009a37f",
   "url": "https://arxiv.org/abs/2612.17229",
   "title": "A Judge Is All You Need: Adding Control to Editing Models without Paired Data",
@@ -3404,9 +3429,9 @@
   }
  },
  {
-  "id": "ab50e5f7cc70",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
-  "title": "wgpu-core-deps-windows-v31.0.1",
+  "id": "72cd8f515a37",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
+  "title": "wgpu-hal-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -3414,18 +3439,18 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
+   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
    "points": [
-    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
-    "发布说明未列出任何具体功能变更或修复内容。",
-    "该版本与几何内核或 CAD 渲染算法无直接关联。"
+    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
+    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
+    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
    ],
    "tags": [
-    "版本发布",
-    "WebGPU"
+    "WebGPU",
+    "版本发布"
    ],
-   "relevance": 1,
-   "level": "入门"
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -3453,32 +3478,6 @@
    ],
    "relevance": 2,
    "level": "入门"
-  }
- },
- {
-  "id": "f1eb7f5846cc",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
-  "title": "wgpu-core-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
-   "points": [
-    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
-    "页面未渲染出实际变更条目，无法获知具体修复内容",
-    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "进阶"
   }
  },
  {
@@ -3613,9 +3612,9 @@
   }
  },
  {
-  "id": "72cd8f515a37",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
-  "title": "wgpu-hal-v31.0.1",
+  "id": "ab50e5f7cc70",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
+  "title": "wgpu-core-deps-windows-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -3623,18 +3622,18 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
+   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
    "points": [
-    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
-    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
-    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
+    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
+    "发布说明未列出任何具体功能变更或修复内容。",
+    "该版本与几何内核或 CAD 渲染算法无直接关联。"
    ],
    "tags": [
-    "WebGPU",
-    "版本发布"
+    "版本发布",
+    "WebGPU"
    ],
-   "relevance": 2,
-   "level": "进阶"
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -3659,6 +3658,32 @@
     "WebGPU",
     "着色器",
     "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f1eb7f5846cc",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
+  "title": "wgpu-core-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
+   "points": [
+    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
+    "页面未渲染出实际变更条目，无法获知具体修复内容",
+    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布",
+    "渲染管线"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -4110,6 +4135,32 @@
   }
  },
  {
+  "id": "911ede9dcad8",
+  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Connor Pedersen",
+  "published": "2026-12-04T16:00:00.000Z",
+  "fetched": "2026-12-04T21:07:27.087498Z",
+  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+  "ai": {
+   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
+   "points": [
+    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
+    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
+    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
+    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "727a66b4c404",
   "url": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
   "title": "GenSS: Generative supersampling for real-time path tracing",
@@ -4133,32 +4184,6 @@
     "性能优化"
    ],
    "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "911ede9dcad8",
-  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
-  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Connor Pedersen",
-  "published": "2026-12-04T16:00:00.000Z",
-  "fetched": "2026-12-04T21:07:27.087498Z",
-  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
-  "ai": {
-   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
-   "points": [
-    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
-    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
-    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
-    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
-   ],
-   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -7084,36 +7109,6 @@
   }
  },
  {
-  "id": "a7680c6e7ee1",
-  "url": "https://www.youtube.com/watch?v=7Nl_a8KruMo",
-  "title": "[video] NVIDIA is lying to you about DLSS 5",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• analyzes DLSS 5 as a generative final rendering stage that uses a rendered frame and material, geometry, and lighting buffers\n• argues that predicted lighting is learned image synthesis rather than a physical lighting solution\n• shows that it cannot recover scene information absent from its inputs\n• discusses the implications for art direction, temporal consistency, and ownership of the final presentation",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该视频分析 DLSS 5 作为生成式最终渲染阶段：它利用已渲染帧以及材质、几何、光照缓冲，通过神经网络预测光照与最终画面。作者认为这属于学习式图像合成，而非物理光照求解，无法恢复输入中缺失的场景信息。视频还讨论了其对美术方向、时间一致性和最终画面归属权的影响。",
-   "points": [
-    "DLSS 5 被定位为生成式最终渲染阶段，输入包含材质、几何与光照缓冲。",
-    "预测光照本质是学习式图像合成，不是物理正确的光照求解。",
-    "无法恢复输入缓冲中不存在的场景信息，存在信息论上的上限。",
-    "涉及美术控制权、时间稳定性与最终画面归属等工程与制作问题。"
-   ],
-   "tags": [
-    "神经渲染",
-    "渲染管线",
-    "GPU驱动渲染"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "8d22c534679a",
   "url": "https://www.youtube.com/live/BeXxdS_rTI4",
   "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
@@ -7378,6 +7373,36 @@
    "tags": [
     "PBR",
     "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "a7680c6e7ee1",
+  "url": "https://www.youtube.com/watch?v=7Nl_a8KruMo",
+  "title": "[video] NVIDIA is lying to you about DLSS 5",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• analyzes DLSS 5 as a generative final rendering stage that uses a rendered frame and material, geometry, and lighting buffers\n• argues that predicted lighting is learned image synthesis rather than a physical lighting solution\n• shows that it cannot recover scene information absent from its inputs\n• discusses the implications for art direction, temporal consistency, and ownership of the final presentation",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该视频分析 DLSS 5 作为生成式最终渲染阶段：它利用已渲染帧以及材质、几何、光照缓冲，通过神经网络预测光照与最终画面。作者认为这属于学习式图像合成，而非物理光照求解，无法恢复输入中缺失的场景信息。视频还讨论了其对美术方向、时间一致性和最终画面归属权的影响。",
+   "points": [
+    "DLSS 5 被定位为生成式最终渲染阶段，输入包含材质、几何与光照缓冲。",
+    "预测光照本质是学习式图像合成，不是物理正确的光照求解。",
+    "无法恢复输入缓冲中不存在的场景信息，存在信息论上的上限。",
+    "涉及美术控制权、时间稳定性与最终画面归属等工程与制作问题。"
+   ],
+   "tags": [
+    "神经渲染",
+    "渲染管线",
+    "GPU驱动渲染"
    ],
    "relevance": 2,
    "level": "进阶"
