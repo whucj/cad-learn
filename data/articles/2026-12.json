@@ -1,5 +1,111 @@
 [
  {
+  "id": "d5bc0e26e321",
+  "url": "https://github.com/google/filament/releases/tag/v1.82.0",
+  "title": "filament v1.82.0",
+  "source": "Filament Releases",
+  "topic": "rendering",
+  "author": "z3moon",
+  "published": "2026-12-14T21:13:46.000Z",
+  "fetched": "2026-12-14T21:22:29.014042Z",
+  "snippet": "filamat: convert SRE (shadow receiver) variant into a specialization constant. [⚠️ Recompile Materials] materials: variantFilter: [vsm] now keeps the color pass shaders. In VSM, DPCF and PCSS views these materials are drawn without received shadows instead of failing with a missing variant engine: R…",
+  "ai": {
+   "summary": "Filament v1.82.0 是一次渲染引擎版本发布，主要改动集中在材质编译与渲染器帧管理。filamat 将 SRE（shadow receiver）变体改为 specialization constant，并在 VSM 视图下保留 color pass shader，使 DPCF/PCSS 视图不再因缺少变体而失败，而是以不接收阴影的方式绘制。Renderer::skipFrame() 新增 SkipFrameHint 参数（IDLE、SPURIOUS、DISPLAY_STUFFED、RECLAIM_MEMORY），让引擎根据跳过原因保持缓存、推迟异步工作或立即释放临时内存。此外，Vulkan shader 的 SPIR-V ID 被密集重编号，使 Vulkan 材质体积缩小约 15%。",
+   "points": [
+    "filamat 将 SRE 变体转为 specialization constant，VSM 下保留 color pass shader，避免 DPCF/PCSS 视图因缺少变体而失败",
+    "Renderer::skipFrame() 新增 SkipFrameHint，可按跳过原因管理缓存与异步工作，Java/JavaScript 同步支持",
+    "Vulkan shader 的 SPIR-V ID 密集重编号，Vulkan 材质体积约缩小 15%",
+    "多项改动需要重新编译材质（Recompile Materials）才能生效"
+   ],
+   "tags": [
+    "版本发布",
+    "着色器",
+    "渲染管线",
+    "Vulkan",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "d272a673b40b",
+  "url": "https://github.com/google/filament/releases/tag/rc%2F1.83.0-cut",
+  "title": "filament rc/1.83.0-cut",
+  "source": "Filament Releases",
+  "topic": "rendering",
+  "author": "z3moon",
+  "published": "2026-12-14T20:45:11.000Z",
+  "fetched": "2026-12-14T21:22:29.014042Z",
+  "snippet": "Release Filament 1.82.0",
+  "ai": {
+   "summary": "这是 Google Filament 渲染引擎的 rc/1.83.0-cut 发布标签页面，但正文内容因页面加载失败而缺失，仅能看到版本标签名和提交哈希 ccdcdff，没有可用的发布说明或变更日志。Filament 是面向移动端与桌面端的实时 PBR 渲染引擎，其版本发布通常涉及渲染管线、着色器与性能优化，但本次页面未提供具体改动信息。",
+   "points": [
+    "页面为 Filament 1.83.0 候选版本的发布标签，正文加载失败无实质内容",
+    "仅可见标签名 rc/1.83.0-cut 与提交哈希 ccdcdff",
+    "未包含任何几何建模或渲染相关的变更说明"
+   ],
+   "tags": [
+    "版本发布",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "8f8983398079",
+  "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+  "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Simon Jégou",
+  "published": "2026-12-14T17:00:00.000Z",
+  "fetched": "2026-12-14T21:22:29.374218Z",
+  "snippet": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
+  "ai": {
+   "summary": "NVIDIA 发布 cuopt-mip-algorithm-discovery skill，让编码代理在 cuOpt 上自动开展混合整数规划（MIP）算法研究循环，通过实验尝试不同建模、参数调优和自定义启发式，并跟踪 optimality gap 等指标。在生产计划基准 FrontierOR 的 carvalho2022 任务上，3 小时研究预算内得到的程序在 4 个 held-out 实例上将平均 optimality gap 降低 100 倍以上至 0.67%。",
+   "points": [
+    "该 skill 为编码代理提供结构化研究流程，自动在开发实例上迭代实验并生成可复用的 Python 求解程序。",
+    "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
+    "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
+    "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c03eb9d3e371",
+  "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+  "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Zongfei Jing",
+  "published": "2026-12-14T17:00:00.000Z",
+  "fetched": "2026-12-14T21:22:29.374218Z",
+  "snippet": "In MLPerf Training v6.1, submissions using NVIDIA TensorRT LLM as the rollout engine achieved the fastest times to train on NVIDIA Vera Rubin at 56, 64, and...",
+  "ai": {
+   "summary": "该文介绍 NVIDIA 在 MLPerf Training v6.1 的 Qwen3.5 397B GRPO 强化学习基准中，使用 TensorRT LLM 作为 rollout 引擎在 Vera Rubin 上取得最快训练时间（56/64/1024 GPU）。文章分析了 RL rollout 与在线推理的不同约束：decode 延迟主导 rollout 时间，rollout 引擎需匹配 trainer 步速而非追求最高吞吐。作者给出基于延迟预算的三步配方推导流程，比较聚合式（TEP）与分离式（DEP）prefill/decode 布局，并说明在 56/64 GPU 采用分离式、1024 GPU 采用聚合式的原因。",
+   "points": [
+    "TensorRT LLM 支持 in-flight 权重更新、生成暂停/恢复与 agentic 训练 API，基于可选的 Ray 编排器",
+    "RL rollout 中 decode 占一半以上时间，工具调用仅约 5%，延迟而非吞吐是主要优化目标",
+    "通过 trainer 步时与最大并发推导延迟预算，再按每 GPU 吞吐-延迟曲线选择部署配方",
+    "56/64 GPU 采用 prefill/decode 分离布局（DEP），1024 GPU 采用聚合布局（TEP）"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "21a64d1a230e",
   "url": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
   "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
@@ -284,30 +390,28 @@
   }
  },
  {
-  "id": "83d80ef77a47",
-  "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
-  "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+  "id": "34c176541e3c",
+  "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+  "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
   "source": "NVIDIA Technical Blog",
   "topic": "rendering",
-  "author": "Richard Thomson",
+  "author": "Sushant Veer",
   "published": "2026-12-10T17:00:00.000Z",
   "fetched": "2026-12-10T19:58:32.105928Z",
-  "snippet": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
+  "snippet": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
   "ai": {
-   "summary": "NVIDIA 发布 MockOptix，一个基于 Google Mock 的 OptiX API 单元测试框架，通过拦截动态加载的 OptiX 函数表，在不执行 GPU 代码的情况下验证主机端对 OptiX API 的调用参数与返回值。文章给出三种工作流：重构前编写特征测试锁定 API 交互、用严格 mock 期望驱动 TDD 开发新功能、以及逐调用注入错误以覆盖失败处理路径。该工具帮助 AI 编码代理安全地重构 OptiX 应用，在 GPU 集成测试前快速发现主机端调用错误。",
+   "summary": "NVIDIA 发布 Halos SAFE 自动驾驶安全评估框架，通过三个组件加速基于仿真的 AV 验证：Halos Scenario Transfer 用基于 Cosmos 3 的视频扩散模型和 agentic 工作流，将真实行车记录仪中的危险交互迁移到神经重建的驾驶场景中做压力测试；Halos Safety Reasoner 用视觉语言模型分析仿真视频与日志，解释不安全行为并排序待人工复核事件；Halos Data Science 用 Sim2Val、X4Val 等控制变量统计方法，结合有限目标策略测试与辅助数据，收紧性能估计的置信区间。示例基于 NVIDIA Alpamayo 开放平台与 AlpaSim 闭环仿真评估 Alpamayo 2 Edge 驾驶策略。",
    "points": [
-    "MockOptix 利用 OptiX 动态函数表间接层，用 Google Mock 替换全局 API 实现，实现无需 GPU 的单元测试。",
-    "特征测试可记录现有 OptiX 调用模式，确保 AI 代理重构代码时不改变 API 交互。",
-    "严格 mock 期望支持红/绿/重构 TDD 循环，并可在每个 API 调用点注入错误以测试失败处理。",
-    "提供 Matchers.h 命名匹配器和 OptixCompare.h 比较/诊断打印，简化复杂 OptiX 结构体的断言与失败输出。"
+    "Halos Scenario Transfer 结合视频扩散模型与 agentic 工作流，把真实危险场景注入重建驾驶日志以生成压力测试用例。",
+    "Halos Safety Reasoner 用 VLM 分析仿真视频和日志，识别 near miss 并解释潜在不安全行为。",
+    "Halos Data Science 用控制变量统计方法融合少量目标策略测试与历史/仿真辅助数据，降低性能估计不确定性。",
+    "整套流程在 AlpaSim 闭环仿真中演示，评估 Alpamayo 2 Edge 驾驶策略。"
    ],
    "tags": [
-    "光线追踪",
-    "性能优化",
-    "GPU驱动渲染"
+    "版本发布"
    ],
-   "relevance": 2,
-   "level": "进阶"
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -337,28 +441,30 @@
   }
  },
  {
-  "id": "34c176541e3c",
-  "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
-  "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
+  "id": "83d80ef77a47",
+  "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+  "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
   "source": "NVIDIA Technical Blog",
   "topic": "rendering",
-  "author": "Sushant Veer",
+  "author": "Richard Thomson",
   "published": "2026-12-10T17:00:00.000Z",
   "fetched": "2026-12-10T19:58:32.105928Z",
-  "snippet": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
+  "snippet": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
   "ai": {
-   "summary": "NVIDIA 发布 Halos SAFE 自动驾驶安全评估框架，通过三个组件加速基于仿真的 AV 验证：Halos Scenario Transfer 用基于 Cosmos 3 的视频扩散模型和 agentic 工作流，将真实行车记录仪中的危险交互迁移到神经重建的驾驶场景中做压力测试；Halos Safety Reasoner 用视觉语言模型分析仿真视频与日志，解释不安全行为并排序待人工复核事件；Halos Data Science 用 Sim2Val、X4Val 等控制变量统计方法，结合有限目标策略测试与辅助数据，收紧性能估计的置信区间。示例基于 NVIDIA Alpamayo 开放平台与 AlpaSim 闭环仿真评估 Alpamayo 2 Edge 驾驶策略。",
+   "summary": "NVIDIA 发布 MockOptix，一个基于 Google Mock 的 OptiX API 单元测试框架，通过拦截动态加载的 OptiX 函数表，在不执行 GPU 代码的情况下验证主机端对 OptiX API 的调用参数与返回值。文章给出三种工作流：重构前编写特征测试锁定 API 交互、用严格 mock 期望驱动 TDD 开发新功能、以及逐调用注入错误以覆盖失败处理路径。该工具帮助 AI 编码代理安全地重构 OptiX 应用，在 GPU 集成测试前快速发现主机端调用错误。",
    "points": [
-    "Halos Scenario Transfer 结合视频扩散模型与 agentic 工作流，把真实危险场景注入重建驾驶日志以生成压力测试用例。",
-    "Halos Safety Reasoner 用 VLM 分析仿真视频和日志，识别 near miss 并解释潜在不安全行为。",
-    "Halos Data Science 用控制变量统计方法融合少量目标策略测试与历史/仿真辅助数据，降低性能估计不确定性。",
-    "整套流程在 AlpaSim 闭环仿真中演示，评估 Alpamayo 2 Edge 驾驶策略。"
+    "MockOptix 利用 OptiX 动态函数表间接层，用 Google Mock 替换全局 API 实现，实现无需 GPU 的单元测试。",
+    "特征测试可记录现有 OptiX 调用模式，确保 AI 代理重构代码时不改变 API 交互。",
+    "严格 mock 期望支持红/绿/重构 TDD 循环，并可在每个 API 调用点注入错误以测试失败处理。",
+    "提供 Matchers.h 命名匹配器和 OptixCompare.h 比较/诊断打印，简化复杂 OptiX 结构体的断言与失败输出。"
    ],
    "tags": [
-    "版本发布"
+    "光线追踪",
+    "性能优化",
+    "GPU驱动渲染"
    ],
-   "relevance": 1,
-   "level": "入门"
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -3634,9 +3740,9 @@
   }
  },
  {
-  "id": "925d110e3ee3",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
-  "title": "wgpu-core-remote-types-v31.0.1",
+  "id": "ab50e5f7cc70",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
+  "title": "wgpu-core-deps-windows-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -3644,19 +3750,18 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
+   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
    "points": [
-    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
-    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
-    "无具体变更信息可供评估"
+    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
+    "发布说明未列出任何具体功能变更或修复内容。",
+    "该版本与几何内核或 CAD 渲染算法无直接关联。"
    ],
    "tags": [
-    "WebGPU",
-    "版本发布"
+    "版本发布",
+    "WebGPU"
    ],
-   "relevance": 2,
-   "level": "进阶"
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -3682,108 +3787,6 @@
     "WebGPU",
     "Vulkan",
     "D3D12"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "d3099e0ff8bf",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
-  "title": "wgpu-types-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
-   "points": [
-    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
-    "页面正文加载失败，未包含实际 changelog 或修复条目",
-    "无法判断是否涉及渲染管线、着色器或性能相关改动"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "232aec149834",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
-  "title": "wgpu-info-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
-   "points": [
-    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
-    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
-    "未涉及几何内核或 CAD 渲染相关内容"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 1,
-   "level": "入门"
-  }
- },
- {
-  "id": "72cd8f515a37",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
-  "title": "wgpu-hal-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
-   "points": [
-    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
-    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
-    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "bd5341eb6289",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
-  "title": "wgpu-naga-bridge-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
-   "points": [
-    "发布页面未包含任何可读的变更日志或修复说明",
-    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
-    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
-    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
-   ],
-   "tags": [
-    "WebGPU",
-    "着色器",
-    "版本发布"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -3816,9 +3819,9 @@
   }
  },
  {
-  "id": "ab50e5f7cc70",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
-  "title": "wgpu-core-deps-windows-v31.0.1",
+  "id": "925d110e3ee3",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
+  "title": "wgpu-core-remote-types-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -3826,18 +3829,19 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
+   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
    "points": [
-    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
-    "发布说明未列出任何具体功能变更或修复内容。",
-    "该版本与几何内核或 CAD 渲染算法无直接关联。"
+    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
+    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
+    "无具体变更信息可供评估"
    ],
    "tags": [
-    "版本发布",
-    "WebGPU"
+    "WebGPU",
+    "版本发布"
    ],
-   "relevance": 1,
-   "level": "入门"
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -3892,6 +3896,108 @@
    ],
    "relevance": 2,
    "level": "入门"
+  }
+ },
+ {
+  "id": "bd5341eb6289",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
+  "title": "wgpu-naga-bridge-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
+   "points": [
+    "发布页面未包含任何可读的变更日志或修复说明",
+    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
+    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
+    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
+   ],
+   "tags": [
+    "WebGPU",
+    "着色器",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "72cd8f515a37",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
+  "title": "wgpu-hal-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
+   "points": [
+    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
+    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
+    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "232aec149834",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
+  "title": "wgpu-info-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
+   "points": [
+    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
+    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
+    "未涉及几何内核或 CAD 渲染相关内容"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "d3099e0ff8bf",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
+  "title": "wgpu-types-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
+   "points": [
+    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
+    "页面正文加载失败，未包含实际 changelog 或修复条目",
+    "无法判断是否涉及渲染管线、着色器或性能相关改动"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -6368,6 +6474,32 @@
   }
  },
  {
+  "id": "d418c4f02858",
+  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
+  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Hiral Jasani",
+  "published": "2026-12-01T19:00:00.000Z",
+  "fetched": "2026-12-01T22:57:23.888732Z",
+  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
+  "ai": {
+   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
+   "points": [
+    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
+    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
+    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
+    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "634d171c27b9",
   "url": "https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/",
   "title": "NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks",
@@ -6389,32 +6521,6 @@
     "GPU架构",
     "性能优化",
     "版本发布"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
-  "id": "d418c4f02858",
-  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
-  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Hiral Jasani",
-  "published": "2026-12-01T19:00:00.000Z",
-  "fetched": "2026-12-01T22:57:23.888732Z",
-  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
-  "ai": {
-   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
-   "points": [
-    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
-    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
-    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
-    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
    ],
    "relevance": 1,
    "level": "进阶"
@@ -7314,99 +7420,6 @@
   }
  },
  {
-  "id": "be52bba520b6",
-  "url": "https://gpuopen.com/download/GPC2026_Ray_Tracing_Large_Dynamic_Game_Worlds_on_AMD_GPUs.pdf",
-  "title": "Ray Tracing Large Dynamic Game Worlds on AMD GPUs",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents AMD’s ray-tracing acceleration-structure techniques for large, dynamic game worlds\n• introduces reusable multi-level acceleration structures for repeated scene components and animated hierarchies\n• shows the trade-off between smaller rebuildable structures and additional traversal work in practical content\n• presents how DGF: Block-compressed geometry fits into the pipeline",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "AMD 在 GPC 2026 分享面向大型动态游戏世界的实时光线追踪加速结构技术：引入可复用的多级加速结构（BVH）处理重复场景组件与动画层级，并分析更小可重建结构与额外遍历开销之间的权衡；同时展示 DGF（块压缩几何）如何融入光追管线。该工作针对动态大世界光追中加速结构重建成本高的问题，对 CAD 渲染中的超大装配体光追与动态场景管理有参考价值。",
-   "points": [
-    "提出可复用的多级加速结构，用于重复场景组件和动画层级，降低动态场景的 BVH 重建开销。",
-    "量化了更小可重建加速结构与额外遍历开销之间的实际权衡。",
-    "展示 DGF 块压缩几何如何集成到光追管线中。",
-    "面向大型动态游戏世界，对 CAD 超大装配体的光追加速结构设计有借鉴意义。"
-   ],
-   "tags": [
-    "光线追踪",
-    "GPU驱动渲染",
-    "性能优化",
-    "CAD渲染"
-   ],
-   "relevance": 3,
-   "level": "专业"
-  }
- },
- {
-  "id": "8a083b5eab09",
-  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
-  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
-   "points": [
-    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
-    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
-    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
-    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "LOD",
-    "剔除",
-    "MeshShader",
-    "CAD渲染"
-   ],
-   "relevance": 4,
-   "level": "进阶"
-  }
- },
- {
-  "id": "dde8cc6659da",
-  "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
-  "title": "Roberts quasirandom sequences in fixed point",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents a fixed-point implementation of Roberts’ low-discrepancy R-sequences\n• replaces floating-point multiplication and fractional extraction with unsigned integer operations\n• maintains uniform precision across the full 32-bit sequence range and allows per-dimension random seeds",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "文章介绍如何用定点（uint32 无符号整数）实现 Martin Roberts 的低差异准随机 R-sequences，替代传统的浮点乘法与取小数部分。核心做法是把 alpha 量化为 32 位整数并做 round-to-odd，迭代时仅用整数加法利用回绕特性，从而在整个 32 位序列范围（约 42.9 亿次迭代）内保持均匀精度，并支持按维度设置随机种子。相比 float 在约 50 万次迭代后精度退化的问题，该方法实现简单、速度快且精度恒定，适用于采样与抖动等渲染场景。",
-   "points": [
-    "浮点实现的 R-sequences 在高迭代次数下精度逐渐退化，float 约 50 万次后基本不可用。",
-    "将 alpha 量化为 uint32 并 round-to-odd，迭代改为整数加法，利用无符号回绕覆盖完整 32 位范围。",
-    "整数版本在整个序列范围内保持恒定精度，且可用随机种子初始化各维度。",
-    "方法实现简单、速度快，适合渲染中的低差异采样与抖动。"
-   ],
-   "tags": [
-    "计算几何",
-    "性能优化",
-    "着色器"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "c73ca3ced6d9",
   "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
   "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
@@ -7608,6 +7621,99 @@
    "tags": [
     "全局光照",
     "光线追踪"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "be52bba520b6",
+  "url": "https://gpuopen.com/download/GPC2026_Ray_Tracing_Large_Dynamic_Game_Worlds_on_AMD_GPUs.pdf",
+  "title": "Ray Tracing Large Dynamic Game Worlds on AMD GPUs",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• presents AMD’s ray-tracing acceleration-structure techniques for large, dynamic game worlds\n• introduces reusable multi-level acceleration structures for repeated scene components and animated hierarchies\n• shows the trade-off between smaller rebuildable structures and additional traversal work in practical content\n• presents how DGF: Block-compressed geometry fits into the pipeline",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "AMD 在 GPC 2026 分享面向大型动态游戏世界的实时光线追踪加速结构技术：引入可复用的多级加速结构（BVH）处理重复场景组件与动画层级，并分析更小可重建结构与额外遍历开销之间的权衡；同时展示 DGF（块压缩几何）如何融入光追管线。该工作针对动态大世界光追中加速结构重建成本高的问题，对 CAD 渲染中的超大装配体光追与动态场景管理有参考价值。",
+   "points": [
+    "提出可复用的多级加速结构，用于重复场景组件和动画层级，降低动态场景的 BVH 重建开销。",
+    "量化了更小可重建加速结构与额外遍历开销之间的实际权衡。",
+    "展示 DGF 块压缩几何如何集成到光追管线中。",
+    "面向大型动态游戏世界，对 CAD 超大装配体的光追加速结构设计有借鉴意义。"
+   ],
+   "tags": [
+    "光线追踪",
+    "GPU驱动渲染",
+    "性能优化",
+    "CAD渲染"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "8a083b5eab09",
+  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
+  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
+   "points": [
+    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
+    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
+    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
+    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "LOD",
+    "剔除",
+    "MeshShader",
+    "CAD渲染"
+   ],
+   "relevance": 4,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "dde8cc6659da",
+  "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
+  "title": "Roberts quasirandom sequences in fixed point",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• presents a fixed-point implementation of Roberts’ low-discrepancy R-sequences\n• replaces floating-point multiplication and fractional extraction with unsigned integer operations\n• maintains uniform precision across the full 32-bit sequence range and allows per-dimension random seeds",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "文章介绍如何用定点（uint32 无符号整数）实现 Martin Roberts 的低差异准随机 R-sequences，替代传统的浮点乘法与取小数部分。核心做法是把 alpha 量化为 32 位整数并做 round-to-odd，迭代时仅用整数加法利用回绕特性，从而在整个 32 位序列范围（约 42.9 亿次迭代）内保持均匀精度，并支持按维度设置随机种子。相比 float 在约 50 万次迭代后精度退化的问题，该方法实现简单、速度快且精度恒定，适用于采样与抖动等渲染场景。",
+   "points": [
+    "浮点实现的 R-sequences 在高迭代次数下精度逐渐退化，float 约 50 万次后基本不可用。",
+    "将 alpha 量化为 uint32 并 round-to-odd，迭代改为整数加法，利用无符号回绕覆盖完整 32 位范围。",
+    "整数版本在整个序列范围内保持恒定精度，且可用随机种子初始化各维度。",
+    "方法实现简单、速度快，适合渲染中的低差异采样与抖动。"
+   ],
+   "tags": [
+    "计算几何",
+    "性能优化",
+    "着色器"
    ],
    "relevance": 2,
    "level": "进阶"
