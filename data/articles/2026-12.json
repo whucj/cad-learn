@@ -25,6 +25,32 @@
   }
  },
  {
+  "id": "9f2cc7d8abd6",
+  "url": "https://arxiv.org/abs/2612.18661",
+  "title": "From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Andrija Petrović",
+  "published": "2026-12-11T15:12:56.000Z",
+  "fetched": "2026-12-14T08:06:41.408002Z",
+  "snippet": "Audio-driven video diffusion models such as InfiniteTalk produce convincing talking-head video, but they need several GPU-seconds for every second of output and cannot drive an interactive avatar. We present a recipe that distils a few hours of a teacher's renders of one character into a 6.6M-parame…",
+  "ai": {
+   "summary": "该论文将音频驱动的 talking-head 视频扩散模型（如 InfiniteTalk）蒸馏为小型自回归模型，实现实时交互式虚拟形象。方法包括：5 latents/秒的自编码器、头部稳定、自由运行训练的 L1 步进模型、带唇同步与感知损失的嘴部专家、以及基于冻结 DINOv3 特征对抗训练的参考解码器。在六个角色上，唇同步置信度超过教师模型，面部细节从教师的 0.60 提升到 0.87，FID 减半，单 GPU 上约 13 倍实时。",
+   "points": [
+    "提出角色无关的蒸馏配方，无需 landmarks、3D 模型或逐角色调参。",
+    "6.6M 参数自回归模型从语音直接生成 416x720 全帧，TensorRT 编译后支持数十路实时流。",
+    "嘴部专家使用唇同步和感知损失，参考解码器在冻结 DINOv3 特征上对抗训练以提升细节。",
+    "分析学生模型运动不均源于教师帧丢弃和仅编码关键帧，5 帧编码窗口在 25fps 下使嘴部运动与教师一致。"
+   ],
+   "tags": [
+    "神经渲染",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "f906d470dc90",
   "url": "https://arxiv.org/abs/2612.18511",
   "title": "The VC-dimension of vertex-bounded polytopes",
@@ -258,31 +284,6 @@
   }
  },
  {
-  "id": "34c176541e3c",
-  "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
-  "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Sushant Veer",
-  "published": "2026-12-10T17:00:00.000Z",
-  "fetched": "2026-12-10T19:58:32.105928Z",
-  "snippet": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
-  "ai": {
-   "summary": "NVIDIA 发布 Halos SAFE 自动驾驶安全评估框架，通过三个组件加速基于仿真的 AV 验证：Halos Scenario Transfer 用基于 Cosmos 3 的视频扩散模型和 agentic 工作流，将真实行车记录仪中的危险交互迁移到神经重建的驾驶场景中做压力测试；Halos Safety Reasoner 用视觉语言模型分析仿真视频与日志，解释不安全行为并排序待人工复核事件；Halos Data Science 用 Sim2Val、X4Val 等控制变量统计方法，结合有限目标策略测试与辅助数据，收紧性能估计的置信区间。示例基于 NVIDIA Alpamayo 开放平台与 AlpaSim 闭环仿真评估 Alpamayo 2 Edge 驾驶策略。",
-   "points": [
-    "Halos Scenario Transfer 结合视频扩散模型与 agentic 工作流，把真实危险场景注入重建驾驶日志以生成压力测试用例。",
-    "Halos Safety Reasoner 用 VLM 分析仿真视频和日志，识别 near miss 并解释潜在不安全行为。",
-    "Halos Data Science 用控制变量统计方法融合少量目标策略测试与历史/仿真辅助数据，降低性能估计不确定性。",
-    "整套流程在 AlpaSim 闭环仿真中演示，评估 Alpamayo 2 Edge 驾驶策略。"
-   ],
-   "tags": [
-    "版本发布"
-   ],
-   "relevance": 1,
-   "level": "入门"
-  }
- },
- {
   "id": "83d80ef77a47",
   "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
   "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
@@ -333,6 +334,31 @@
    ],
    "relevance": 2,
    "level": "专业"
+  }
+ },
+ {
+  "id": "34c176541e3c",
+  "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+  "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Sushant Veer",
+  "published": "2026-12-10T17:00:00.000Z",
+  "fetched": "2026-12-10T19:58:32.105928Z",
+  "snippet": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
+  "ai": {
+   "summary": "NVIDIA 发布 Halos SAFE 自动驾驶安全评估框架，通过三个组件加速基于仿真的 AV 验证：Halos Scenario Transfer 用基于 Cosmos 3 的视频扩散模型和 agentic 工作流，将真实行车记录仪中的危险交互迁移到神经重建的驾驶场景中做压力测试；Halos Safety Reasoner 用视觉语言模型分析仿真视频与日志，解释不安全行为并排序待人工复核事件；Halos Data Science 用 Sim2Val、X4Val 等控制变量统计方法，结合有限目标策略测试与辅助数据，收紧性能估计的置信区间。示例基于 NVIDIA Alpamayo 开放平台与 AlpaSim 闭环仿真评估 Alpamayo 2 Edge 驾驶策略。",
+   "points": [
+    "Halos Scenario Transfer 结合视频扩散模型与 agentic 工作流，把真实危险场景注入重建驾驶日志以生成压力测试用例。",
+    "Halos Safety Reasoner 用 VLM 分析仿真视频和日志，识别 near miss 并解释潜在不安全行为。",
+    "Halos Data Science 用控制变量统计方法融合少量目标策略测试与历史/仿真辅助数据，降低性能估计不确定性。",
+    "整套流程在 AlpaSim 闭环仿真中演示，评估 Alpamayo 2 Edge 驾驶策略。"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -3608,9 +3634,9 @@
   }
  },
  {
-  "id": "d3099e0ff8bf",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
-  "title": "wgpu-types-v31.0.1",
+  "id": "925d110e3ee3",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
+  "title": "wgpu-core-remote-types-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -3618,11 +3644,12 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
+   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
    "points": [
-    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
-    "页面正文加载失败，未包含实际 changelog 或修复条目",
-    "无法判断是否涉及渲染管线、着色器或性能相关改动"
+    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
+    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
+    "无具体变更信息可供评估"
    ],
    "tags": [
     "WebGPU",
@@ -3661,9 +3688,9 @@
   }
  },
  {
-  "id": "22f779b559a1",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
-  "title": "wgpu-v31.0.1",
+  "id": "d3099e0ff8bf",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
+  "title": "wgpu-types-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -3671,39 +3698,11 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
+   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
    "points": [
-    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
-    "无法确认 v31.0.1 的具体修复项或新特性",
-    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
-   ],
-   "tags": [
-    "WebGPU",
-    "Vulkan",
-    "D3D12",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
-  "id": "925d110e3ee3",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
-  "title": "wgpu-core-remote-types-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
-   "points": [
-    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
-    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
-    "无具体变更信息可供评估"
+    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
+    "页面正文加载失败，未包含实际 changelog 或修复条目",
+    "无法判断是否涉及渲染管线、着色器或性能相关改动"
    ],
    "tags": [
     "WebGPU",
@@ -3857,6 +3856,33 @@
     "发布页仅显示版本号 v31.0.1，变更日志内容加载失败",
     "wgpu 是 Rust 的跨平台 GPU 图形抽象库，覆盖 Vulkan/D3D12/WebGPU 等后端",
     "无具体功能、修复或性能改动信息可供分析"
+   ],
+   "tags": [
+    "WebGPU",
+    "Vulkan",
+    "D3D12",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "22f779b559a1",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
+  "title": "wgpu-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
+   "points": [
+    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
+    "无法确认 v31.0.1 的具体修复项或新特性",
+    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
    ],
    "tags": [
     "WebGPU",
@@ -7288,35 +7314,6 @@
   }
  },
  {
-  "id": "8d22c534679a",
-  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
-  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
-   "points": [
-    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
-    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
-    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
-    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
-   ],
-   "tags": [
-    "全局光照",
-    "光线追踪"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "be52bba520b6",
   "url": "https://gpuopen.com/download/GPC2026_Ray_Tracing_Large_Dynamic_Game_Worlds_on_AMD_GPUs.pdf",
   "title": "Ray Tracing Large Dynamic Game Worlds on AMD GPUs",
@@ -7584,6 +7581,35 @@
     "渲染管线"
    ],
    "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8d22c534679a",
+  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
+  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
+   "points": [
+    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
+    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
+    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
+    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
+   ],
+   "tags": [
+    "全局光照",
+    "光线追踪"
+   ],
+   "relevance": 2,
    "level": "进阶"
   }
  },
