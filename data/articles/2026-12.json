@@ -3821,34 +3821,31 @@
   }
  },
  {
-  "id": "c0326f26dd67",
-  "url": "https://arxiv.org/abs/2605.17557",
-  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
+  "id": "1b62848f4d35",
+  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
+  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
+  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
+   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
    "points": [
-    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
-    "在空间与时间两个维度联合重建 coverage 与 tangent。",
-    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
-    "与现有头发专用降噪器做质量对比，验证重建效果。"
+    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
+    "涉及纹理导入自动化与游戏内编辑工具",
+    "分享 Vampire Tactics 项目的代码质量与工作流教训",
+    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
    ],
    "tags": [
-    "抗锯齿",
-    "着色器",
-    "神经渲染",
     "渲染管线"
    ],
-   "relevance": 2,
-   "level": "专业"
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -4037,31 +4034,34 @@
   }
  },
  {
-  "id": "1b62848f4d35",
-  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
-  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
+  "id": "c0326f26dd67",
+  "url": "https://arxiv.org/abs/2605.17557",
+  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
+  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
+   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
    "points": [
-    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
-    "涉及纹理导入自动化与游戏内编辑工具",
-    "分享 Vampire Tactics 项目的代码质量与工作流教训",
-    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
+    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
+    "在空间与时间两个维度联合重建 coverage 与 tangent。",
+    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
+    "与现有头发专用降噪器做质量对比，验证重建效果。"
    ],
    "tags": [
+    "抗锯齿",
+    "着色器",
+    "神经渲染",
     "渲染管线"
    ],
-   "relevance": 1,
-   "level": "入门"
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -4593,9 +4593,9 @@
   }
  },
  {
-  "id": "1db2f38d49ae",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-v31.0.1",
-  "title": "wgpu-core-remote-v31.0.1",
+  "id": "d3099e0ff8bf",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
+  "title": "wgpu-types-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -4603,18 +4603,15 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote 组件的 v31.0.1 补丁版本发布说明，但页面正文未能加载出具体的变更内容，仅显示版本号与提交哈希 c1581b3。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，其 core-remote 子 crate 用于远程/进程间 GPU 命令转发。由于缺少实际 changelog，无法判断本次修复涉及渲染管线、资源管理还是后端适配。",
+   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
    "points": [
-    "wgpu-core-remote 发布 v31.0.1 补丁版本，提交哈希 c1581b3",
-    "页面未渲染出具体变更条目，无法确认修复内容",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 等后端",
-    "core-remote 子 crate 面向远程或进程间 GPU 命令转发场景"
+    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
+    "页面正文加载失败，未包含实际 changelog 或修复条目",
+    "无法判断是否涉及渲染管线、着色器或性能相关改动"
    ],
    "tags": [
-    "版本发布",
     "WebGPU",
-    "Vulkan",
-    "D3D12"
+    "版本发布"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -4702,9 +4699,9 @@
   }
  },
  {
-  "id": "d3099e0ff8bf",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
-  "title": "wgpu-types-v31.0.1",
+  "id": "1db2f38d49ae",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-v31.0.1",
+  "title": "wgpu-core-remote-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -4712,15 +4709,18 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
+   "summary": "这是 wgpu 项目 wgpu-core-remote 组件的 v31.0.1 补丁版本发布说明，但页面正文未能加载出具体的变更内容，仅显示版本号与提交哈希 c1581b3。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，其 core-remote 子 crate 用于远程/进程间 GPU 命令转发。由于缺少实际 changelog，无法判断本次修复涉及渲染管线、资源管理还是后端适配。",
    "points": [
-    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
-    "页面正文加载失败，未包含实际 changelog 或修复条目",
-    "无法判断是否涉及渲染管线、着色器或性能相关改动"
+    "wgpu-core-remote 发布 v31.0.1 补丁版本，提交哈希 c1581b3",
+    "页面未渲染出具体变更条目，无法确认修复内容",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 等后端",
+    "core-remote 子 crate 面向远程或进程间 GPU 命令转发场景"
    ],
    "tags": [
+    "版本发布",
     "WebGPU",
-    "版本发布"
+    "Vulkan",
+    "D3D12"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -8146,32 +8146,34 @@
   }
  },
  {
-  "id": "acfd6fe6daff",
-  "url": "https://costrice.github.io/remedi/",
-  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
+  "id": "be52bba520b6",
+  "url": "https://gpuopen.com/download/GPC2026_Ray_Tracing_Large_Dynamic_Game_Worlds_on_AMD_GPUs.pdf",
+  "title": "Ray Tracing Large Dynamic Game Worlds on AMD GPUs",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
+  "snippet": "• presents AMD’s ray-tracing acceleration-structure techniques for large, dynamic game worlds\n• introduces reusable multi-level acceleration structures for repeated scene components and animated hierarchies\n• shows the trade-off between smaller rebuildable structures and additional traversal work in practical content\n• presents how DGF: Block-compressed geometry fits into the pipeline",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
+   "summary": "AMD 在 GPC 2026 分享面向大型动态游戏世界的实时光线追踪加速结构技术：引入可复用的多级加速结构（BVH）处理重复场景组件与动画层级，并分析更小可重建结构与额外遍历开销之间的权衡；同时展示 DGF（块压缩几何）如何融入光追管线。该工作针对动态大世界光追中加速结构重建成本高的问题，对 CAD 渲染中的超大装配体光追与动态场景管理有参考价值。",
    "points": [
-    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
-    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
-    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
-    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
+    "提出可复用的多级加速结构，用于重复场景组件和动画层级，降低动态场景的 BVH 重建开销。",
+    "量化了更小可重建加速结构与额外遍历开销之间的实际权衡。",
+    "展示 DGF 块压缩几何如何集成到光追管线中。",
+    "面向大型动态游戏世界，对 CAD 超大装配体的光追加速结构设计有借鉴意义。"
    ],
    "tags": [
-    "PBR",
-    "神经渲染"
+    "光线追踪",
+    "GPU驱动渲染",
+    "性能优化",
+    "CAD渲染"
    ],
-   "relevance": 2,
-   "level": "进阶"
+   "relevance": 3,
+   "level": "专业"
   }
  },
  {
@@ -8353,34 +8355,32 @@
   }
  },
  {
-  "id": "be52bba520b6",
-  "url": "https://gpuopen.com/download/GPC2026_Ray_Tracing_Large_Dynamic_Game_Worlds_on_AMD_GPUs.pdf",
-  "title": "Ray Tracing Large Dynamic Game Worlds on AMD GPUs",
+  "id": "acfd6fe6daff",
+  "url": "https://costrice.github.io/remedi/",
+  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents AMD’s ray-tracing acceleration-structure techniques for large, dynamic game worlds\n• introduces reusable multi-level acceleration structures for repeated scene components and animated hierarchies\n• shows the trade-off between smaller rebuildable structures and additional traversal work in practical content\n• presents how DGF: Block-compressed geometry fits into the pipeline",
+  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "AMD 在 GPC 2026 分享面向大型动态游戏世界的实时光线追踪加速结构技术：引入可复用的多级加速结构（BVH）处理重复场景组件与动画层级，并分析更小可重建结构与额外遍历开销之间的权衡；同时展示 DGF（块压缩几何）如何融入光追管线。该工作针对动态大世界光追中加速结构重建成本高的问题，对 CAD 渲染中的超大装配体光追与动态场景管理有参考价值。",
+   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
    "points": [
-    "提出可复用的多级加速结构，用于重复场景组件和动画层级，降低动态场景的 BVH 重建开销。",
-    "量化了更小可重建加速结构与额外遍历开销之间的实际权衡。",
-    "展示 DGF 块压缩几何如何集成到光追管线中。",
-    "面向大型动态游戏世界，对 CAD 超大装配体的光追加速结构设计有借鉴意义。"
+    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
+    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
+    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
+    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
    ],
    "tags": [
-    "光线追踪",
-    "GPU驱动渲染",
-    "性能优化",
-    "CAD渲染"
+    "PBR",
+    "神经渲染"
    ],
-   "relevance": 3,
-   "level": "专业"
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
