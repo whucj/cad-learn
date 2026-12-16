@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T15:32:36.587136Z",
+ "generatedAt": "2026-12-16T21:20:35.462328Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -100,7 +100,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 0
+   "added": 3
   },
   {
    "name": "AMD GPUOpen",
