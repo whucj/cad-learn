@@ -645,32 +645,6 @@
   }
  },
  {
-  "id": "c03eb9d3e371",
-  "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
-  "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Zongfei Jing",
-  "published": "2026-12-14T17:00:00.000Z",
-  "fetched": "2026-12-14T21:22:29.374218Z",
-  "snippet": "In MLPerf Training v6.1, submissions using NVIDIA TensorRT LLM as the rollout engine achieved the fastest times to train on NVIDIA Vera Rubin at 56, 64, and...",
-  "ai": {
-   "summary": "该文介绍 NVIDIA 在 MLPerf Training v6.1 的 Qwen3.5 397B GRPO 强化学习基准中，使用 TensorRT LLM 作为 rollout 引擎在 Vera Rubin 上取得最快训练时间（56/64/1024 GPU）。文章分析了 RL rollout 与在线推理的不同约束：decode 延迟主导 rollout 时间，rollout 引擎需匹配 trainer 步速而非追求最高吞吐。作者给出基于延迟预算的三步配方推导流程，比较聚合式（TEP）与分离式（DEP）prefill/decode 布局，并说明在 56/64 GPU 采用分离式、1024 GPU 采用聚合式的原因。",
-   "points": [
-    "TensorRT LLM 支持 in-flight 权重更新、生成暂停/恢复与 agentic 训练 API，基于可选的 Ray 编排器",
-    "RL rollout 中 decode 占一半以上时间，工具调用仅约 5%，延迟而非吞吐是主要优化目标",
-    "通过 trainer 步时与最大并发推导延迟预算，再按每 GPU 吞吐-延迟曲线选择部署配方",
-    "56/64 GPU 采用 prefill/decode 分离布局（DEP），1024 GPU 采用聚合布局（TEP）"
-   ],
-   "tags": [
-    "性能优化",
-    "GPU架构"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
   "id": "8f8983398079",
   "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
   "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
@@ -687,6 +661,32 @@
     "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
     "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
     "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c03eb9d3e371",
+  "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+  "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Zongfei Jing",
+  "published": "2026-12-14T17:00:00.000Z",
+  "fetched": "2026-12-14T21:22:29.374218Z",
+  "snippet": "In MLPerf Training v6.1, submissions using NVIDIA TensorRT LLM as the rollout engine achieved the fastest times to train on NVIDIA Vera Rubin at 56, 64, and...",
+  "ai": {
+   "summary": "该文介绍 NVIDIA 在 MLPerf Training v6.1 的 Qwen3.5 397B GRPO 强化学习基准中，使用 TensorRT LLM 作为 rollout 引擎在 Vera Rubin 上取得最快训练时间（56/64/1024 GPU）。文章分析了 RL rollout 与在线推理的不同约束：decode 延迟主导 rollout 时间，rollout 引擎需匹配 trainer 步速而非追求最高吞吐。作者给出基于延迟预算的三步配方推导流程，比较聚合式（TEP）与分离式（DEP）prefill/decode 布局，并说明在 56/64 GPU 采用分离式、1024 GPU 采用聚合式的原因。",
+   "points": [
+    "TensorRT LLM 支持 in-flight 权重更新、生成暂停/恢复与 agentic 训练 API，基于可选的 Ray 编排器",
+    "RL rollout 中 decode 占一半以上时间，工具调用仅约 5%，延迟而非吞吐是主要优化目标",
+    "通过 trainer 步时与最大并发推导延迟预算，再按每 GPU 吞吐-延迟曲线选择部署配方",
+    "56/64 GPU 采用 prefill/decode 分离布局（DEP），1024 GPU 采用聚合布局（TEP）"
    ],
    "tags": [
     "性能优化",
@@ -4363,30 +4363,31 @@
   }
  },
  {
-  "id": "1b62848f4d35",
-  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
-  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
+  "id": "2a1db7f147b9",
+  "url": "https://www.youtube.com/watch?v=iMVlz5ZAFy8",
+  "title": "[video] Vulkan Explained: A High-Level Overview",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
+  "snippet": "• provides a guided introduction to Vulkan’s frame execution model\n• explains how the API separates CPU-side setup from GPU-side work\n• follows a single triangle through acquisition, command construction and submission, synchronization, and final image presentation",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
+   "summary": "该视频是对 Vulkan 帧执行模型的高层入门讲解，围绕一个三角形的绘制流程，依次说明 swapchain 图像获取、命令缓冲区构建与提交、同步机制以及最终图像呈现，并强调 Vulkan 将 CPU 端设置与 GPU 端工作显式分离的设计。内容属于 API 概念科普，不涉及 CAD 渲染或几何内核的具体技术。",
    "points": [
-    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
-    "涉及纹理导入自动化与游戏内编辑工具",
-    "分享 Vampire Tactics 项目的代码质量与工作流教训",
-    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
+    "以单个三角形为例，串起 Vulkan 的 acquire→录制命令→提交→同步→present 完整帧流程",
+    "重点解释 Vulkan 显式分离 CPU 端设置与 GPU 端执行的设计思路",
+    "属于高层概念介绍，未深入剔除、间接绘制、mesh shader 等进阶主题",
+    "对 CAD 超大装配体渲染或几何处理没有直接涉及"
    ],
    "tags": [
+    "Vulkan",
     "渲染管线"
    ],
-   "relevance": 1,
+   "relevance": 2,
    "level": "入门"
   }
  },
@@ -4608,31 +4609,30 @@
   }
  },
  {
-  "id": "2a1db7f147b9",
-  "url": "https://www.youtube.com/watch?v=iMVlz5ZAFy8",
-  "title": "[video] Vulkan Explained: A High-Level Overview",
+  "id": "1b62848f4d35",
+  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
+  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• provides a guided introduction to Vulkan’s frame execution model\n• explains how the API separates CPU-side setup from GPU-side work\n• follows a single triangle through acquisition, command construction and submission, synchronization, and final image presentation",
+  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "该视频是对 Vulkan 帧执行模型的高层入门讲解，围绕一个三角形的绘制流程，依次说明 swapchain 图像获取、命令缓冲区构建与提交、同步机制以及最终图像呈现，并强调 Vulkan 将 CPU 端设置与 GPU 端工作显式分离的设计。内容属于 API 概念科普，不涉及 CAD 渲染或几何内核的具体技术。",
+   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
    "points": [
-    "以单个三角形为例，串起 Vulkan 的 acquire→录制命令→提交→同步→present 完整帧流程",
-    "重点解释 Vulkan 显式分离 CPU 端设置与 GPU 端执行的设计思路",
-    "属于高层概念介绍，未深入剔除、间接绘制、mesh shader 等进阶主题",
-    "对 CAD 超大装配体渲染或几何处理没有直接涉及"
+    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
+    "涉及纹理导入自动化与游戏内编辑工具",
+    "分享 Vampire Tactics 项目的代码质量与工作流教训",
+    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
    ],
    "tags": [
-    "Vulkan",
     "渲染管线"
    ],
-   "relevance": 2,
+   "relevance": 1,
    "level": "入门"
   }
  },
@@ -8688,32 +8688,32 @@
   }
  },
  {
-  "id": "c73ca3ced6d9",
-  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
-  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
+  "id": "dde8cc6659da",
+  "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
+  "title": "Roberts quasirandom sequences in fixed point",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
+  "snippet": "• presents a fixed-point implementation of Roberts’ low-discrepancy R-sequences\n• replaces floating-point multiplication and fractional extraction with unsigned integer operations\n• maintains uniform precision across the full 32-bit sequence range and allows per-dimension random seeds",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
+   "summary": "文章介绍如何用定点（uint32 无符号整数）实现 Martin Roberts 的低差异准随机 R-sequences，替代传统的浮点乘法与取小数部分。核心做法是把 alpha 量化为 32 位整数并做 round-to-odd，迭代时仅用整数加法利用回绕特性，从而在整个 32 位序列范围（约 42.9 亿次迭代）内保持均匀精度，并支持按维度设置随机种子。相比 float 在约 50 万次迭代后精度退化的问题，该方法实现简单、速度快且精度恒定，适用于采样与抖动等渲染场景。",
    "points": [
-    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
-    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
-    "强调用实测数据验证每次优化，而非依赖计数器猜测",
-    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
+    "浮点实现的 R-sequences 在高迭代次数下精度逐渐退化，float 约 50 万次后基本不可用。",
+    "将 alpha 量化为 uint32 并 round-to-odd，迭代改为整数加法，利用无符号回绕覆盖完整 32 位范围。",
+    "整数版本在整个序列范围内保持恒定精度，且可用随机种子初始化各维度。",
+    "方法实现简单、速度快，适合渲染中的低差异采样与抖动。"
    ],
    "tags": [
+    "计算几何",
     "性能优化",
-    "渲染管线",
-    "GPU驱动渲染"
+    "着色器"
    ],
-   "relevance": 3,
+   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -8868,32 +8868,32 @@
   }
  },
  {
-  "id": "dde8cc6659da",
-  "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
-  "title": "Roberts quasirandom sequences in fixed point",
+  "id": "c73ca3ced6d9",
+  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
+  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents a fixed-point implementation of Roberts’ low-discrepancy R-sequences\n• replaces floating-point multiplication and fractional extraction with unsigned integer operations\n• maintains uniform precision across the full 32-bit sequence range and allows per-dimension random seeds",
+  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "文章介绍如何用定点（uint32 无符号整数）实现 Martin Roberts 的低差异准随机 R-sequences，替代传统的浮点乘法与取小数部分。核心做法是把 alpha 量化为 32 位整数并做 round-to-odd，迭代时仅用整数加法利用回绕特性，从而在整个 32 位序列范围（约 42.9 亿次迭代）内保持均匀精度，并支持按维度设置随机种子。相比 float 在约 50 万次迭代后精度退化的问题，该方法实现简单、速度快且精度恒定，适用于采样与抖动等渲染场景。",
+   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
    "points": [
-    "浮点实现的 R-sequences 在高迭代次数下精度逐渐退化，float 约 50 万次后基本不可用。",
-    "将 alpha 量化为 uint32 并 round-to-odd，迭代改为整数加法，利用无符号回绕覆盖完整 32 位范围。",
-    "整数版本在整个序列范围内保持恒定精度，且可用随机种子初始化各维度。",
-    "方法实现简单、速度快，适合渲染中的低差异采样与抖动。"
+    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
+    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
+    "强调用实测数据验证每次优化，而非依赖计数器猜测",
+    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
    ],
    "tags": [
-    "计算几何",
     "性能优化",
-    "着色器"
+    "渲染管线",
+    "GPU驱动渲染"
    ],
-   "relevance": 2,
+   "relevance": 3,
    "level": "进阶"
   }
  },
