@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T14:16:05.099870Z",
+ "generatedAt": "2026-12-16T00:38:28.323627Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -37,7 +37,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "CGAL Releases",
@@ -84,9 +84,8 @@
   {
    "name": "Aras Pranckevičius 博客",
    "topic": "rendering",
-   "ok": true,
-   "items": 40,
-   "added": 0
+   "ok": false,
+   "error": "网络错误：TimeoutException after 0:00:25.000000: Future not completed"
   },
   {
    "name": "Interplay of Light",
@@ -100,14 +99,14 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 0
+   "added": 2
   },
   {
    "name": "AMD GPUOpen",
    "topic": "rendering",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "Filament Releases",
