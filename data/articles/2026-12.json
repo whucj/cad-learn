@@ -79,6 +79,31 @@
   }
  },
  {
+  "id": "4be862ebadc9",
+  "url": "https://arxiv.org/abs/2612.24967",
+  "title": "On VC Dimension and Diameter Computation of Unit Cube Graphs",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Timothy M. Chan",
+  "published": "2026-12-15T17:43:20.000Z",
+  "fetched": "2026-12-16T06:04:57.266708Z",
+  "snippet": "We show that radius-$r$ neighborhoods in unit cube graphs in 3D have VC dimension $2^{O(r)}$. We also construct a unit cube graph whose radius-$r$ neighborhoods have VC dimension $2^{Ω(r)}$, matching the upper bound up to a constant factor in the exponent. This settles a conjecture by Chan, Chang, G…",
+  "ai": {
+   "summary": "该论文研究三维单位立方体图（unit cube graph）中半径-r 邻域的 VC 维数，证明其上界为 2^{O(r)}，并构造出达到 2^{Ω(r)} 的实例，从而以最强形式解决了 Chan 等人（SoCG 2026）的猜想。作为推论，对每个固定整数 r，作者给出判定 n 顶点单位立方体图直径是否不超过 r 的次二次时间算法，运行时间为 Õ(n^{2-1/2^{O(r)}})。对 r=3 的情形，进一步给出 Õ(n^{7/4}) 的更快算法，显著改进了此前 Õ(n^{2-1/13}) 的结果。",
+   "points": [
+    "证明三维单位立方体图半径-r 邻域的 VC 维数上界为 2^{O(r)}，并构造匹配的 2^{Ω(r)} 下界实例。",
+    "以最强形式解决了 Chan 等人（SoCG 2026）关于该 VC 维数的猜想。",
+    "由此得到判定单位立方体图直径是否不超过 r 的次二次时间算法，运行时间为 Õ(n^{2-1/2^{O(r)}})。",
+    "针对 r=3 给出 Õ(n^{7/4}) 的更快算法，优于此前 Õ(n^{2-1/13}) 的结果。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
   "id": "4d495a6a6702",
   "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
   "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
@@ -101,6 +126,393 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "0fea5d0dfd6a",
+  "url": "https://arxiv.org/abs/2612.24706",
+  "title": "PNFSurf: Gaussian Surface Reconstruction Guided by Projective Normal Fields",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Jianan Zou",
+  "published": "2026-12-15T15:41:12.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "Recovering coherent surfaces from 3D Gaussian representations remains challenging when weak texture, occlusion, and uneven camera coverage leave local geometry ambiguous. We introduce PNFSurf, a projective normal field framework for multi-view surface reconstruction. A visibility- and appearance-gui…",
+  "ai": {
+   "summary": "PNFSurf 针对 3D Gaussian 表示在弱纹理、遮挡和相机覆盖不均时局部几何模糊的问题，提出以投影法向场（projective normal field）引导多视图表面重建的框架。方法通过可见性与外观引导的图聚合兼容 Gaussian 的法向轴证据，并用 Gaussian-aware anchors 融合协方差轴与邻域几何；同时引入渲染项，将 alpha 合成的场张量与由当前渲染深度导出的法向投影器对齐，把图像空间几何一致性纳入场推断。在几何与渲染证据固定且锚定权重为正时，场目标函数强凸并具有唯一全局极小值。实验在 DTU、NeRF-Synthetic、Replica、ScanNet++、Tanks and Temples 等基准上验证，与 PGSR、AmbiSuR 集成后均提升表面重建质量，渲染性能也具竞争力。",
+   "points": [
+    "提出投影法向场框架，用可见性与外观引导的图聚合 Gaussian 法向证据，缓解弱纹理与遮挡下的几何歧义。",
+    "引入 Gaussian-aware anchors 与渲染项，将渲染深度导出的法向投影器与 alpha 合成场张量对齐，实现图像空间几何一致性约束。",
+    "证明在固定证据与正锚定权重下场目标强凸、存在唯一全局极小值，并与 Gaussian 优化交替迭代。",
+    "在物体、室内及混合场景多个基准上验证，与 PGSR、AmbiSuR 集成可提升表面重建质量。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "网格处理"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "580c90934a98",
+  "url": "https://arxiv.org/abs/2612.24648",
+  "title": "MATE-CAD: Mechanical Assembly Testing and Evaluation for CAD Generation",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Fengxiao Fan",
+  "published": "2026-12-15T15:16:06.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "A generated CAD assembly can look correct yet connect its parts incorrectly or permit the wrong motion. We introduce MATE-CAD (Mechanical Assembly Testing and Evaluation for CAD Generation), a benchmark that evaluates part geometry and mechanical relationships together. We curate 411 complete assemb…",
+  "ai": {
+   "summary": "MATE-CAD 是一个面向 CAD 装配体生成的评测基准，旨在解决“几何看起来正确但连接关系或运动学错误”的问题。作者从 Fusion 360 Gallery 整理出 411 个完整装配体和 2,668 个双零件装配体，为每个装配体构造自然语言与工程描述两种输入，并通过整体装配归一化与零件实例对应关系，联合评估零件重叠、连接性、相对位姿、物理一致性和运动学一致性。另有 57 个可执行规格用于测试机构对设计参数与驱动输入的响应。实验比较了 8 个语言模型、4 种输入条件和 3 个 CAD 后端，发现零件重叠度相近的模型在物理一致性上可能差异显著；在 200 个装配体上为自然描述补充尺寸与关节信息后，Codex 的平均 Assembly Quality Score 从 0.395 提升到 0.643。",
+   "points": [
+    "提出联合评估零件几何与机械关系的装配体生成基准，覆盖 411 个完整装配体和 2,668 个双零件装配体。",
+    "通过整体装配归一化与零件实例对应关系，将零件重叠与连接性、相对位姿、物理及运动学一致性关联起来。",
+    "包含 57 个可执行规格，用于测试机构对设计参数和驱动输入的响应。",
+    "实验表明零件重叠度相近的模型物理一致性差异明显，补充尺寸与关节信息可显著提升装配质量评分。"
+   ],
+   "tags": [
+    "CAD渲染",
+    "几何鲁棒性",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f1195d51346e",
+  "url": "https://arxiv.org/abs/2612.24589",
+  "title": "Covering Unit Grid Graph Edges with Identical Rectangles is Hard",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Emilie Cloutier",
+  "published": "2026-12-15T14:44:06.000Z",
+  "fetched": "2026-12-16T06:04:57.266708Z",
+  "snippet": "Motivated by a question raised at the open problem session of CCCG 2025, we explore the problem of covering exactly the edges of a unit grid subgraph with the edges of identical fixed-size rectangles. We prove that covering such a graph using $1\\times 1$ squares can be done in polynomial time, and o…",
+  "ai": {
+   "summary": "本文研究一个计算几何覆盖问题：用固定尺寸全等矩形的边恰好覆盖单位网格子图的边。作者证明当矩形为 1×1 正方形时可在多项式时间内求解，而其他尺寸下该问题是 NP-complete；此外给出了高度有界的单位网格子图的 FPT 算法，并将已有的近似结果推广到该问题。",
+   "points": [
+    "证明 1×1 正方形覆盖可在多项式时间内完成，其他矩形尺寸则为 NP-complete",
+    "给出高度有界单位网格子图的 FPT 算法",
+    "将已知近似算法结果扩展到该覆盖问题",
+    "问题源于 CCCG 2025 开放问题讨论，属于纯理论计算几何"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "38cf8edfe239",
+  "url": "https://arxiv.org/abs/2612.24566",
+  "title": "Mandatory Pairs and Minimum Query Sets for Quantiles of Nearest-Neighbor Distances",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Jiaqian Qin",
+  "published": "2026-12-15T14:34:20.000Z",
+  "fetched": "2026-12-16T06:04:57.266708Z",
+  "snippet": "Each point of two indexed families has a finite list of candidate sites. A query reveals one cross-distance. We seek a smallest batch determining a quantile of the pooled nearest-neighbor distances or the larger of the directional quantiles. A pair is mandatory if every sufficient batch contains it.…",
+  "ai": {
+   "summary": "本文研究在两组带索引的点集之间，通过批量查询跨组距离来确定合并最近邻距离分位数（或两个方向分位数中较大者）所需的最小查询集合。作者定义了“必选对”（mandatory pair）概念，并证明在仿射一般位置且每侧至少 d+2 个点时存在秩障碍排除必选对；一维情形下即使有重合点也可多项式时间判定，而固定维度 d≥2 时判定必选对是 NP-complete。即使在一维且无必选对，区分最小批量大小为 1 与至少 1+αN/2 也是 NP-hard，最优确定性查询深度存在同样间隙。归约覆盖最近秩与 Type 7 插值（含 Hausdorff 距离），在二值不确定性模型下两种代价重合且 α=0 时可多项式计算，合并中位数处线性批量可与对数深度共存。",
+   "points": [
+    "提出必选对与最小查询集合问题，用于确定最近邻距离分位数。",
+    "仿射一般位置下存在秩障碍；一维可多项式判定，d≥2 时判定必选对为 NP-complete。",
+    "一维无必选对时，最小批量大小与最优查询深度均存在 NP-hard 的近似间隙。",
+    "归约覆盖最近秩、Type 7 插值与 Hausdorff 距离，并给出二值模型下的多项式特例。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "8cb67c12a575",
+  "url": "https://arxiv.org/abs/2612.24556",
+  "title": "FF-AdaIR: Fidelity-First Training for Real-World All-in-One Image Restoration",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Qirui Chen",
+  "published": "2026-12-15T14:29:02.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "Real-world restoration rarely comes with a label. A deployed model must undo blur, low light, haze, rain, or snow without being told which of them it is facing. This paper describes our solution to the second LoViF all-in-one restoration challenge, which ranks submissions by $\\mathit{Final} = \\mathr…",
+  "ai": {
+   "summary": "本文针对 LoViF 2026 第二届真实世界全能图像复原挑战赛，提出 FF-AdaIR 方案。该方法基于 28M 参数的盲 AdaIR 主干网络，围绕比赛评分公式（PSNR_Y + 10·SSIM_Y − 5·LPIPS）设计训练配方，包括与评分项对齐的损失函数、对五种退化严格均衡采样、192→256→384 渐进分辨率课程，以及 ×8 二面体自集成加逐像素中值融合。实验表明，自集成在去模糊上单独贡献 7.2 Final，权重平均贡献 0.60，而感知损失虽然改善 LPIPS 但净收益为负；最终单权重文件在官方测试集取得 31.62 Final，排名第 15。",
+   "points": [
+    "提出与比赛评分公式对齐的 metric-matched 目标函数，避免生成式纹理合成牺牲保真度。",
+    "采用五种退化严格均衡采样与 192→256→384 渐进分辨率训练课程。",
+    "×8 二面体自集成配合逐像素中值融合，在去模糊任务上单独带来 7.2 Final 提升。",
+    "消融显示权重平均贡献 0.60 Final，感知损失项净收益为负；最终单权重文件取得 31.62 Final。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "1af5f53a11ff",
+  "url": "https://arxiv.org/abs/2612.24457",
+  "title": "Parameterized Tractability of Euclidean $k$-Steiner Tree",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Sujoy Bhore",
+  "published": "2026-12-15T13:23:07.000Z",
+  "fetched": "2026-12-16T06:04:57.266708Z",
+  "snippet": "Given a set of points (called terminals) in $\\mathbb{R}^d$ and a positive integer~$k$, the Euclidean $k$-Steiner tree problem asks for a geometric graph of minimum total length connecting all terminals, using at most~$k$ auxiliary points called \\emph{Steiner points}. Understanding its exact complexi…",
+  "ai": {
+   "summary": "该论文研究欧氏 k-Steiner 树问题的参数化复杂度：给定终端点集和至多 k 个辅助 Steiner 点，求连接所有终端的最短几何图。作者证明离散版本（Steiner 点来自候选集）在任意固定维度 d 下是固定参数可解的，给出确定性 2^{O_d(k log k)} n^{O(1)} 时间精确算法，核心思想是部分解背后存在 valuated matroid 结构，可将其限制为小规模代表族，并给出基于多项式矩阵表示 valuated matroid 的代数框架。同时证明维度为 O(log n) 时问题 W[1]-难，说明限制维度是必要的。对连续版本，在 L×L 整数网格上的平面终端可构造精确有限离散化，得到 2^{O(k log k)}(n+L)^{O(1)} 时间算法，但无界有理坐标下即使平面情形也是 W[1]-难的。",
+   "points": [
+    "离散欧氏 k-Steiner 树在固定维度下 FPT，算法时间 2^{O_d(k log k)} n^{O(1)}",
+    "核心方法：利用 valuated matroid 结构构造代表族，并给出多项式矩阵表示的代数框架",
+    "维度 O(log n) 时 W[1]-难，说明维度限制不可去掉",
+    "连续版本在多项式有界整数网格上 FPT，无界有理坐标下平面情形即 W[1]-难"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "60922ad2b9f2",
+  "url": "https://arxiv.org/abs/2612.24300",
+  "title": "A Pressure-Driven Random Feature Method for Porous Medium Equations with Free Boundaries",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Siyuan Lang",
+  "published": "2026-12-15T11:48:06.000Z",
+  "fetched": "2026-12-16T06:05:00.835005Z",
+  "snippet": "In the porous medium equation (PME), the diffusion coefficient vanishes at zero density, allowing compactly supported solutions with an unknown moving interface separating positive density from vacuum. The density can lose smoothness across this interface, and its gradient may become unbounded as th…",
+  "ai": {
+   "summary": "该论文针对多孔介质方程（PME）中密度在自由边界处失去光滑性、梯度可能无界的问题，提出一种压力驱动的随机特征方法（RFM）。方法将支撑边界作为时空中的增广自由边界，分别用 RFM 逼近压力与自由边界，并利用 Darcy 定律将自由边界法向速度与单侧压力梯度关联。作者还引入质量归一化层，将质量守恒作为硬约束，并用事件驱动公式处理支撑拓扑变化，最后通过 Gauss–Newton 迭代联合求解非线性最小二乘问题。",
+   "points": [
+    "将支撑边界作为时空增广自由边界，分别用 RFM 逼近压力与边界位置。",
+    "利用压力在自由边界内侧的更好正则性，并通过 Darcy 定律关联边界法向速度与单侧压力梯度。",
+    "质量归一化层将质量守恒作为硬约束，降低压力与边界误差对守恒性的影响。",
+    "事件驱动公式把拓扑变化时刻作为额外未知量，用 Gauss–Newton 联合求解。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "e29dc932117a",
+  "url": "https://arxiv.org/abs/2612.24241",
+  "title": "The Complexity of ReLU Network Surjectivity",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Dimitrios Myrisiotis",
+  "published": "2026-12-15T11:09:00.000Z",
+  "fetched": "2026-12-16T06:04:57.266708Z",
+  "snippet": "A ReLU network is surjective if it attains every real vector in its output space. We prove that deciding surjectivity for a ReLU network with rational weights and biases, one hidden layer, an affine output layer, and equal, variable input and output dimension is $Π_2^{\\mathsf P}$-complete. This conf…",
+  "ai": {
+   "summary": "该论文研究 ReLU 神经网络满射性（surjectivity）的判定复杂度：网络能否取到输出空间中的每个实向量。作者证明，对于具有有理权重与偏置、单隐藏层、仿射输出层且输入输出维度相等但可变的 ReLU 网络，判定满射性是 Π₂^P-complete。这证实了 Froese、Grillo 与 Skutella（COLT 2025）关于多输出情形为 Π₂^P-complete 的猜想，而他们此前只证明了单输出情形为 NP-complete。",
+   "points": [
+    "将 ReLU 网络满射性判定问题归入 Π₂^P-complete 复杂度类。",
+    "限定条件为单隐藏层、仿射输出层、有理权重偏置、输入输出维度相等且可变。",
+    "证实了多输出满射性为 Π₂^P-complete 的猜想，区别于单输出的 NP-complete 结果。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "8fd516746ea2",
+  "url": "https://arxiv.org/abs/2612.24213",
+  "title": "Controllable Fluid Motion Synthesis with Video Diffusion Model",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Hao Jin",
+  "published": "2026-12-15T10:50:59.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "Animating fluid elements in landscape images can break the boundaries of static art, bringing scenes to life and immersing viewers in a dynamically evolving natural environment. However, fluid motions are complex and exhibit diverse flow patterns, which present significant challenges for fluid video…",
+  "ai": {
+   "summary": "该论文提出 SketchFluid 框架，用草图与文本提示控制流体运动，生成流体视频。方法先用条件 text-to-image 扩散模型从草图生成初始运动场，再用时间运动预测网络预测流体动力学演化（或插值起止状态），最后用预测的运动序列引导基于 DiT 的 image-to-video 扩散模型生成视频。实验表明该方法在自然与风格化场景中都能实现高质量、可控的流体运动合成。",
+   "points": [
+    "用草图作为直观控制信号，显式指定流体运动方向与形态",
+    "时间运动预测网络生成连贯的流体动力学演化序列",
+    "以预测运动序列引导 DiT 图像到视频扩散模型生成最终视频",
+    "与现有可控图像到视频方法相比在定性与定量上均有优势"
+   ],
+   "tags": [
+    "神经渲染"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "4b72605d7e03",
+  "url": "https://arxiv.org/abs/2612.24005",
+  "title": "CAPE-MoE: Context-Adaptive Pooling of Experts for On-Device Language Models",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Dongsheng Xu",
+  "published": "2026-12-15T08:33:57.000Z",
+  "fetched": "2026-12-16T06:05:00.835005Z",
+  "snippet": "On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwidth, computation, and power. Coarse-grained subnetwork selection and dynamic expert loading enable larger models under tight memory budgets, but fixed subnetworks can com…",
+  "ai": {
+   "summary": "CAPE-MoE 针对端侧大模型在 DRAM 容量、带宽与算力受限下的推理问题，提出上下文自适应专家池化机制：为每个 segment 构建共享专家池，路由器保留 anchor token 的 top 专家，并结合前一段平均路由概率选择候选专家，再由每个 token 从池中自选子集。在 SwiftKV 边界处增加第二阶段路由，利用前序 MoE 层更新后的表示选择后续层专家，并用同一表示构造 KV cache，从而降低 prefill 计算同时保留全深度解码。在每生成 token 专家权重流量匹配的条件下，CAPE-MoE 在 300B token 预训练后七个基准中六个优于 Static S-MoE(S=16)，指令微调后六个全部优于，理论解码吞吐相当。",
+   "points": [
+    "提出共享专家池与两阶段路由，实现 token 级专家选择并降低动态加载开销。",
+    "SwiftKV 边界复用表示构造 KV cache，减少 prefill 计算且保留全深度解码。",
+    "在匹配专家权重流量下，预训练与指令微调后多数/全部基准优于 Static S-MoE。",
+    "面向端侧内存与带宽受限场景，与 CAD 几何内核及 GPU 渲染无直接关联。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "d42242a5a938",
+  "url": "https://arxiv.org/abs/2612.23994",
+  "title": "A Geometric and Vertical Assessment of GlobalBuildingAtlas (GBA) Against 3D-BAG in the Netherlands",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Farnia Ayati",
+  "published": "2026-12-15T08:24:51.000Z",
+  "fetched": "2026-12-16T06:04:57.266708Z",
+  "snippet": "The growing availability of large-scale 3D building datasets creates new opportunities for urban analysis and geospatial applications. However, differences in data sources, geometric representations, acquisition times, and height estimation methods make cross-dataset comparisons challenging. This st…",
+  "ai": {
+   "summary": "该研究对比了全球建筑数据集 GlobalBuildingAtlas (GBA) 与荷兰 3D BAG 在阿姆斯特丹和乌得勒支的几何与高度一致性，覆盖 474,635 条参考建筑记录。几何一致性通过基于多边形的空间匹配及 IoU、precision、recall、F1-score 评估，并考察一对一、多对一、一对多、多对多匹配及未匹配要素；高度一致性用 MAE 和 RMSE 衡量。预处理后 GBA 含 512,325 栋建筑，比 3D BAG 多 7.94%。结果表明仅凭建筑数量或轮廓重叠不足以评估全球建筑数据集，还需考虑高度定义、数据来源和时间覆盖差异。",
+   "points": [
+    "采用多边形空间匹配与 IoU、precision、recall、F1-score 评估两套建筑数据集的几何一致性。",
+    "分析一对一、多对一、一对多、多对多匹配及未匹配要素，揭示数据集间的结构差异。",
+    "用 MAE 和 RMSE 评估建筑高度一致性，并指出比较反映的是数据集间一致性而非绝对精度。",
+    "结论强调评估全球建筑数据集需综合考虑高度定义、数据来源与时间覆盖，而非仅看数量或轮廓重叠。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "4207893c95e5",
+  "url": "https://arxiv.org/abs/2612.23870",
+  "title": "LargeGS: Efficient Gaussian Splatting Training for Large-Scale UAV Scene Reconstruction",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Lin Chen",
+  "published": "2026-12-15T06:55:06.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "Aerial surveys acquired by unmanned aerial vehicles (UAVs) can contain thousands of overlapping photographs. Reconstructing a large scene from these images with 3D Gaussian splatting enables interactive inspection from new viewpoints, but training can exceed the memory of a single graphics processin…",
+  "ai": {
+   "summary": "LargeGS 针对大规模无人机航拍场景的 3D Gaussian Splatting 训练显存不足问题，提出视图自适应训练管线：按每个相机选中的 Gaussian 组织外观参数传输与临时渲染缓冲，并用因子化球谐梯度表示让主机端优化器仅用每视图 6 个值更新每个 Gaussian 的 48 个颜色系数。密度控制阶段引入基于 lineage 的细化算法，追踪 Gaussian 外观继承并仅在每次细化事件重建高阶外观表。在 Mill19 与 MatrixCity 上训练速度提升 1.53–2.11 倍且画质相当，Mill19 Building 训练时间从 59.7 分钟降至 28.3 分钟，峰值 GPU 显存低于 4.3 GiB，并可在 GPU-only 训练 OOM 的工作站上训练 2990 万 Gaussian 的模型。",
+   "points": [
+    "视图自适应管线按相机选中的 Gaussian 组织主机-设备外观传输与临时缓冲，减少重复拷贝。",
+    "因子化球谐梯度表示使主机优化器用每视图 6 个值更新 48 个颜色系数。",
+    "基于 lineage 的密度控制细化算法追踪外观继承，每次细化仅重建一次高阶外观表。",
+    "单相机选中的 Gaussian 数量在固定分辨率下可相差 9 倍，说明总数量无法预测单视图通信开销。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "性能优化",
+    "LOD"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "768a6de6433d",
+  "url": "https://arxiv.org/abs/2612.23843",
+  "title": "Tomori: Constraining Sparse-view Tomography with Geometry-preserving Gaussian Refinement",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Linrui Dai",
+  "published": "2026-12-15T06:29:42.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "Unlike RGB imaging, transmissive modalities such as X-ray CT provide no occlusion or depth-ordering cues for localizing scene structure. Under sparse views, reconstruction becomes severely under-constrained, since multiple primitive configurations are equally consistent with the observed projections…",
+  "ai": {
+   "summary": "Tomori 针对稀疏视角 X-ray CT 缺乏遮挡与深度线索、重建严重欠约束的问题，提出一种基于多分辨率高斯原语的分层重建框架。其核心思想是利用稀疏投影中可靠的粗尺度低频几何，将细尺度原语锚定到粗尺度父节点，并随投影带宽逐步细化，同时通过跨层级几何约束以及自适应增密/剪枝模块保持结构一致。方法无需遮挡线索、稠密视角测量或数据驱动先验，在合成与实测场景、多种扫描几何下均显著抑制稀疏视角伪影并保留细节。",
+   "points": [
+    "利用稀疏投影中可靠的低频粗几何引导细尺度高斯原语重建，缓解欠约束问题。",
+    "采用多分辨率层级表示，细尺度原语锚定粗尺度父节点并逐步细化。",
+    "通过跨层级几何约束与自适应增密/剪枝模块维持多尺度结构一致性。",
+    "不依赖遮挡线索、稠密视角或数据驱动先验，在多种扫描几何下取得显著性能提升。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "多分辨率",
+    "几何约束"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "17a615854788",
+  "url": "https://arxiv.org/abs/2612.23821",
+  "title": "XRetarget: Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Yu Du",
+  "published": "2026-12-15T06:12:10.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "Robot-to-robot motion retargeting adapts existing humanoid motions to robots with different body proportions and kinematic structures. Existing methods typically scale source keypoint positions by the relative robot sizes and fit the target pose to them through inverse kinematics. However, these pos…",
+  "ai": {
+   "summary": "该论文针对人形机器人跨本体运动重定向中，直接缩放源关键点位置会与目标机器人几何约束冲突、导致穿地和自碰撞的问题，提出 XRetarget。其核心思路是迁移连杆朝向（link orientations）与足部接触时序（foot-contact timing）作为姿态和支撑模式参考，再通过带硬性地面间隙、自碰撞和关节限位约束的轨迹优化，让连杆位置与落脚点自适应目标机器人。在六种人形机器人间的 1020 次迁移实验中，该方法相比五个基线提升了几何有效性、减少了足部滑移，并在相对根节点的身体位置误差上取得最低值；作者还训练跟踪策略并在实体 Unitree G1 上部署验证。",
+   "points": [
+    "以连杆朝向和足部接触时序替代直接缩放关键点位置，避免源机器人比例对目标几何约束的干扰。",
+    "用带硬性地面间隙、自碰撞与关节限位约束的轨迹优化拟合参考，使连杆位置和落脚点自适应目标机器人。",
+    "在六种人形机器人 1020 次迁移中优于五个基线，降低足部滑移并取得最低根相对身体位置误差。",
+    "通过训练跟踪策略并在实体 Unitree G1 上部署，验证了方法的泛化性与实用性。"
+   ],
+   "tags": [
+    "约束求解",
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "e193cf534666",
+  "url": "https://arxiv.org/abs/2612.23368",
+  "title": "What Does an LLM Know about a Corgi? Discovering Interpretable Visual Properties through Self-Guided Counterexample Reasoning",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Jihyeon Je",
+  "published": "2026-12-14T22:01:36.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "The classical view defines a concept by a set of properties that together determine class membership. For instance, to distinguish a corgi from other types of dogs, a person might check that \"its legs are short\" or \"its body is elongated\". We investigate whether LLMs can discover class-defining prop…",
+  "ai": {
+   "summary": "该论文研究 LLM 能否从文本描述中自动发现定义视觉类别的可解释属性集合。方法通过迭代让 LLM 提出反例，暴露属性集合过于宽松或过于严格的问题，并据此增补或放宽属性；属性以谓词逻辑 DSL 表达，便于化简和检测矛盾。在四个领域的视觉概念上，该方法生成的属性比零样本分类更准确地判定类别归属，并可用于生成视觉内容的验证与修复以及混合概念生成。",
+   "points": [
+    "用反例推理迭代修正属性集合，解决定义过宽或过窄的问题",
+    "属性用谓词逻辑 DSL 表达，支持自动化简与矛盾检测",
+    "在四个领域上，类别判定准确率优于零样本分类",
+    "可解释属性支持生成内容验证修复与混合概念生成"
+   ],
+   "tags": [
+    "神经渲染"
+   ],
+   "relevance": 1,
+   "level": "进阶"
   }
  },
  {
@@ -233,32 +645,6 @@
   }
  },
  {
-  "id": "8f8983398079",
-  "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
-  "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Simon Jégou",
-  "published": "2026-12-14T17:00:00.000Z",
-  "fetched": "2026-12-14T21:22:29.374218Z",
-  "snippet": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
-  "ai": {
-   "summary": "NVIDIA 发布 cuopt-mip-algorithm-discovery skill，让编码代理在 cuOpt 上自动开展混合整数规划（MIP）算法研究循环，通过实验尝试不同建模、参数调优和自定义启发式，并跟踪 optimality gap 等指标。在生产计划基准 FrontierOR 的 carvalho2022 任务上，3 小时研究预算内得到的程序在 4 个 held-out 实例上将平均 optimality gap 降低 100 倍以上至 0.67%。",
-   "points": [
-    "该 skill 为编码代理提供结构化研究流程，自动在开发实例上迭代实验并生成可复用的 Python 求解程序。",
-    "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
-    "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
-    "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
-   ],
-   "tags": [
-    "性能优化",
-    "GPU架构"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
   "id": "c03eb9d3e371",
   "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
   "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
@@ -275,6 +661,32 @@
     "RL rollout 中 decode 占一半以上时间，工具调用仅约 5%，延迟而非吞吐是主要优化目标",
     "通过 trainer 步时与最大并发推导延迟预算，再按每 GPU 吞吐-延迟曲线选择部署配方",
     "56/64 GPU 采用 prefill/decode 分离布局（DEP），1024 GPU 采用聚合布局（TEP）"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8f8983398079",
+  "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+  "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Simon Jégou",
+  "published": "2026-12-14T17:00:00.000Z",
+  "fetched": "2026-12-14T21:22:29.374218Z",
+  "snippet": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
+  "ai": {
+   "summary": "NVIDIA 发布 cuopt-mip-algorithm-discovery skill，让编码代理在 cuOpt 上自动开展混合整数规划（MIP）算法研究循环，通过实验尝试不同建模、参数调优和自定义启发式，并跟踪 optimality gap 等指标。在生产计划基准 FrontierOR 的 carvalho2022 任务上，3 小时研究预算内得到的程序在 4 个 held-out 实例上将平均 optimality gap 降低 100 倍以上至 0.67%。",
+   "points": [
+    "该 skill 为编码代理提供结构化研究流程，自动在开发实例上迭代实验并生成可复用的 Python 求解程序。",
+    "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
+    "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
+    "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
    ],
    "tags": [
     "性能优化",
@@ -435,6 +847,32 @@
     "高斯泼溅",
     "神经渲染",
     "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "b925871548d1",
+  "url": "https://arxiv.org/abs/2612.22282",
+  "title": "CamTrace: Emergent Correspondence in Image-to-3D Generators Reveals the Camera Pose",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Oscar Breiner",
+  "published": "2026-12-14T13:52:05.000Z",
+  "fetched": "2026-12-16T06:05:04.188125Z",
+  "snippet": "Voxel-based image-to-3D generators such as TRELLIS produce complete objects in their own coordinate frames, leaving their placement in the input scene unresolved. We show that their cross-attention already encodes the camera pose needed for placement. This pose emerges from attention heads that lear…",
+  "ai": {
+   "summary": "论文研究体素式 image-to-3D 生成器（如 TRELLIS）生成的物体位于自身坐标系、无法确定其在输入场景中位姿的问题。作者发现生成器的 cross-attention 已隐式编码了相机位姿：部分注意力头学会了把生成的 3D 体素与其在输入图像中的投影关联起来，无需显式对应监督。CamTrace 是一种免训练读出方法，先按与单一相机投影的一致性对注意力头排序（每个生成器只需约 20 张图），再在生成过程中跨 flow step 汇总高排名注意力头的 2D-3D 对应，用 PnP-RANSAC 估计相机位姿。在 SA-3DAO 和 Aria Digital Twin 上，该方法在全部指标上优于四个外部位姿估计器，旋转误差降低 11–35%，且无需渲染、单 CPU 线程耗时 0.5–0.6 秒。",
+   "points": [
+    "揭示 image-to-3D 生成器的 cross-attention 中自发涌现 2D-3D 对应关系，可用于恢复相机位姿",
+    "CamTrace 免训练：按投影一致性筛选注意力头，再用 PnP-RANSAC 从跨 flow step 的对应中估计相机",
+    "在五个体素生成器和两个真实基准上均优于现有位姿估计器，旋转误差降低 11–35%",
+    "无需渲染，单 CPU 线程 0.5–0.6 秒/物体，适合大规模或端侧应用"
+   ],
+   "tags": [
+    "神经渲染",
+    "计算几何"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -1220,6 +1658,32 @@
   }
  },
  {
+  "id": "9ed63f7d77eb",
+  "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research/",
+  "title": "Anisotropic filtering for neural texture compression",
+  "source": "AMD GPUOpen",
+  "topic": "rendering",
+  "published": "2026-12-10T17:00:00.000Z",
+  "fetched": "2026-12-11T06:05:09.663841Z",
+  "snippet": "Read how AF-NTC, presented at SIGGRAPH Asia 2026, brings anisotropic filtering to neural texture compression, using the size, shape and direction of each pixel's footprint to return one filtered, noise-free value per decode.",
+  "ai": {
+   "summary": "本文介绍 AMD GPUOpen 发布的 AF-NTC（各向异性过滤神经纹理压缩）研究，该工作发表于 SIGGRAPH Asia 2026。它解决神经纹理压缩在采样时缺乏各向异性过滤、导致噪声与走样的问题，利用每个像素足迹的大小、形状和方向，在单次解码中返回一个经过滤波、无噪声的值。这属于 GPU 纹理采样与神经压缩交叉方向，对 CAD 渲染中的纹理与材质显示有间接参考价值，但与几何内核及 CAD 渲染核心主题距离较远。",
+   "points": [
+    "AF-NTC 将各向异性过滤引入神经纹理压缩，按像素足迹的大小、形状和方向进行滤波。",
+    "每次解码直接输出一个滤波后、无噪声的纹理值，避免传统多采样带来的开销与噪声。",
+    "该工作发表于 SIGGRAPH Asia 2026，由 AMD GPUOpen 发布。",
+    "与 CAD 几何内核无关，对 CAD 渲染仅属外围的纹理采样技术参考。"
+   ],
+   "tags": [
+    "神经渲染",
+    "着色器",
+    "GPU驱动渲染"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
   "id": "34c176541e3c",
   "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
   "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
@@ -1269,32 +1733,6 @@
    ],
    "relevance": 2,
    "level": "进阶"
-  }
- },
- {
-  "id": "9ed63f7d77eb",
-  "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research/",
-  "title": "Anisotropic filtering for neural texture compression",
-  "source": "AMD GPUOpen",
-  "topic": "rendering",
-  "published": "2026-12-10T17:00:00.000Z",
-  "fetched": "2026-12-11T06:05:09.663841Z",
-  "snippet": "Read how AF-NTC, presented at SIGGRAPH Asia 2026, brings anisotropic filtering to neural texture compression, using the size, shape and direction of each pixel's footprint to return one filtered, noise-free value per decode.",
-  "ai": {
-   "summary": "本文介绍 AMD GPUOpen 发布的 AF-NTC（各向异性过滤神经纹理压缩）研究，该工作发表于 SIGGRAPH Asia 2026。它解决神经纹理压缩在采样时缺乏各向异性过滤、导致噪声与走样的问题，利用每个像素足迹的大小、形状和方向，在单次解码中返回一个经过滤波、无噪声的值。这属于 GPU 纹理采样与神经压缩交叉方向，对 CAD 渲染中的纹理与材质显示有间接参考价值，但与几何内核及 CAD 渲染核心主题距离较远。",
-   "points": [
-    "AF-NTC 将各向异性过滤引入神经纹理压缩，按像素足迹的大小、形状和方向进行滤波。",
-    "每次解码直接输出一个滤波后、无噪声的纹理值，避免传统多采样带来的开销与噪声。",
-    "该工作发表于 SIGGRAPH Asia 2026，由 AMD GPUOpen 发布。",
-    "与 CAD 几何内核无关，对 CAD 渲染仅属外围的纹理采样技术参考。"
-   ],
-   "tags": [
-    "神经渲染",
-    "着色器",
-    "GPU驱动渲染"
-   ],
-   "relevance": 2,
-   "level": "专业"
   }
  },
  {
@@ -3590,6 +4028,31 @@
   }
  },
  {
+  "id": "ca3b6d8c1463",
+  "url": "https://arxiv.org/abs/2612.10443",
+  "title": "PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Shaofeng Yin",
+  "published": "2026-12-07T06:44:40.000Z",
+  "fetched": "2026-12-08T06:10:47.924598Z",
+  "snippet": "Modern automatic-rigging predictors (UniRig, Make-It-Animatable, RigNet) place a skeleton on a 3D mesh in seconds, but the resulting skinning weights can animate poorly. Linear-blend skinning (LBS) is non-linear in pose space, so noisy weights amplify into visible candy-wrapper artifacts -- the surf…",
+  "ai": {
+   "summary": "该论文针对自动绑定预测器生成的蒙皮权重在 LBS 下易产生 candy-wrapper 伪影与体积塌陷的问题，提出 Pose-Interpolation Smoothness (PIS)——一种自监督、免训练、测试时运行的权重精化方法。PIS 通过最小化每个顶点在随机两姿态 SO(3) 测地中点处的形变与两端点形变线性平均之间的差距来优化权重，利用极投影在有限角度下精确实现旋转均值。由于只调整 LBS 已使用的权重，PIS 可无缝接入任意基于 LBS 的管线而无需修改着色器。在 Objaverse-LVIS 等数据集上，该方法将边缘拉伸、ARAP 能量、Jacobian 各向异性和面积畸变分别平均降低 35.5%、39.3%、19.8% 和 43.2%。",
+   "points": [
+    "提出 PIS 自监督测试时权重精化，无需训练即可嵌入现有 LBS 管线",
+    "以 SO(3) 测地中点形变与线性平均的逐顶点差距为损失，仅对权重求梯度",
+    "在 Objaverse-LVIS 等数据上四项形变鲁棒性指标平均降低 19.8%–43.2%",
+    "不改变骨架与运行时 LBS 算子，兼容游戏引擎与 AR/VR 渲染路径"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "07e24aff9399",
   "url": "https://arxiv.org/abs/2612.10442",
   "title": "DressFlow: Unifying Geometry and Motion for Dynamic Garment Reconstruction",
@@ -3614,31 +4077,6 @@
    ],
    "relevance": 2,
    "level": "专业"
-  }
- },
- {
-  "id": "ca3b6d8c1463",
-  "url": "https://arxiv.org/abs/2612.10443",
-  "title": "PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement",
-  "source": "arXiv cs.GR 图形学",
-  "topic": "rendering",
-  "author": "Shaofeng Yin",
-  "published": "2026-12-07T06:44:40.000Z",
-  "fetched": "2026-12-08T06:10:47.924598Z",
-  "snippet": "Modern automatic-rigging predictors (UniRig, Make-It-Animatable, RigNet) place a skeleton on a 3D mesh in seconds, but the resulting skinning weights can animate poorly. Linear-blend skinning (LBS) is non-linear in pose space, so noisy weights amplify into visible candy-wrapper artifacts -- the surf…",
-  "ai": {
-   "summary": "该论文针对自动绑定预测器生成的蒙皮权重在 LBS 下易产生 candy-wrapper 伪影与体积塌陷的问题，提出 Pose-Interpolation Smoothness (PIS)——一种自监督、免训练、测试时运行的权重精化方法。PIS 通过最小化每个顶点在随机两姿态 SO(3) 测地中点处的形变与两端点形变线性平均之间的差距来优化权重，利用极投影在有限角度下精确实现旋转均值。由于只调整 LBS 已使用的权重，PIS 可无缝接入任意基于 LBS 的管线而无需修改着色器。在 Objaverse-LVIS 等数据集上，该方法将边缘拉伸、ARAP 能量、Jacobian 各向异性和面积畸变分别平均降低 35.5%、39.3%、19.8% 和 43.2%。",
-   "points": [
-    "提出 PIS 自监督测试时权重精化，无需训练即可嵌入现有 LBS 管线",
-    "以 SO(3) 测地中点形变与线性平均的逐顶点差距为损失，仅对权重求梯度",
-    "在 Objaverse-LVIS 等数据上四项形变鲁棒性指标平均降低 19.8%–43.2%",
-    "不改变骨架与运行时 LBS 算子，兼容游戏引擎与 AR/VR 渲染路径"
-   ],
-   "tags": [
-    "性能优化"
-   ],
-   "relevance": 2,
-   "level": "进阶"
   }
  },
  {
@@ -4078,37 +4516,6 @@
   }
  },
  {
-  "id": "837bcd92d29e",
-  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
-  "title": "D3D12 Work Lists",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
-   "points": [
-    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
-    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
-    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
-    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "D3D12",
-    "渲染管线",
-    "性能优化"
-   ],
-   "relevance": 4,
-   "level": "专业"
-  }
- },
- {
   "id": "c0326f26dd67",
   "url": "https://arxiv.org/abs/2605.17557",
   "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
@@ -4227,6 +4634,37 @@
    ],
    "relevance": 2,
    "level": "入门"
+  }
+ },
+ {
+  "id": "837bcd92d29e",
+  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
+  "title": "D3D12 Work Lists",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
+   "points": [
+    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
+    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
+    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
+    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "D3D12",
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 4,
+   "level": "专业"
   }
  },
  {
@@ -4570,6 +5008,188 @@
   }
  },
  {
+  "id": "1db2f38d49ae",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-v31.0.1",
+  "title": "wgpu-core-remote-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-core-remote 组件的 v31.0.1 补丁版本发布说明，但页面正文未能加载出具体的变更内容，仅显示版本号与提交哈希 c1581b3。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，其 core-remote 子 crate 用于远程/进程间 GPU 命令转发。由于缺少实际 changelog，无法判断本次修复涉及渲染管线、资源管理还是后端适配。",
+   "points": [
+    "wgpu-core-remote 发布 v31.0.1 补丁版本，提交哈希 c1581b3",
+    "页面未渲染出具体变更条目，无法确认修复内容",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 等后端",
+    "core-remote 子 crate 面向远程或进程间 GPU 命令转发场景"
+   ],
+   "tags": [
+    "版本发布",
+    "WebGPU",
+    "Vulkan",
+    "D3D12"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "bd5341eb6289",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
+  "title": "wgpu-naga-bridge-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
+   "points": [
+    "发布页面未包含任何可读的变更日志或修复说明",
+    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
+    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
+    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
+   ],
+   "tags": [
+    "WebGPU",
+    "着色器",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "72cd8f515a37",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
+  "title": "wgpu-hal-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
+   "points": [
+    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
+    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
+    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "925d110e3ee3",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
+  "title": "wgpu-core-remote-types-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
+   "points": [
+    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
+    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
+    "无具体变更信息可供评估"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "232aec149834",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
+  "title": "wgpu-info-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
+   "points": [
+    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
+    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
+    "未涉及几何内核或 CAD 渲染相关内容"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "ab50e5f7cc70",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
+  "title": "wgpu-core-deps-windows-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
+   "points": [
+    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
+    "发布说明未列出任何具体功能变更或修复内容。",
+    "该版本与几何内核或 CAD 渲染算法无直接关联。"
+   ],
+   "tags": [
+    "版本发布",
+    "WebGPU"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "f1eb7f5846cc",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
+  "title": "wgpu-core-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
+   "points": [
+    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
+    "页面未渲染出实际变更条目，无法获知具体修复内容",
+    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "f48b93c1d4a9",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-sync-v31.0.1",
   "title": "wgpu-sync-v31.0.1",
@@ -4622,31 +5242,6 @@
   }
  },
  {
-  "id": "72cd8f515a37",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
-  "title": "wgpu-hal-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
-   "points": [
-    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
-    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
-    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "22f779b559a1",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
   "title": "wgpu-v31.0.1",
@@ -4671,163 +5266,6 @@
    ],
    "relevance": 2,
    "level": "入门"
-  }
- },
- {
-  "id": "bd5341eb6289",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
-  "title": "wgpu-naga-bridge-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
-   "points": [
-    "发布页面未包含任何可读的变更日志或修复说明",
-    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
-    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
-    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
-   ],
-   "tags": [
-    "WebGPU",
-    "着色器",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "1db2f38d49ae",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-v31.0.1",
-  "title": "wgpu-core-remote-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote 组件的 v31.0.1 补丁版本发布说明，但页面正文未能加载出具体的变更内容，仅显示版本号与提交哈希 c1581b3。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，其 core-remote 子 crate 用于远程/进程间 GPU 命令转发。由于缺少实际 changelog，无法判断本次修复涉及渲染管线、资源管理还是后端适配。",
-   "points": [
-    "wgpu-core-remote 发布 v31.0.1 补丁版本，提交哈希 c1581b3",
-    "页面未渲染出具体变更条目，无法确认修复内容",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 等后端",
-    "core-remote 子 crate 面向远程或进程间 GPU 命令转发场景"
-   ],
-   "tags": [
-    "版本发布",
-    "WebGPU",
-    "Vulkan",
-    "D3D12"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "f1eb7f5846cc",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
-  "title": "wgpu-core-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
-   "points": [
-    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
-    "页面未渲染出实际变更条目，无法获知具体修复内容",
-    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "ab50e5f7cc70",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
-  "title": "wgpu-core-deps-windows-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
-   "points": [
-    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
-    "发布说明未列出任何具体功能变更或修复内容。",
-    "该版本与几何内核或 CAD 渲染算法无直接关联。"
-   ],
-   "tags": [
-    "版本发布",
-    "WebGPU"
-   ],
-   "relevance": 1,
-   "level": "入门"
-  }
- },
- {
-  "id": "232aec149834",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
-  "title": "wgpu-info-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
-   "points": [
-    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
-    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
-    "未涉及几何内核或 CAD 渲染相关内容"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 1,
-   "level": "入门"
-  }
- },
- {
-  "id": "925d110e3ee3",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
-  "title": "wgpu-core-remote-types-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
-   "points": [
-    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
-    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
-    "无具体变更信息可供评估"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
   }
  },
  {
@@ -5276,6 +5714,32 @@
   }
  },
  {
+  "id": "911ede9dcad8",
+  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Connor Pedersen",
+  "published": "2026-12-04T16:00:00.000Z",
+  "fetched": "2026-12-04T21:07:27.087498Z",
+  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+  "ai": {
+   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
+   "points": [
+    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
+    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
+    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
+    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "727a66b4c404",
   "url": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
   "title": "GenSS: Generative supersampling for real-time path tracing",
@@ -5299,32 +5763,6 @@
     "性能优化"
    ],
    "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "911ede9dcad8",
-  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
-  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Connor Pedersen",
-  "published": "2026-12-04T16:00:00.000Z",
-  "fetched": "2026-12-04T21:07:27.087498Z",
-  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
-  "ai": {
-   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
-   "points": [
-    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
-    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
-    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
-    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
-   ],
-   "relevance": 2,
    "level": "进阶"
   }
  },
