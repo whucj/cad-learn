@@ -1,5 +1,109 @@
 [
  {
+  "id": "f3184507c4ba",
+  "url": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
+  "title": "Flexible Floating Point Precision and Analysis in CCCL",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Daniel Rodriguez",
+  "published": "2026-12-17T17:39:15.000Z",
+  "fetched": "2026-12-17T18:00:42.212542Z",
+  "snippet": "Choosing floating-point precision means balancing numerical accuracy and performance. But what if float isn’t precise enough, native double limits...",
+  "ai": {
+   "summary": "NVIDIA 在 CCCL 中新增了仅头文件的浮点精度类型：float-float（两个 FP32 之和，约 14 位十进制精度）、double-double（两个 FP64，约 31 位精度）以及基于整数单元的 FP64 仿真，可在 host 与 device 代码中直接使用。配套的 cuda::fp_custom 与 cuda::fpmp2_stat 分析工具可独立调节有效位精度与指数范围，或统计运算次数与数值事件，帮助开发者匹配应用的误差容限。在 RTX PRO 6000 Blackwell 上，float-float 在适合的 FP64 密集负载中带来约 2x–5x 加速（cuEST 的 VV10 能量计算端到端 4.5x），整数 FP64 仿真在 Black-Scholes 基准上比原生 FP64 提升 26%。",
+   "points": [
+    "float-float 以两个 FP32 表示数值，约 14 位十进制精度，在 FP64 密集负载上获得 2x–5x 加速。",
+    "整数单元 FP64 仿真在原生 FP64 单元繁忙时提供替代路径，Black-Scholes 基准提升 26%。",
+    "double-double 提供约 31 位精度，在 FP64 范围足够时比软件 FP128 成本更低。",
+    "cuda::fp_custom 与 cuda::fpmp2_stat 支持精度/范围独立调节与运算统计，用于评估应用误差容限。"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c837f73086e8",
+  "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
+  "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Cameron Afzal",
+  "published": "2026-12-17T17:00:00.000Z",
+  "fetched": "2026-12-17T18:00:42.212542Z",
+  "snippet": "An analytics agent can combine data from finance, sales, and operations and still misjudge whether your business is on track to meet its goals. It needs the...",
+  "ai": {
+   "summary": "NVIDIA 发布 Auto-Ontology 工具包，为数据分析智能体提供可复用的业务本体（ontology），将业务概念映射到数据库表、列、指标计算与数据血缘，使智能体在生成 SQL 时使用与团队一致的业务定义。工具包支持从数据库元数据自动生成本体草稿供专家审核，并通过 MCP 或 REST 向智能体提供上下文，同时提供评估工具对比仅基于 schema 的基线。在 Wide World Importers 示例中，智能体返回了 $588.80 的收入及支撑 SQL；在 BIRD-Interact 与 BEAVER 基准上分别取得 24.9% 成功率（第二）和 14.1% 执行准确率（第一）。",
+   "points": [
+    "Auto-Ontology 将业务概念、指标计算、数据血缘与认证状态映射到数据库 schema，供智能体通过 MCP/REST 检索。",
+    "工具包可从 schema、键、元数据与查询历史自动生成本体草稿，由专家测试、修正并认证。",
+    "智能体可基于本体生成并执行 SQL，返回答案及支撑 SQL 与执行步骤，避免使用错误定义。",
+    "提供评估工具包，用于对比本体上下文与仅 schema 基线对回答准确率的影响。"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "843f809668ed",
+  "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+  "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Victor Stone",
+  "published": "2026-12-17T16:00:00.000Z",
+  "fetched": "2026-12-17T18:00:42.212542Z",
+  "snippet": "Diffusion models power many generative visual AI applications, including text-to-image, image editing, and video restoration. When a diffusion workload runs on...",
+  "ai": {
+   "summary": "本文介绍如何用 NVIDIA TensorRT RTX 配合 torch.export 与 Torch-TensorRT-RTX，加速 RTX GPU 上的 FP8 扩散模型推理。核心流程是导出去噪 transformer、提前编译为 TensorRT RTX engine，再放回 Hugging Face Diffusers 管线，无需手写 ONNX 或重构管线。在 FLUX.2 Klein 4B 与 FLUX 3 Image Klein 上，相比 PyTorch eager 最高提速 3.30x，峰值显存降低约四分之一，且全面优于 PyTorch Inductor。完整可运行流程以 Jupyter notebook 形式随 TensorRT-RTX 1.7/1.8 发布。",
+   "points": [
+    "用 torch.export 导出去噪 transformer，经 Torch-TensorRT-RTX 提前编译为 TensorRT RTX engine 并接回 Diffusers 管线",
+    "在 FLUX 模型上相比 PyTorch eager 最高 3.30x 加速，峰值 GPU 显存降低约 25%",
+    "Torch-TensorRT-RTX 在所有测试模型与精度下均优于 PyTorch eager 和 PyTorch Inductor",
+    "需要 Blackwell 或 Ada Lovelace 架构 RTX GPU、CUDA 13 版 PyTorch 2.x 与 TensorRT-RTX 1.7+"
+   ],
+   "tags": [
+    "性能优化",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "69cca6dfbaf5",
+  "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
+  "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "William Markito Oliveira",
+  "published": "2026-12-17T16:00:00.000Z",
+  "fetched": "2026-12-17T18:00:42.212542Z",
+  "snippet": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,...",
+  "ai": {
+   "summary": "文章介绍一套用于长时间运行的物理 AI 与仿真智能体的参考架构：OpenShell 沙箱限制模型生成代码的文件系统与网络访问，Temporal 保证工作流在崩溃和人工审批暂停后仍可恢复，NeMo Relay 追踪模型与工具调用，Isaac Sim 则通过计算物理约束并驱动 Nova Carter 机器人来验证生成的仓库布局。OpenShell 会拒绝未授权请求，并在操作员批准后持久化授权；Temporal Event History、OpenShell 日志、NeMo Relay 轨迹和 OpenUSD 层通过共享 run ID 实现完整审计。",
+   "points": [
+    "OpenShell 以策略限制沙箱内的文件与网络访问，并支持经人工批准的持久化授权。",
+    "Temporal 将智能体循环建模为可恢复工作流，记录模型调用、沙箱操作、渲染与仿真等 Activity。",
+    "NeMo Relay 记录模型与工具调用及重试/回退轨迹，支持意图监控与可观测性。",
+    "Isaac Sim 用 OpenUSD 子层、RTX 渲染和 PhysX 仿真验证生成场景，实现从场景变更回溯到模型调用的审计链。"
+   ],
+   "tags": [
+    "版本发布",
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "7b5ef78be92a",
   "url": "https://arxiv.org/abs/2612.27194",
   "title": "Counting Lattice Rectangles in $n^{o(1)}$ Bit Operations",
@@ -2125,36 +2229,6 @@
   }
  },
  {
-  "id": "f00e7b6bf795",
-  "url": "https://slava.graphics/atlasfield/",
-  "title": "AtlasField - Learning Textured 3D Assets as Continuous Atlases",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• represents geometry, appearance, and chart support as continuous fields over a UV atlas, using a boundary transition map to join cuts while keeping nearby surfaces from fusing\n• proposes surface-structure metrics, such as false-connection and false-disconnection rates\n• presents reconstruction with assets using AtlasField-VAE that preserve connectivity better than 3D-space or raster-atlas methods",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "AtlasField 提出一种将带纹理 3D 资产表示为 UV 图集上连续场的方法，用边界过渡映射连接图集切口，从而避免 3D 空间中邻近表面错误融合。作者指出 Chamfer 距离无法区分表面被错误连接或分裂，因此提出 false-connection 与 false-disconnection 等表面结构指标。其 AtlasField-VAE 在重建中错误连接的点对不足 1%，而 3D 空间模型超过 80%。基于该表示的生成器可从单张图像直接输出带原生 UV 图集、部件可分离的纹理网格，无需 UV 展开。",
-   "points": [
-    "将几何、外观与 chart 支持表示为 UV 图集上的连续场，并用边界过渡映射缝合切口。",
-    "提出 false-connection / false-disconnection 等表面结构指标，弥补 Chamfer 距离无法评估拓扑连接正确性的缺陷。",
-    "AtlasField-VAE 将纹理网格压缩为 4096 维潜向量，解码器可在任意图集点查询场值，并配合度量引导网格化。",
-    "图像条件生成直接产出带原生 UV 图集的可分离部件网格，支持在图集中绘制与拆分部件而无需重新展开。"
-   ],
-   "tags": [
-    "网格处理",
-    "神经渲染",
-    "LOD"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
   "id": "62559889faa9",
   "url": "https://developer.chrome.com/blog/new-in-webgpu-157-160",
   "title": "What's new in WebGPU (Chrome 157-160)",
@@ -2184,6 +2258,36 @@
    ],
    "relevance": 4,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "f00e7b6bf795",
+  "url": "https://slava.graphics/atlasfield/",
+  "title": "AtlasField - Learning Textured 3D Assets as Continuous Atlases",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• represents geometry, appearance, and chart support as continuous fields over a UV atlas, using a boundary transition map to join cuts while keeping nearby surfaces from fusing\n• proposes surface-structure metrics, such as false-connection and false-disconnection rates\n• presents reconstruction with assets using AtlasField-VAE that preserve connectivity better than 3D-space or raster-atlas methods",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "AtlasField 提出一种将带纹理 3D 资产表示为 UV 图集上连续场的方法，用边界过渡映射连接图集切口，从而避免 3D 空间中邻近表面错误融合。作者指出 Chamfer 距离无法区分表面被错误连接或分裂，因此提出 false-connection 与 false-disconnection 等表面结构指标。其 AtlasField-VAE 在重建中错误连接的点对不足 1%，而 3D 空间模型超过 80%。基于该表示的生成器可从单张图像直接输出带原生 UV 图集、部件可分离的纹理网格，无需 UV 展开。",
+   "points": [
+    "将几何、外观与 chart 支持表示为 UV 图集上的连续场，并用边界过渡映射缝合切口。",
+    "提出 false-connection / false-disconnection 等表面结构指标，弥补 Chamfer 距离无法评估拓扑连接正确性的缺陷。",
+    "AtlasField-VAE 将纹理网格压缩为 4096 维潜向量，解码器可在任意图集点查询场值，并配合度量引导网格化。",
+    "图像条件生成直接产出带原生 UV 图集的可分离部件网格，支持在图集中绘制与拆分部件而无需重新展开。"
+   ],
+   "tags": [
+    "网格处理",
+    "神经渲染",
+    "LOD"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -5385,68 +5489,6 @@
   }
  },
  {
-  "id": "0b26f4794308",
-  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
-  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
-   "points": [
-    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
-    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
-    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
-    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "着色器",
-    "D3D12",
-    "版本发布",
-    "光线追踪"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "f769f873c883",
-  "url": "https://iliyan.com/publications/RegressionMultiMipmaps/",
-  "title": "Regression multi-mipmaps for tessellation-free displacement ray tracing",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a tessellation-free ray tracing method for triangle meshes with displacement maps\n• casts ray-surface intersection as a 1D scalar root-finding problem using displacement affine regression bounds",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该论文提出一种无需预细分的位移贴图光线追踪方法，将光线与位移表面的求交转化为一维标量函数求根问题，并利用一种新的数据结构在纹理空间的矩形区域上提供位移仿射回归边界，从而高效求解。相比现有的无细分方法，在最具挑战性的实时路径追踪场景中显著缩短渲染时间，同时保持较低内存占用和轻量预计算。",
-   "points": [
-    "将位移贴图光线求交转化为一维标量函数求根问题，避免预细分。",
-    "提出基于纹理空间矩形区域的位移仿射回归边界数据结构，加速求根过程。",
-    "在实时路径追踪场景中相比无细分最先进方法显著提速。",
-    "保持低内存占用和轻量预计算，兼顾质量与性能。"
-   ],
-   "tags": [
-    "光线追踪",
-    "性能优化",
-    "渲染管线"
-   ],
-   "relevance": 3,
-   "level": "专业"
-  }
- },
- {
   "id": "ac14ff415b9c",
   "url": "https://shokado.org/",
   "title": "GPU compiler infrastructure",
@@ -5473,67 +5515,6 @@
     "Vulkan",
     "D3D12",
     "性能优化"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "c0326f26dd67",
-  "url": "https://arxiv.org/abs/2605.17557",
-  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
-   "points": [
-    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
-    "在空间与时间两个维度联合重建 coverage 与 tangent。",
-    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
-    "与现有头发专用降噪器做质量对比，验证重建效果。"
-   ],
-   "tags": [
-    "抗锯齿",
-    "着色器",
-    "神经渲染",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
-  "id": "401f148d5b7c",
-  "url": "https://www.youtube.com/watch?v=kFwv2a_DEn8",
-  "title": "[video] Programming & Technology | Mattias Liljeson | GPU Submission Strategies | DD 2026",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains how GPU submission timing and strategy affect application performance\n• covers recommended submission practices and anti-patterns across differnt OSs’, drivers, and GPUs\n• traces why certain submission choices change observed frame behavior",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该视频讲解 GPU 提交（submission）的时机与策略如何影响应用性能，覆盖不同操作系统、驱动和 GPU 上的推荐做法与反模式，并通过 trace 分析说明某些提交选择为何会改变实际观察到的帧行为。内容聚焦于 CPU 侧向 GPU 提交命令的调度机制，而非几何建模或 CAD 渲染算法本身。对从事 GPU 驱动渲染与性能优化的学习者有参考价值，但属于通用图形管线底层实践。",
-   "points": [
-    "讨论 GPU submission 的时机与策略对帧行为和应用性能的影响",
-    "总结跨 OS、驱动与 GPU 的推荐提交实践与常见反模式",
-    "用 trace 解释特定提交选择为何改变观察到的帧行为",
-    "属于通用 GPU 驱动层性能话题，与 CAD 渲染管线间接相关"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "性能优化",
-    "渲染管线"
    ],
    "relevance": 3,
    "level": "进阶"
@@ -5687,6 +5668,129 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "f769f873c883",
+  "url": "https://iliyan.com/publications/RegressionMultiMipmaps/",
+  "title": "Regression multi-mipmaps for tessellation-free displacement ray tracing",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• presents a tessellation-free ray tracing method for triangle meshes with displacement maps\n• casts ray-surface intersection as a 1D scalar root-finding problem using displacement affine regression bounds",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该论文提出一种无需预细分的位移贴图光线追踪方法，将光线与位移表面的求交转化为一维标量函数求根问题，并利用一种新的数据结构在纹理空间的矩形区域上提供位移仿射回归边界，从而高效求解。相比现有的无细分方法，在最具挑战性的实时路径追踪场景中显著缩短渲染时间，同时保持较低内存占用和轻量预计算。",
+   "points": [
+    "将位移贴图光线求交转化为一维标量函数求根问题，避免预细分。",
+    "提出基于纹理空间矩形区域的位移仿射回归边界数据结构，加速求根过程。",
+    "在实时路径追踪场景中相比无细分最先进方法显著提速。",
+    "保持低内存占用和轻量预计算，兼顾质量与性能。"
+   ],
+   "tags": [
+    "光线追踪",
+    "性能优化",
+    "渲染管线"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "0b26f4794308",
+  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
+  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
+   "points": [
+    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
+    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
+    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
+    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "着色器",
+    "D3D12",
+    "版本发布",
+    "光线追踪"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c0326f26dd67",
+  "url": "https://arxiv.org/abs/2605.17557",
+  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
+   "points": [
+    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
+    "在空间与时间两个维度联合重建 coverage 与 tangent。",
+    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
+    "与现有头发专用降噪器做质量对比，验证重建效果。"
+   ],
+   "tags": [
+    "抗锯齿",
+    "着色器",
+    "神经渲染",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "401f148d5b7c",
+  "url": "https://www.youtube.com/watch?v=kFwv2a_DEn8",
+  "title": "[video] Programming & Technology | Mattias Liljeson | GPU Submission Strategies | DD 2026",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• explains how GPU submission timing and strategy affect application performance\n• covers recommended submission practices and anti-patterns across differnt OSs’, drivers, and GPUs\n• traces why certain submission choices change observed frame behavior",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该视频讲解 GPU 提交（submission）的时机与策略如何影响应用性能，覆盖不同操作系统、驱动和 GPU 上的推荐做法与反模式，并通过 trace 分析说明某些提交选择为何会改变实际观察到的帧行为。内容聚焦于 CPU 侧向 GPU 提交命令的调度机制，而非几何建模或 CAD 渲染算法本身。对从事 GPU 驱动渲染与性能优化的学习者有参考价值，但属于通用图形管线底层实践。",
+   "points": [
+    "讨论 GPU submission 的时机与策略对帧行为和应用性能的影响",
+    "总结跨 OS、驱动与 GPU 的推荐提交实践与常见反模式",
+    "用 trace 解释特定提交选择为何改变观察到的帧行为",
+    "属于通用 GPU 驱动层性能话题，与 CAD 渲染管线间接相关"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "性能优化",
+    "渲染管线"
+   ],
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -6055,32 +6159,6 @@
   }
  },
  {
-  "id": "925d110e3ee3",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
-  "title": "wgpu-core-remote-types-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
-   "points": [
-    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
-    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
-    "无具体变更信息可供评估"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "1db2f38d49ae",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-v31.0.1",
   "title": "wgpu-core-remote-v31.0.1",
@@ -6288,6 +6366,32 @@
    ],
    "relevance": 2,
    "level": "入门"
+  }
+ },
+ {
+  "id": "925d110e3ee3",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
+  "title": "wgpu-core-remote-types-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
+   "points": [
+    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
+    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
+    "无具体变更信息可供评估"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
