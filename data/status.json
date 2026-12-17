@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T18:01:01.735993Z",
+ "generatedAt": "2026-12-17T22:21:11.996885Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -86,7 +86,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 0
+   "added": 1
   },
   {
    "name": "Interplay of Light",
@@ -100,14 +100,14 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 4
+   "added": 1
   },
   {
    "name": "AMD GPUOpen",
    "topic": "rendering",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "Filament Releases",
