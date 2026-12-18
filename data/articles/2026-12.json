@@ -153,6 +153,108 @@
   }
  },
  {
+  "id": "58c7919815ad",
+  "url": "https://arxiv.org/abs/2612.27821",
+  "title": "A Dataset Catalog for Scientific Visualization",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Huyen N. Nguyen",
+  "published": "2026-12-17T03:17:50.000Z",
+  "fetched": "2026-12-18T02:33:54.522211Z",
+  "snippet": "Scientific visualization (SciVis) relies on scientific data. Finding suitable datasets, however, is challenging because they are distributed across institutions and servers. To address this challenge, we developed a centralized catalog that contains references to scientific datasets to support their…",
+  "ai": {
+   "summary": "该论文介绍了一个面向科学可视化（SciVis）的集中式数据集目录原型，旨在解决科学数据分散在各机构与服务器、难以发现和复用的问题。原型目前收录来自 7 个集合的 103 条条目，包含描述、来源链接以及数据格式、范围和预估下载大小等信息。作者将其定位为可用资源与社区反馈的基础，并计划推动其发展为可持续、社区驱动的共享目录。",
+   "points": [
+    "提出集中式 SciVis 数据集目录，缓解数据分散导致的检索困难。",
+    "原型含 103 条条目、7 个集合，记录格式、范围与下载规模等元数据。",
+    "强调社区参与和反馈，目标是可持续的社区驱动资源。"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "282e68915abb",
+  "url": "https://arxiv.org/abs/2612.27727",
+  "title": "RigiTree: Pose-Free 4D Reconstruction of Dynamic Urban Scenes from a Moving Camera Rig",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Vladislav Lomtev",
+  "published": "2026-12-17T01:24:50.000Z",
+  "fetched": "2026-12-18T02:33:54.522211Z",
+  "snippet": "Reconstructing dynamic urban scenes from RGB videos requires disentangling camera motion, scene geometry, and object motion. Existing methods often simplify the task by relying on externally provided camera poses, LiDAR measurements, or object annotations. We present RigiTree, a method for reconstru…",
+  "ai": {
+   "summary": "RigiTree 提出一种仅依赖标定多相机 rig 图像、无需外部位姿或 LiDAR 的动态城市场景 4D 重建方法，用显式 4D Gaussians 表示场景。其核心是利用 rig 内所有相机共享同一刚体轨迹的约束，结合 rig-aware structure-from-motion 位姿估计、跨相机目标关联和自运动补偿的场景流检测。作者还提出 CARLA 基准 ReplayDrive 用于评估训练路径外的新视角合成。实验显示位姿误差比单相机估计降低一个数量级，在 Argoverse 2 真实数据上也优于基于 3D 边界框的方法。",
+   "points": [
+    "利用多相机 rig 共享刚体轨迹的几何约束，实现无外部位姿输入的动态场景重建。",
+    "提出跨相机关联与自运动补偿场景流检测，可识别沿行驶方向运动的车辆。",
+    "发布 ReplayDrive 基准，用于评测训练轨迹之外的新视角合成质量。",
+    "在 ReplayDrive 与 Argoverse 2 上，位姿估计误差降低约一个数量级，渲染 PSNR 优于基于 3D 边界框的方法。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "ad166a972f1c",
+  "url": "https://arxiv.org/abs/2612.27466",
+  "title": "Counting All Lattice Rectangles in $O(N \\log N)$ Word Operations",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Dmitry Babichev",
+  "published": "2026-12-16T19:46:45.000Z",
+  "fetched": "2026-12-18T02:33:30.856091Z",
+  "snippet": "Let $F(n)$ count all rectangles whose vertices belong to an $n\\times n$ grid of points. We give a deterministic algorithm computing the entire table $F(1),\\ldots,F(N)$ in $O(N\\log N)$ word operations and $O(N)$ words. On a logarithmic-cost RAM it uses $O(N\\log^2 N)$ bit operations and $O(N\\log N)$ b…",
+  "ai": {
+   "summary": "该论文研究在 n×n 格点网格上统计所有顶点位于格点的矩形数量 F(n)，并给出确定性算法在 O(N log N) 字操作、O(N) 字空间内计算整张表 F(1)…F(N)。方法将矩形求和按可变截断点拆分，对截断位置做加权平均以保持系数不变，并把修正项集中到采样圆上的 O(N log N) 项；每个存活项用两段索引区间，通过多项式插值与极点附近格基变换在常数时间内求四个和，另一部分用单位根上的 Fourier 和表示系数。作者在舍入前给出误差界，证明每分量 O(log N) 位足够，并用 Lean 4.36 对计数、指令轨迹及两个位界进行了形式化验证。",
+   "points": [
+    "给出计算 F(1)…F(N) 的确定性 O(N log N) 字操作算法，空间 O(N) 字。",
+    "核心技巧是按可变截断点拆分矩形求和并加权平均，将修正项压缩到 O(N log N) 项。",
+    "利用多项式插值、格基变换与单位根 Fourier 和实现常数时间求和，并给出舍入前误差界。",
+    "在 Lean 4.36 中形式化验证了计数、指令轨迹与位复杂度界。"
+   ],
+   "tags": [
+    "计算几何",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "36db11c9f9eb",
+  "url": "https://arxiv.org/abs/2612.27430",
+  "title": "Combinatorial Sparsification of Vietoris-Rips Filtrations",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Oliver Chubet",
+  "published": "2026-12-16T19:14:58.000Z",
+  "fetched": "2026-12-18T02:33:30.856091Z",
+  "snippet": "This paper presents a general combinatorial framework for sparsifying clique filtrations such as the Vietoris-Rips filtration. This allows for simple constructions of clique filtrations that provably approximate the full filtration. We apply this framework to the common setting of linear-size approx…",
+  "ai": {
+   "summary": "本文提出一个通用的组合框架，用于对 Vietoris-Rips 等 clique filtration 进行稀疏化，构造出可证明近似完整 filtration 的稀疏版本。在 doubling metric 下可得到线性规模的近似，更重要的是对无维度限制的任意度量，仅用 O(n^{4/3}) 条边即可获得 2√3 近似，并给出一般 k 下的近似比与边数、单纯形数的权衡。论文还首次给出 degree-Rips filtration 的可证明稀疏化，其不同单纯形数量与单参数情形基本相同，适用于任意有限度量测度空间。",
+   "points": [
+    "提出通用组合框架，对 clique filtration 做可证明的稀疏近似",
+    "任意度量下用 O(n^{4/3}) 条边实现 2√3 近似，并推广到一般 k 的近似比与复杂度权衡",
+    "首次给出 degree-Rips filtration 的可证明稀疏化，适用于任意有限度量测度空间",
+    "属于计算拓扑/计算几何理论，与 CAD 几何内核和 GPU 渲染无直接关联"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
   "id": "7b5ef78be92a",
   "url": "https://arxiv.org/abs/2612.27194",
   "title": "Counting Lattice Rectangles in $n^{o(1)}$ Bit Operations",
@@ -357,6 +459,33 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "36447a7380dc",
+  "url": "https://arxiv.org/abs/2612.27304",
+  "title": "PromptMorph: LLM-Driven Workflow for Text-to-3D Parametric Modeling in Architecture",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Stella Salta",
+  "published": "2026-12-16T14:51:57.000Z",
+  "fetched": "2026-12-18T02:33:54.522211Z",
+  "snippet": "This paper introduces PromptMorph, an exploratory workflow designed to automate the generation of 3D parametric models in architecture using Large Language Models (LLMs) like chat-GPT, Python and Grasshopper. It bridges natural language and image inputs with computational design, enabling architects…",
+  "ai": {
+   "summary": "PromptMorph 提出一种面向建筑设计的探索性工作流，利用 LLM（如 ChatGPT）、Python 与 Grasshopper，将自然语言和图像输入自动转化为可编辑的 3D 参数化模型。其核心是一种面向设计学科的图像提示工程方法，把概念与视觉信息翻译成 Python 生成的参数化几何。论文作为概念验证，讨论了调试与迭代细化等挑战，并指出需要与设计平台统一集成。该框架有望减少手工脚本工作、加速设计备选方案探索。",
+   "points": [
+    "结合 LLM、Python 与 Grasshopper，实现文本/图像到参数化几何的自动生成",
+    "提出面向设计学科的图像提示工程方法，将视觉概念转为参数化几何",
+    "强调输出可编辑、可迭代，但调试与设计意图对齐仍是挑战",
+    "属于探索性概念验证，尚需平台级统一集成与更成熟的方法论"
+   ],
+   "tags": [
+    "约束求解",
+    "计算几何",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "入门"
   }
  },
  {
@@ -889,6 +1018,32 @@
   }
  },
  {
+  "id": "489c752e3404",
+  "url": "https://gpuopen.com/learn/unity-fsr/",
+  "title": "AMD FSR Upscaling plugin for Unity",
+  "source": "AMD GPUOpen",
+  "topic": "rendering",
+  "published": "2026-12-15T18:00:00.000Z",
+  "fetched": "2026-12-16T00:37:19.373192Z",
+  "snippet": "Bring ML-based AMD FSR™ Upscaling 4.1.2 to Unity® 2022 LTS projects using HDRP or URP with our open-source plugin. Get the source code, the integration steps and the hardware requirements in the AMD FSR Upscaling plugin for Unity guide.",
+  "ai": {
+   "summary": "AMD 发布面向 Unity 2022 LTS（HDRP/URP）的开源 FSR Upscaling 插件，将基于机器学习的 AMD FSR 4.1.2 超分辨率放大集成到 Unity 项目中。文章提供源码获取方式、集成步骤与硬件要求说明。该内容属于通用实时渲染后处理/超分技术，与 CAD 几何内核及 CAD 渲染核心主题关联较弱。",
+   "points": [
+    "开源插件支持 Unity 2022 LTS 的 HDRP 与 URP 管线",
+    "集成基于 ML 的 AMD FSR 4.1.2 超分辨率放大",
+    "给出源码、集成步骤与硬件要求",
+    "属于通用渲染后处理技术，非 CAD 专用渲染或几何内核内容"
+   ],
+   "tags": [
+    "渲染管线",
+    "性能优化",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
   "id": "70638eab6ca4",
   "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
   "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
@@ -915,32 +1070,6 @@
    ],
    "relevance": 3,
    "level": "进阶"
-  }
- },
- {
-  "id": "489c752e3404",
-  "url": "https://gpuopen.com/learn/unity-fsr/",
-  "title": "AMD FSR Upscaling plugin for Unity",
-  "source": "AMD GPUOpen",
-  "topic": "rendering",
-  "published": "2026-12-15T18:00:00.000Z",
-  "fetched": "2026-12-16T00:37:19.373192Z",
-  "snippet": "Bring ML-based AMD FSR™ Upscaling 4.1.2 to Unity® 2022 LTS projects using HDRP or URP with our open-source plugin. Get the source code, the integration steps and the hardware requirements in the AMD FSR Upscaling plugin for Unity guide.",
-  "ai": {
-   "summary": "AMD 发布面向 Unity 2022 LTS（HDRP/URP）的开源 FSR Upscaling 插件，将基于机器学习的 AMD FSR 4.1.2 超分辨率放大集成到 Unity 项目中。文章提供源码获取方式、集成步骤与硬件要求说明。该内容属于通用实时渲染后处理/超分技术，与 CAD 几何内核及 CAD 渲染核心主题关联较弱。",
-   "points": [
-    "开源插件支持 Unity 2022 LTS 的 HDRP 与 URP 管线",
-    "集成基于 ML 的 AMD FSR 4.1.2 超分辨率放大",
-    "给出源码、集成步骤与硬件要求",
-    "属于通用渲染后处理技术，非 CAD 专用渲染或几何内核内容"
-   ],
-   "tags": [
-    "渲染管线",
-    "性能优化",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
   }
  },
  {
@@ -2180,37 +2309,6 @@
   }
  },
  {
-  "id": "6dd80537521d",
-  "url": "https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/tsnc.html",
-  "title": "Intel Texture Set Neural Compression",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• compresses entire PBR texture sets into a latent representation plus a small MLP instead of compressing each map independently\n• achieves up to 18x smaller memory footprint than uncompressed textures on a fallback FMA path and with hardware acceleration via D3D12 Linear Algebra\n• ships as an open-source SDK with C/C++ and HLSL APIs, command-line tools, and a GUI editor",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "Intel 发布 Texture Set Neural Compression（TSNC），将整套 PBR 贴图集（albedo、normal、roughness 等）联合压缩为一个潜在表示加一个小型 MLP，而不是逐张贴图独立压缩。在回退 FMA 路径上相比未压缩贴图最高可减少 18 倍内存占用，并支持通过 D3D12 Linear Algebra 进行硬件加速。该方案以开源 SDK 形式发布，提供 C/C++ 与 HLSL API、命令行工具和 GUI 编辑器。",
-   "points": [
-    "联合压缩整套 PBR 贴图集为潜在表示 + 小型 MLP，而非逐图独立压缩",
-    "回退 FMA 路径下最高 18x 内存压缩，并支持 D3D12 Linear Algebra 硬件加速",
-    "开源 SDK 提供 C/C++ 与 HLSL API、命令行工具及 GUI 编辑器",
-    "面向游戏开发中的贴图内存与带宽优化"
-   ],
-   "tags": [
-    "PBR",
-    "D3D12",
-    "性能优化",
-    "着色器"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "4e3bf81b87f0",
   "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research",
   "title": "Anisotropic filtering for neural texture compression",
@@ -2364,6 +2462,37 @@
    ],
    "relevance": 3,
    "level": "专业"
+  }
+ },
+ {
+  "id": "6dd80537521d",
+  "url": "https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/tsnc.html",
+  "title": "Intel Texture Set Neural Compression",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• compresses entire PBR texture sets into a latent representation plus a small MLP instead of compressing each map independently\n• achieves up to 18x smaller memory footprint than uncompressed textures on a fallback FMA path and with hardware acceleration via D3D12 Linear Algebra\n• ships as an open-source SDK with C/C++ and HLSL APIs, command-line tools, and a GUI editor",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "Intel 发布 Texture Set Neural Compression（TSNC），将整套 PBR 贴图集（albedo、normal、roughness 等）联合压缩为一个潜在表示加一个小型 MLP，而不是逐张贴图独立压缩。在回退 FMA 路径上相比未压缩贴图最高可减少 18 倍内存占用，并支持通过 D3D12 Linear Algebra 进行硬件加速。该方案以开源 SDK 形式发布，提供 C/C++ 与 HLSL API、命令行工具和 GUI 编辑器。",
+   "points": [
+    "联合压缩整套 PBR 贴图集为潜在表示 + 小型 MLP，而非逐图独立压缩",
+    "回退 FMA 路径下最高 18x 内存压缩，并支持 D3D12 Linear Algebra 硬件加速",
+    "开源 SDK 提供 C/C++ 与 HLSL API、命令行工具及 GUI 编辑器",
+    "面向游戏开发中的贴图内存与带宽优化"
+   ],
+   "tags": [
+    "PBR",
+    "D3D12",
+    "性能优化",
+    "着色器"
+   ],
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -5565,129 +5694,6 @@
   }
  },
  {
-  "id": "ac14ff415b9c",
-  "url": "https://shokado.org/",
-  "title": "GPU compiler infrastructure",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• introduces Shokado a C library for GPU language infrastructure\n• provides structured SSA IR, verification, linking, optimization, code generation, bytecode, and tools\n• generates SPIR-V, DXIL, AIR, and GLSL\n• additionally releases Bento as a GPU language built on the library",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "Shokado 是一个无依赖的 C 库，为 GPU 语言提供类似 LLVM 的基础设施：结构化 SSA IR、验证器、链接器、优化器、代码生成器（直接生成 SPIR-V、DXIL、AIR、GLSL）和字节码 VM。它强调可安全处理不可信输入，并附带基于该库的 GPU 语言 Bento，原生理解 barrier、subgroup、uniformity 和 uber shader 等概念。优化器包含内联、mem2reg、CSE 等，性能对标 spirv-opt 和 DXC 最高优化级别。",
-   "points": [
-    "提供语言无关的结构化 SSA IR，块归属于 if/loop 指令而非控制流图，可编程构建、编辑、打印和验证。",
-    "直接生成 SPIR-V、DXIL、AIR 和 GLSL，无需中间编译器，并支持构建时或运行时链接模块。",
-    "优化器包含内联、mem2reg、标量聚合替换、CSE 和规则驱动代数化简，性能与 spirv-opt 和 DXC 最高优化级别相当。",
-    "Bento 语言原生支持 barrier、subgroup、uniformity 和 uber shader 等 GPU 概念，而非 C 宏或内建函数。"
-   ],
-   "tags": [
-    "着色器",
-    "渲染管线",
-    "Vulkan",
-    "D3D12",
-    "性能优化"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "91f20ee76823",
-  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
-  "title": "Wait, we have templates in GPU shaders?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
-   "points": [
-    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
-    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
-    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
-    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
-   ],
-   "tags": [
-    "着色器",
-    "Vulkan",
-    "性能优化",
-    "GPU驱动渲染"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "2a1db7f147b9",
-  "url": "https://www.youtube.com/watch?v=iMVlz5ZAFy8",
-  "title": "[video] Vulkan Explained: A High-Level Overview",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• provides a guided introduction to Vulkan’s frame execution model\n• explains how the API separates CPU-side setup from GPU-side work\n• follows a single triangle through acquisition, command construction and submission, synchronization, and final image presentation",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该视频是对 Vulkan 帧执行模型的高层入门讲解，围绕一个三角形的绘制流程，依次说明 swapchain 图像获取、命令缓冲区构建与提交、同步机制以及最终图像呈现，并强调 Vulkan 将 CPU 端设置与 GPU 端工作显式分离的设计。内容属于 API 概念科普，不涉及 CAD 渲染或几何内核的具体技术。",
-   "points": [
-    "以单个三角形为例，串起 Vulkan 的 acquire→录制命令→提交→同步→present 完整帧流程",
-    "重点解释 Vulkan 显式分离 CPU 端设置与 GPU 端执行的设计思路",
-    "属于高层概念介绍，未深入剔除、间接绘制、mesh shader 等进阶主题",
-    "对 CAD 超大装配体渲染或几何处理没有直接涉及"
-   ],
-   "tags": [
-    "Vulkan",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
-  "id": "837bcd92d29e",
-  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
-  "title": "D3D12 Work Lists",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
-   "points": [
-    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
-    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
-    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
-    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "D3D12",
-    "渲染管线",
-    "性能优化"
-   ],
-   "relevance": 4,
-   "level": "专业"
-  }
- },
- {
   "id": "15f9416b42f3",
   "url": "https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/",
   "title": "DirectStorage 1.4 and the Game Asset Conditioning Library 1.2 are now available",
@@ -5866,6 +5872,129 @@
     "渲染管线"
    ],
    "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "ac14ff415b9c",
+  "url": "https://shokado.org/",
+  "title": "GPU compiler infrastructure",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• introduces Shokado a C library for GPU language infrastructure\n• provides structured SSA IR, verification, linking, optimization, code generation, bytecode, and tools\n• generates SPIR-V, DXIL, AIR, and GLSL\n• additionally releases Bento as a GPU language built on the library",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "Shokado 是一个无依赖的 C 库，为 GPU 语言提供类似 LLVM 的基础设施：结构化 SSA IR、验证器、链接器、优化器、代码生成器（直接生成 SPIR-V、DXIL、AIR、GLSL）和字节码 VM。它强调可安全处理不可信输入，并附带基于该库的 GPU 语言 Bento，原生理解 barrier、subgroup、uniformity 和 uber shader 等概念。优化器包含内联、mem2reg、CSE 等，性能对标 spirv-opt 和 DXC 最高优化级别。",
+   "points": [
+    "提供语言无关的结构化 SSA IR，块归属于 if/loop 指令而非控制流图，可编程构建、编辑、打印和验证。",
+    "直接生成 SPIR-V、DXIL、AIR 和 GLSL，无需中间编译器，并支持构建时或运行时链接模块。",
+    "优化器包含内联、mem2reg、标量聚合替换、CSE 和规则驱动代数化简，性能与 spirv-opt 和 DXC 最高优化级别相当。",
+    "Bento 语言原生支持 barrier、subgroup、uniformity 和 uber shader 等 GPU 概念，而非 C 宏或内建函数。"
+   ],
+   "tags": [
+    "着色器",
+    "渲染管线",
+    "Vulkan",
+    "D3D12",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "91f20ee76823",
+  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
+  "title": "Wait, we have templates in GPU shaders?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
+   "points": [
+    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
+    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
+    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
+    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
+   ],
+   "tags": [
+    "着色器",
+    "Vulkan",
+    "性能优化",
+    "GPU驱动渲染"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "2a1db7f147b9",
+  "url": "https://www.youtube.com/watch?v=iMVlz5ZAFy8",
+  "title": "[video] Vulkan Explained: A High-Level Overview",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• provides a guided introduction to Vulkan’s frame execution model\n• explains how the API separates CPU-side setup from GPU-side work\n• follows a single triangle through acquisition, command construction and submission, synchronization, and final image presentation",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该视频是对 Vulkan 帧执行模型的高层入门讲解，围绕一个三角形的绘制流程，依次说明 swapchain 图像获取、命令缓冲区构建与提交、同步机制以及最终图像呈现，并强调 Vulkan 将 CPU 端设置与 GPU 端工作显式分离的设计。内容属于 API 概念科普，不涉及 CAD 渲染或几何内核的具体技术。",
+   "points": [
+    "以单个三角形为例，串起 Vulkan 的 acquire→录制命令→提交→同步→present 完整帧流程",
+    "重点解释 Vulkan 显式分离 CPU 端设置与 GPU 端执行的设计思路",
+    "属于高层概念介绍，未深入剔除、间接绘制、mesh shader 等进阶主题",
+    "对 CAD 超大装配体渲染或几何处理没有直接涉及"
+   ],
+   "tags": [
+    "Vulkan",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "837bcd92d29e",
+  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
+  "title": "D3D12 Work Lists",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
+   "points": [
+    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
+    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
+    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
+    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "D3D12",
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 4,
    "level": "专业"
   }
  },
@@ -6210,83 +6339,6 @@
   }
  },
  {
-  "id": "bd5341eb6289",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
-  "title": "wgpu-naga-bridge-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
-   "points": [
-    "发布页面未包含任何可读的变更日志或修复说明",
-    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
-    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
-    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
-   ],
-   "tags": [
-    "WebGPU",
-    "着色器",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "72cd8f515a37",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
-  "title": "wgpu-hal-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
-   "points": [
-    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
-    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
-    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "232aec149834",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
-  "title": "wgpu-info-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
-   "points": [
-    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
-    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
-    "未涉及几何内核或 CAD 渲染相关内容"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 1,
-   "level": "入门"
-  }
- },
- {
   "id": "f1eb7f5846cc",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
   "title": "wgpu-core-v31.0.1",
@@ -6307,58 +6359,6 @@
     "WebGPU",
     "版本发布",
     "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "f48b93c1d4a9",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-sync-v31.0.1",
-  "title": "wgpu-sync-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 的 wgpu-sync-v31.0.1 版本发布页面，但页面正文未能加载出实际的发布说明内容，只显示版本号与 GitHub 的加载错误提示。因此无法得知该版本具体修复或新增了什么功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，与图形渲染管线开发相关。",
-   "points": [
-    "发布页仅显示版本号 v31.0.1，变更日志内容加载失败",
-    "wgpu 是 Rust 的跨平台 GPU 图形抽象库，覆盖 Vulkan/D3D12/WebGPU 等后端",
-    "无具体功能、修复或性能改动信息可供分析"
-   ],
-   "tags": [
-    "WebGPU",
-    "Vulkan",
-    "D3D12",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
-  "id": "d3099e0ff8bf",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
-  "title": "wgpu-types-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
-   "points": [
-    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
-    "页面正文加载失败，未包含实际 changelog 或修复条目",
-    "无法判断是否涉及渲染管线、着色器或性能相关改动"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -6465,6 +6465,135 @@
    "tags": [
     "版本发布",
     "WebGPU"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "d3099e0ff8bf",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
+  "title": "wgpu-types-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
+   "points": [
+    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
+    "页面正文加载失败，未包含实际 changelog 或修复条目",
+    "无法判断是否涉及渲染管线、着色器或性能相关改动"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f48b93c1d4a9",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-sync-v31.0.1",
+  "title": "wgpu-sync-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 的 wgpu-sync-v31.0.1 版本发布页面，但页面正文未能加载出实际的发布说明内容，只显示版本号与 GitHub 的加载错误提示。因此无法得知该版本具体修复或新增了什么功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，与图形渲染管线开发相关。",
+   "points": [
+    "发布页仅显示版本号 v31.0.1，变更日志内容加载失败",
+    "wgpu 是 Rust 的跨平台 GPU 图形抽象库，覆盖 Vulkan/D3D12/WebGPU 等后端",
+    "无具体功能、修复或性能改动信息可供分析"
+   ],
+   "tags": [
+    "WebGPU",
+    "Vulkan",
+    "D3D12",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "bd5341eb6289",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
+  "title": "wgpu-naga-bridge-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
+   "points": [
+    "发布页面未包含任何可读的变更日志或修复说明",
+    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
+    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
+    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
+   ],
+   "tags": [
+    "WebGPU",
+    "着色器",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "72cd8f515a37",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
+  "title": "wgpu-hal-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
+   "points": [
+    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
+    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
+    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "232aec149834",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
+  "title": "wgpu-info-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
+   "points": [
+    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
+    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
+    "未涉及几何内核或 CAD 渲染相关内容"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
    ],
    "relevance": 1,
    "level": "入门"

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T22:21:11.996885Z",
+ "generatedAt": "2026-12-18T02:34:05.219919Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,7 +16,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 2
   },
   {
    "name": "arXiv NURBS / B-Rep",
@@ -65,7 +65,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 3
   },
   {
    "name": "Graphics Programming Weekly",
@@ -86,7 +86,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 1
+   "added": 0
   },
   {
    "name": "Interplay of Light",
@@ -100,14 +100,14 @@
    "topic": "rendering",
    "ok": true,
    "items": 40,
-   "added": 1
+   "added": 0
   },
   {
    "name": "AMD GPUOpen",
    "topic": "rendering",
    "ok": true,
    "items": 10,
-   "added": 1
+   "added": 0
   },
   {
    "name": "Filament Releases",
