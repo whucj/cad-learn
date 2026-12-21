@@ -3576,37 +3576,6 @@
   }
  },
  {
-  "id": "28a99cd54a2f",
-  "url": "https://wcandillon.dev/articles/webgpu-for-two-computers",
-  "title": "WebGPU for Two Computers",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• explores writing GPU programs as single TypeScript programs that automatically split work across the CPU and GPU\n• uses a “use gpu” directive to mark where functions run and JSX to defer function calls across compute passes\n• implements the idea in Ombre, a proof-of-concept compiler that emits JavaScript for the CPU and WGSL for each GPU pass",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "文章探讨如何像分布式编程一样处理 CPU 与 GPU 之间的边界，提出用单一 TypeScript 程序编写 GPU 程序，通过 \"use gpu\" 指令标记 GPU 执行代码，并用 JSX 语法延迟函数调用以跨越 compute pass。作者在 Ombre 原型编译器中实现该想法，将 CPU 部分编译为 JavaScript、每个 GPU pass 编译为 WGSL。文中还展示了如何用闭包捕获数据、按 tile 过滤绘制形状以减少冗余计算，体现了 CPU/GPU 边界与 GPU pass 间边界的统一抽象。",
-   "points": [
-    "提出 \"use gpu\" 指令与 JSX 延迟调用机制，让单一 TypeScript 程序自动拆分 CPU 与 GPU 工作",
-    "闭包跨 CPU/GPU 边界时需序列化为数据（函数标签加捕获值），因为 WGSL 不支持函数值",
-    "通过 tile 级过滤只保留与 tile 相交的形状，减少逐像素冗余求值",
-    "Ombre 原型编译器输出 CPU 端 JavaScript 与各 GPU pass 的 WGSL"
-   ],
-   "tags": [
-    "WebGPU",
-    "GPU驱动渲染",
-    "着色器",
-    "性能优化"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "611f964f27ff",
   "url": "https://firstfinal.studio/media/demos/crosslight-hull/index.html",
   "title": "Crosslight Hull: Directional Shadows on Camera Frustum Planes",
@@ -3635,6 +3604,37 @@
    ],
    "relevance": 3,
    "level": "专业"
+  }
+ },
+ {
+  "id": "28a99cd54a2f",
+  "url": "https://wcandillon.dev/articles/webgpu-for-two-computers",
+  "title": "WebGPU for Two Computers",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• explores writing GPU programs as single TypeScript programs that automatically split work across the CPU and GPU\n• uses a “use gpu” directive to mark where functions run and JSX to defer function calls across compute passes\n• implements the idea in Ombre, a proof-of-concept compiler that emits JavaScript for the CPU and WGSL for each GPU pass",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "文章探讨如何像分布式编程一样处理 CPU 与 GPU 之间的边界，提出用单一 TypeScript 程序编写 GPU 程序，通过 \"use gpu\" 指令标记 GPU 执行代码，并用 JSX 语法延迟函数调用以跨越 compute pass。作者在 Ombre 原型编译器中实现该想法，将 CPU 部分编译为 JavaScript、每个 GPU pass 编译为 WGSL。文中还展示了如何用闭包捕获数据、按 tile 过滤绘制形状以减少冗余计算，体现了 CPU/GPU 边界与 GPU pass 间边界的统一抽象。",
+   "points": [
+    "提出 \"use gpu\" 指令与 JSX 延迟调用机制，让单一 TypeScript 程序自动拆分 CPU 与 GPU 工作",
+    "闭包跨 CPU/GPU 边界时需序列化为数据（函数标签加捕获值），因为 WGSL 不支持函数值",
+    "通过 tile 级过滤只保留与 tile 相交的形状，减少逐像素冗余求值",
+    "Ombre 原型编译器输出 CPU 端 JavaScript 与各 GPU pass 的 WGSL"
+   ],
+   "tags": [
+    "WebGPU",
+    "GPU驱动渲染",
+    "着色器",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -7583,9 +7583,9 @@
   }
  },
  {
-  "id": "bd5341eb6289",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
-  "title": "wgpu-naga-bridge-v31.0.1",
+  "id": "22f779b559a1",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
+  "title": "wgpu-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -7593,20 +7593,20 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
+   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
    "points": [
-    "发布页面未包含任何可读的变更日志或修复说明",
-    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
-    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
-    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
+    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
+    "无法确认 v31.0.1 的具体修复项或新特性",
+    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
    ],
    "tags": [
     "WebGPU",
-    "着色器",
+    "Vulkan",
+    "D3D12",
     "版本发布"
    ],
    "relevance": 2,
-   "level": "进阶"
+   "level": "入门"
   }
  },
  {
@@ -7715,9 +7715,9 @@
   }
  },
  {
-  "id": "22f779b559a1",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
-  "title": "wgpu-v31.0.1",
+  "id": "bd5341eb6289",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
+  "title": "wgpu-naga-bridge-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -7725,20 +7725,20 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
+   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
    "points": [
-    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
-    "无法确认 v31.0.1 的具体修复项或新特性",
-    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
+    "发布页面未包含任何可读的变更日志或修复说明",
+    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
+    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
+    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
    ],
    "tags": [
     "WebGPU",
-    "Vulkan",
-    "D3D12",
+    "着色器",
     "版本发布"
    ],
    "relevance": 2,
-   "level": "入门"
+   "level": "进阶"
   }
  },
  {
