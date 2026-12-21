@@ -27,6 +27,85 @@
   }
  },
  {
+  "id": "dca89915bf44",
+  "url": "https://arxiv.org/abs/2612.30011",
+  "title": "Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Guoxi Huang",
+  "published": "2026-12-18T04:18:10.000Z",
+  "fetched": "2026-12-21T02:25:41.401935Z",
+  "snippet": "Capturing view- and time-dependent appearance with explicit Gaussian models can be costly when every primitive receives a full angular-temporal basis. Gaussians contribute unequally to rendered images, and their needs for directional and temporal variation differ. Uniform allocation therefore devote…",
+  "ai": {
+   "summary": "Flash4DGS 针对 4D Gaussian Splatting 中每个高斯都分配完整角度-时间基导致存储与计算开销大的问题，提出按需激活外观容量的方法。它从基础颜色出发，用零系数探测候选 4D 球谐（4DSH）频带，以跨观测梯度一致性生成有界系数更新，并仅在两个独立采样观测集上联合降低渲染损失时才接受更新。在 Neural 3D Video 等数据集上，相同 7k 迭代下相比 Uniform 4DSH 提升 0.86 dB PSNR，仅 6.4% 非 DC 系数行激活，模型缩小 4.8 倍，渲染达 1841 FPS。",
+   "points": [
+    "提出按需激活 4DSH 外观容量的稀疏化策略，避免对所有高斯均匀分配角度-时间基。",
+    "通过零系数探测与跨观测梯度一致性构造有界更新，并用独立观测集验证是否接受。",
+    "在 Neural 3D Video 上以 6.4% 非 DC 系数行激活获得 +0.86 dB PSNR，模型缩小 4.8 倍。",
+    "渲染速度达 1841 FPS，代码与预训练权重已开源。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "b55b2e9cc89d",
+  "url": "https://arxiv.org/abs/2612.29841",
+  "title": "On the Steiner ratio conjecture of Gilbert and Pollak",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Ji Zeng",
+  "published": "2026-12-18T01:05:52.000Z",
+  "fetched": "2026-12-21T02:25:34.262190Z",
+  "snippet": "Let $P$ be a finite set of points in the Euclidean plane, and let $L_s(P)$ and $L_m(P)$ denote the lengths of a Steiner minimum tree and a minimum spanning tree on $P$, respectively. In 1968, Gilbert and Pollak conjectured that $L_s(P)\\geq (\\sqrt{3}/2)L_m(P)$. In this paper, we report a proof of thi…",
+  "ai": {
+   "summary": "文章讨论 Gilbert 与 Pollak 于 1968 年提出的 Steiner ratio 猜想：对欧几里得平面上的有限点集 P，Steiner 最小树长度 L_s(P) 与最小生成树长度 L_m(P) 满足 L_s(P) ≥ (√3/2)L_m(P)。作者报告了一个由 ChatGPT 发现的该猜想证明。该结果属于计算几何中的网络优化与几何组合问题，与 CAD 几何内核或 GPU 渲染无直接关系。",
+   "points": [
+    "问题对象是欧几里得平面点集的 Steiner 最小树与最小生成树长度之比。",
+    "猜想给出下界 √3/2，是 Steiner 树理论中的经典未解问题。",
+    "文章声称由 ChatGPT 发现该猜想的证明，属于 AI 辅助数学证明的案例。",
+    "内容偏纯计算几何理论，不涉及 B-Rep、曲面求交或渲染管线。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "8982ff958cb6",
+  "url": "https://arxiv.org/abs/2612.29737",
+  "title": "Generative World Chronology",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Zhongtao Wang",
+  "published": "2026-12-17T22:18:53.000Z",
+  "fetched": "2026-12-21T02:25:41.401935Z",
+  "snippet": "Modeling an evolving scene from sparse views is inherently under-constrained: differences across views may arise from changes in viewpoint, geometry, or appearance, while unobserved regions and temporal gaps admit many plausible worlds. The core difficulty is disentangling what changed over time fro…",
+  "ai": {
+   "summary": "该论文提出 World Chronology，一个从稀疏视角建模演化场景的生成式世界模型。核心思路是通过分解消解“时间变化”与“视角变化”的歧义：先用视频生成先验结合几何推理构建世界延时序列，并在每个输入视角锚定，使每帧成为可参考的世界状态，其聚合几何揭示哪些内容不变、哪些变化；随后可从新视角重渲染任意世界状态，将生成问题简化为视角控制。作者还发布了首个自由视角 4D 演化场景探索基准 WorldChronicle，实验显示该方法在 3D 一致性、演化连贯性和观测内容保持上优于基线。",
+   "points": [
+    "通过分解时间变化与视角变化，缓解稀疏视角下演化场景建模的欠约束问题",
+    "结合视频生成先验与几何推理构建锚定于输入视角的世界延时序列",
+    "支持从任意新视角重渲染世界状态，将生成任务简化为视角控制",
+    "提出首个自由视角 4D 演化场景基准 WorldChronicle，并报告多项指标领先"
+   ],
+   "tags": [
+    "神经渲染",
+    "计算几何",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
   "id": "440a1a1fabf9",
   "url": "https://gpuopen.com/learn/illfonic-halloween-the-game-threadripper-fsr/",
   "title": "IllFonic on Building Halloween: The Game with AMD Ryzen Threadripper and AMD FSR",
@@ -48,6 +127,34 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "69979ea70c41",
+  "url": "https://arxiv.org/abs/2612.29510",
+  "title": "InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Jongyoon Kim",
+  "published": "2026-12-17T19:00:03.000Z",
+  "fetched": "2026-12-21T02:25:41.401935Z",
+  "snippet": "3D Gaussian Splatting (3DGS) renders photorealistic scenes in real time, yet per-scene training remains a bottleneck for interactive reconstruction. We present InstantGS, a system that enables subsecond training without pretrained reconstruction models through a coordinated redesign of 3DGS optimiza…",
+  "ai": {
+   "summary": "InstantGS 针对 3D Gaussian Splatting 逐场景训练耗时长的问题，通过协同重设计优化算法与 GPU 执行，实现无需预训练模型的亚秒级训练。核心方法包括基于训练统计的证据引导密度控制，选择性增删 Gaussian 以减少渲染与更新量；同时优化同步、内存流量与冗余计算，并采用高效多视图光栅化支持更大 batch 与更少迭代。在单张 RTX 5090 上，三个标准基准平均训练时间 0.31–0.60 秒，相比原始 3DGS 提速 960–2900 倍，相比 LiteGS 提速 49–66 倍，渲染质量相当，并支持静态场景在线重建与动态场景实时流式 4D 重建。",
+   "points": [
+    "提出 evidence-guided density control，利用训练中累积的统计量选择性创建与剪枝 Gaussian，无需额外渲染即可减少更新量。",
+    "系统级优化降低训练管线中的同步开销、内存流量与冗余计算，多视图光栅化支持更大 batch 和更少优化迭代。",
+    "单张 RTX 5090 上平均训练时间 0.31–0.60 秒，较原始 3DGS 提速 960–2900 倍，较 LiteGS 提速 49–66 倍且质量相当。",
+    "可加速静态场景在线重建，并支持动态场景的实时流式 4D 重建。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "性能优化",
+    "光栅化",
+    "GPU驱动渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -1382,6 +1489,32 @@
   }
  },
  {
+  "id": "489c752e3404",
+  "url": "https://gpuopen.com/learn/unity-fsr/",
+  "title": "AMD FSR Upscaling plugin for Unity",
+  "source": "AMD GPUOpen",
+  "topic": "rendering",
+  "published": "2026-12-15T18:00:00.000Z",
+  "fetched": "2026-12-16T00:37:19.373192Z",
+  "snippet": "Bring ML-based AMD FSR™ Upscaling 4.1.2 to Unity® 2022 LTS projects using HDRP or URP with our open-source plugin. Get the source code, the integration steps and the hardware requirements in the AMD FSR Upscaling plugin for Unity guide.",
+  "ai": {
+   "summary": "AMD 发布面向 Unity 2022 LTS（HDRP/URP）的开源 FSR Upscaling 插件，将基于机器学习的 AMD FSR 4.1.2 超分辨率放大集成到 Unity 项目中。文章提供源码获取方式、集成步骤与硬件要求说明。该内容属于通用实时渲染后处理/超分技术，与 CAD 几何内核及 CAD 渲染核心主题关联较弱。",
+   "points": [
+    "开源插件支持 Unity 2022 LTS 的 HDRP 与 URP 管线",
+    "集成基于 ML 的 AMD FSR 4.1.2 超分辨率放大",
+    "给出源码、集成步骤与硬件要求",
+    "属于通用渲染后处理技术，非 CAD 专用渲染或几何内核内容"
+   ],
+   "tags": [
+    "渲染管线",
+    "性能优化",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
   "id": "70638eab6ca4",
   "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
   "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
@@ -1408,32 +1541,6 @@
    ],
    "relevance": 3,
    "level": "进阶"
-  }
- },
- {
-  "id": "489c752e3404",
-  "url": "https://gpuopen.com/learn/unity-fsr/",
-  "title": "AMD FSR Upscaling plugin for Unity",
-  "source": "AMD GPUOpen",
-  "topic": "rendering",
-  "published": "2026-12-15T18:00:00.000Z",
-  "fetched": "2026-12-16T00:37:19.373192Z",
-  "snippet": "Bring ML-based AMD FSR™ Upscaling 4.1.2 to Unity® 2022 LTS projects using HDRP or URP with our open-source plugin. Get the source code, the integration steps and the hardware requirements in the AMD FSR Upscaling plugin for Unity guide.",
-  "ai": {
-   "summary": "AMD 发布面向 Unity 2022 LTS（HDRP/URP）的开源 FSR Upscaling 插件，将基于机器学习的 AMD FSR 4.1.2 超分辨率放大集成到 Unity 项目中。文章提供源码获取方式、集成步骤与硬件要求说明。该内容属于通用实时渲染后处理/超分技术，与 CAD 几何内核及 CAD 渲染核心主题关联较弱。",
-   "points": [
-    "开源插件支持 Unity 2022 LTS 的 HDRP 与 URP 管线",
-    "集成基于 ML 的 AMD FSR 4.1.2 超分辨率放大",
-    "给出源码、集成步骤与硬件要求",
-    "属于通用渲染后处理技术，非 CAD 专用渲染或几何内核内容"
-   ],
-   "tags": [
-    "渲染管线",
-    "性能优化",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
   }
  },
  {
@@ -2551,68 +2658,6 @@
   }
  },
  {
-  "id": "7d59a15cf0aa",
-  "url": "https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/",
-  "title": "Neural Radiance Caching in Evolve: benchmarking neural rendering with DirectX Linear Algebra",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• adds a Neural Radiance Caching benchmark to Evolve that uses DirectX Linear Algebra for hardware-accelerated inference\n• fuses inference into a single shader and compares Thread, ThreadGroup, and Wave scopes against a software VALU baseline\n• shows LinAlg inference is 4.1x to 9.6x faster than software on the GPUs tested\n• presents a large variation in vendor and driver state",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "Evolve 基准测试新增 Neural Radiance Caching (NRC) 项目，利用 DirectX 12 的 Linear Algebra (LinAlg) 在 Shader Model 6.10 下将神经网络推理融合进单个 shader，在 GPU 的 AI 矩阵单元上执行。NRC 用小型 MLP 在线缓存漫反射 GI 与反射的辐射度，每帧推理三次（漫反射 GI、反射、自传播）。测试显示 LinAlg 推理比软件 VALU 实现快 4.1x–9.6x（AMD Thread scope 仅 1.1x），并暴露了厂商与驱动状态差异。",
-   "points": [
-    "NRC 将辐射度缓存存入小型 MLP 权重，每帧在线训练，查询点位于路径第二顶点以降低误差可见性。",
-    "推理完全融合进单个 shader：位置编码、辅助输入编码、全部 MLP 层与输出处理一次完成，输入与中间结果不离开 shader。",
-    "基准只测推理（每帧三次，1440p 下两次半分辨率），刻意排除训练以降低内存带宽噪声。",
-    "LinAlg 推理相对软件实现加速 4.1x–9.6x，但 AMD Thread scope 仅 1.1x，且厂商/驱动差异显著。"
-   ],
-   "tags": [
-    "神经渲染",
-    "D3D12",
-    "着色器",
-    "全局光照",
-    "性能优化"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "f00e7b6bf795",
-  "url": "https://slava.graphics/atlasfield/",
-  "title": "AtlasField - Learning Textured 3D Assets as Continuous Atlases",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• represents geometry, appearance, and chart support as continuous fields over a UV atlas, using a boundary transition map to join cuts while keeping nearby surfaces from fusing\n• proposes surface-structure metrics, such as false-connection and false-disconnection rates\n• presents reconstruction with assets using AtlasField-VAE that preserve connectivity better than 3D-space or raster-atlas methods",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "AtlasField 提出一种将带纹理 3D 资产表示为 UV 图集上连续场的方法，用边界过渡映射连接图集切口，从而避免 3D 空间中邻近表面错误融合。作者指出 Chamfer 距离无法区分表面被错误连接或分裂，因此提出 false-connection 与 false-disconnection 等表面结构指标。其 AtlasField-VAE 在重建中错误连接的点对不足 1%，而 3D 空间模型超过 80%。基于该表示的生成器可从单张图像直接输出带原生 UV 图集、部件可分离的纹理网格，无需 UV 展开。",
-   "points": [
-    "将几何、外观与 chart 支持表示为 UV 图集上的连续场，并用边界过渡映射缝合切口。",
-    "提出 false-connection / false-disconnection 等表面结构指标，弥补 Chamfer 距离无法评估拓扑连接正确性的缺陷。",
-    "AtlasField-VAE 将纹理网格压缩为 4096 维潜向量，解码器可在任意图集点查询场值，并配合度量引导网格化。",
-    "图像条件生成直接产出带原生 UV 图集的可分离部件网格，支持在图集中绘制与拆分部件而无需重新展开。"
-   ],
-   "tags": [
-    "网格处理",
-    "神经渲染",
-    "LOD"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
   "id": "611f964f27ff",
   "url": "https://firstfinal.studio/media/demos/crosslight-hull/index.html",
   "title": "Crosslight Hull: Directional Shadows on Camera Frustum Planes",
@@ -2641,67 +2686,6 @@
    ],
    "relevance": 3,
    "level": "专业"
-  }
- },
- {
-  "id": "6dd80537521d",
-  "url": "https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/tsnc.html",
-  "title": "Intel Texture Set Neural Compression",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• compresses entire PBR texture sets into a latent representation plus a small MLP instead of compressing each map independently\n• achieves up to 18x smaller memory footprint than uncompressed textures on a fallback FMA path and with hardware acceleration via D3D12 Linear Algebra\n• ships as an open-source SDK with C/C++ and HLSL APIs, command-line tools, and a GUI editor",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "Intel 发布 Texture Set Neural Compression（TSNC），将整套 PBR 贴图集（albedo、normal、roughness 等）联合压缩为一个潜在表示加一个小型 MLP，而不是逐张贴图独立压缩。在回退 FMA 路径上相比未压缩贴图最高可减少 18 倍内存占用，并支持通过 D3D12 Linear Algebra 进行硬件加速。该方案以开源 SDK 形式发布，提供 C/C++ 与 HLSL API、命令行工具和 GUI 编辑器。",
-   "points": [
-    "联合压缩整套 PBR 贴图集为潜在表示 + 小型 MLP，而非逐图独立压缩",
-    "回退 FMA 路径下最高 18x 内存压缩，并支持 D3D12 Linear Algebra 硬件加速",
-    "开源 SDK 提供 C/C++ 与 HLSL API、命令行工具及 GUI 编辑器",
-    "面向游戏开发中的贴图内存与带宽优化"
-   ],
-   "tags": [
-    "PBR",
-    "D3D12",
-    "性能优化",
-    "着色器"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "8a78f38c2755",
-  "url": "https://www.youtube.com/watch?v=Nid6JQrGEDE",
-  "title": "[video] Substrate Performance Indicators - Unreal Substrate - Episode 16",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• explains the built-in tools for measuring performance and memory costs of Substrate materials\n• covers the tags shown at the bottom of Substrate Slabs and the Substrate information tab in the material editor\n• shows the Substrate Debug View modes available in the viewport",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "这是一期 Unreal Engine Substrate 材质系统的视频教程，介绍如何用内置工具测量 Substrate 材质的性能与内存开销。内容涵盖 Substrate Slabs 底部的性能标签、材质编辑器中的 Substrate information 标签页，以及视口中的 Substrate Debug View 调试模式。整体偏向引擎材质系统的性能分析与调试工作流，与 CAD 几何内核及 GPU 驱动渲染管线关系较弱。",
-   "points": [
-    "介绍 Substrate Slabs 底部性能标签的读取方式",
-    "讲解材质编辑器中 Substrate information 标签页的性能与内存数据",
-    "演示视口中可用的 Substrate Debug View 调试模式",
-    "属于引擎材质性能分析工具的使用说明，非底层渲染算法"
-   ],
-   "tags": [
-    "性能优化",
-    "着色器",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "进阶"
   }
  },
  {
@@ -2857,6 +2841,129 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "8a78f38c2755",
+  "url": "https://www.youtube.com/watch?v=Nid6JQrGEDE",
+  "title": "[video] Substrate Performance Indicators - Unreal Substrate - Episode 16",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• explains the built-in tools for measuring performance and memory costs of Substrate materials\n• covers the tags shown at the bottom of Substrate Slabs and the Substrate information tab in the material editor\n• shows the Substrate Debug View modes available in the viewport",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "这是一期 Unreal Engine Substrate 材质系统的视频教程，介绍如何用内置工具测量 Substrate 材质的性能与内存开销。内容涵盖 Substrate Slabs 底部的性能标签、材质编辑器中的 Substrate information 标签页，以及视口中的 Substrate Debug View 调试模式。整体偏向引擎材质系统的性能分析与调试工作流，与 CAD 几何内核及 GPU 驱动渲染管线关系较弱。",
+   "points": [
+    "介绍 Substrate Slabs 底部性能标签的读取方式",
+    "讲解材质编辑器中 Substrate information 标签页的性能与内存数据",
+    "演示视口中可用的 Substrate Debug View 调试模式",
+    "属于引擎材质性能分析工具的使用说明，非底层渲染算法"
+   ],
+   "tags": [
+    "性能优化",
+    "着色器",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "6dd80537521d",
+  "url": "https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/tsnc.html",
+  "title": "Intel Texture Set Neural Compression",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• compresses entire PBR texture sets into a latent representation plus a small MLP instead of compressing each map independently\n• achieves up to 18x smaller memory footprint than uncompressed textures on a fallback FMA path and with hardware acceleration via D3D12 Linear Algebra\n• ships as an open-source SDK with C/C++ and HLSL APIs, command-line tools, and a GUI editor",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "Intel 发布 Texture Set Neural Compression（TSNC），将整套 PBR 贴图集（albedo、normal、roughness 等）联合压缩为一个潜在表示加一个小型 MLP，而不是逐张贴图独立压缩。在回退 FMA 路径上相比未压缩贴图最高可减少 18 倍内存占用，并支持通过 D3D12 Linear Algebra 进行硬件加速。该方案以开源 SDK 形式发布，提供 C/C++ 与 HLSL API、命令行工具和 GUI 编辑器。",
+   "points": [
+    "联合压缩整套 PBR 贴图集为潜在表示 + 小型 MLP，而非逐图独立压缩",
+    "回退 FMA 路径下最高 18x 内存压缩，并支持 D3D12 Linear Algebra 硬件加速",
+    "开源 SDK 提供 C/C++ 与 HLSL API、命令行工具及 GUI 编辑器",
+    "面向游戏开发中的贴图内存与带宽优化"
+   ],
+   "tags": [
+    "PBR",
+    "D3D12",
+    "性能优化",
+    "着色器"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "7d59a15cf0aa",
+  "url": "https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/",
+  "title": "Neural Radiance Caching in Evolve: benchmarking neural rendering with DirectX Linear Algebra",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• adds a Neural Radiance Caching benchmark to Evolve that uses DirectX Linear Algebra for hardware-accelerated inference\n• fuses inference into a single shader and compares Thread, ThreadGroup, and Wave scopes against a software VALU baseline\n• shows LinAlg inference is 4.1x to 9.6x faster than software on the GPUs tested\n• presents a large variation in vendor and driver state",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "Evolve 基准测试新增 Neural Radiance Caching (NRC) 项目，利用 DirectX 12 的 Linear Algebra (LinAlg) 在 Shader Model 6.10 下将神经网络推理融合进单个 shader，在 GPU 的 AI 矩阵单元上执行。NRC 用小型 MLP 在线缓存漫反射 GI 与反射的辐射度，每帧推理三次（漫反射 GI、反射、自传播）。测试显示 LinAlg 推理比软件 VALU 实现快 4.1x–9.6x（AMD Thread scope 仅 1.1x），并暴露了厂商与驱动状态差异。",
+   "points": [
+    "NRC 将辐射度缓存存入小型 MLP 权重，每帧在线训练，查询点位于路径第二顶点以降低误差可见性。",
+    "推理完全融合进单个 shader：位置编码、辅助输入编码、全部 MLP 层与输出处理一次完成，输入与中间结果不离开 shader。",
+    "基准只测推理（每帧三次，1440p 下两次半分辨率），刻意排除训练以降低内存带宽噪声。",
+    "LinAlg 推理相对软件实现加速 4.1x–9.6x，但 AMD Thread scope 仅 1.1x，且厂商/驱动差异显著。"
+   ],
+   "tags": [
+    "神经渲染",
+    "D3D12",
+    "着色器",
+    "全局光照",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f00e7b6bf795",
+  "url": "https://slava.graphics/atlasfield/",
+  "title": "AtlasField - Learning Textured 3D Assets as Continuous Atlases",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• represents geometry, appearance, and chart support as continuous fields over a UV atlas, using a boundary transition map to join cuts while keeping nearby surfaces from fusing\n• proposes surface-structure metrics, such as false-connection and false-disconnection rates\n• presents reconstruction with assets using AtlasField-VAE that preserve connectivity better than 3D-space or raster-atlas methods",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "AtlasField 提出一种将带纹理 3D 资产表示为 UV 图集上连续场的方法，用边界过渡映射连接图集切口，从而避免 3D 空间中邻近表面错误融合。作者指出 Chamfer 距离无法区分表面被错误连接或分裂，因此提出 false-connection 与 false-disconnection 等表面结构指标。其 AtlasField-VAE 在重建中错误连接的点对不足 1%，而 3D 空间模型超过 80%。基于该表示的生成器可从单张图像直接输出带原生 UV 图集、部件可分离的纹理网格，无需 UV 展开。",
+   "points": [
+    "将几何、外观与 chart 支持表示为 UV 图集上的连续场，并用边界过渡映射缝合切口。",
+    "提出 false-connection / false-disconnection 等表面结构指标，弥补 Chamfer 距离无法评估拓扑连接正确性的缺陷。",
+    "AtlasField-VAE 将纹理网格压缩为 4096 维潜向量，解码器可在任意图集点查询场值，并配合度量引导网格化。",
+    "图像条件生成直接产出带原生 UV 图集的可分离部件网格，支持在图集中绘制与拆分部件而无需重新展开。"
+   ],
+   "tags": [
+    "网格处理",
+    "神经渲染",
+    "LOD"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -6058,37 +6165,6 @@
   }
  },
  {
-  "id": "91f20ee76823",
-  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
-  "title": "Wait, we have templates in GPU shaders?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
-   "points": [
-    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
-    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
-    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
-    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
-   ],
-   "tags": [
-    "着色器",
-    "Vulkan",
-    "性能优化",
-    "GPU驱动渲染"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "15f9416b42f3",
   "url": "https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/",
   "title": "DirectStorage 1.4 and the Game Asset Conditioning Library 1.2 are now available",
@@ -6357,6 +6433,37 @@
     "Vulkan",
     "D3D12",
     "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "91f20ee76823",
+  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
+  "title": "Wait, we have templates in GPU shaders?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
+   "points": [
+    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
+    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
+    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
+    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
+   ],
+   "tags": [
+    "着色器",
+    "Vulkan",
+    "性能优化",
+    "GPU驱动渲染"
    ],
    "relevance": 3,
    "level": "进阶"
@@ -6703,6 +6810,109 @@
   }
  },
  {
+  "id": "232aec149834",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
+  "title": "wgpu-info-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
+   "points": [
+    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
+    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
+    "未涉及几何内核或 CAD 渲染相关内容"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "22f779b559a1",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
+  "title": "wgpu-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
+   "points": [
+    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
+    "无法确认 v31.0.1 的具体修复项或新特性",
+    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
+   ],
+   "tags": [
+    "WebGPU",
+    "Vulkan",
+    "D3D12",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "f1eb7f5846cc",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
+  "title": "wgpu-core-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
+   "points": [
+    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
+    "页面未渲染出实际变更条目，无法获知具体修复内容",
+    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "72cd8f515a37",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
+  "title": "wgpu-hal-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
+   "points": [
+    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
+    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
+    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "d3099e0ff8bf",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
   "title": "wgpu-types-v31.0.1",
@@ -6725,6 +6935,33 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "f48b93c1d4a9",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-sync-v31.0.1",
+  "title": "wgpu-sync-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 的 wgpu-sync-v31.0.1 版本发布页面，但页面正文未能加载出实际的发布说明内容，只显示版本号与 GitHub 的加载错误提示。因此无法得知该版本具体修复或新增了什么功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，与图形渲染管线开发相关。",
+   "points": [
+    "发布页仅显示版本号 v31.0.1，变更日志内容加载失败",
+    "wgpu 是 Rust 的跨平台 GPU 图形抽象库，覆盖 Vulkan/D3D12/WebGPU 等后端",
+    "无具体功能、修复或性能改动信息可供分析"
+   ],
+   "tags": [
+    "WebGPU",
+    "Vulkan",
+    "D3D12",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
   }
  },
  {
@@ -6831,136 +7068,6 @@
    ],
    "relevance": 2,
    "level": "进阶"
-  }
- },
- {
-  "id": "22f779b559a1",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
-  "title": "wgpu-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
-   "points": [
-    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
-    "无法确认 v31.0.1 的具体修复项或新特性",
-    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
-   ],
-   "tags": [
-    "WebGPU",
-    "Vulkan",
-    "D3D12",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
-  "id": "f1eb7f5846cc",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
-  "title": "wgpu-core-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
-   "points": [
-    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
-    "页面未渲染出实际变更条目，无法获知具体修复内容",
-    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "72cd8f515a37",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
-  "title": "wgpu-hal-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
-   "points": [
-    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
-    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
-    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "232aec149834",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-info-v31.0.1",
-  "title": "wgpu-info-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-info 工具的 v31.0.1 补丁版本发布页面，正文内容基本是 GitHub 页面加载失败产生的占位文本，没有给出任何具体的功能变更、修复或技术说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层（支持 Vulkan/D3D12/Metal/WebGPU），但该发布说明本身不包含可供学习的图形学内容。",
-   "points": [
-    "wgpu-info 是 wgpu 的 GPU 适配器信息查询工具，本次为 v31.0.1 补丁发布",
-    "页面正文为 GitHub 加载错误占位文本，无实际变更日志",
-    "未涉及几何内核或 CAD 渲染相关内容"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 1,
-   "level": "入门"
-  }
- },
- {
-  "id": "f48b93c1d4a9",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-sync-v31.0.1",
-  "title": "wgpu-sync-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 的 wgpu-sync-v31.0.1 版本发布页面，但页面正文未能加载出实际的发布说明内容，只显示版本号与 GitHub 的加载错误提示。因此无法得知该版本具体修复或新增了什么功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal、WebGPU 等后端，与图形渲染管线开发相关。",
-   "points": [
-    "发布页仅显示版本号 v31.0.1，变更日志内容加载失败",
-    "wgpu 是 Rust 的跨平台 GPU 图形抽象库，覆盖 Vulkan/D3D12/WebGPU 等后端",
-    "无具体功能、修复或性能改动信息可供分析"
-   ],
-   "tags": [
-    "WebGPU",
-    "Vulkan",
-    "D3D12",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
   }
  },
  {
@@ -10383,6 +10490,125 @@
   }
  },
  {
+  "id": "8a083b5eab09",
+  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
+  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
+   "points": [
+    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
+    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
+    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
+    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "LOD",
+    "剔除",
+    "MeshShader",
+    "CAD渲染"
+   ],
+   "relevance": 4,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c73ca3ced6d9",
+  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
+  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
+   "points": [
+    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
+    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
+    "强调用实测数据验证每次优化，而非依赖计数器猜测",
+    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
+   ],
+   "tags": [
+    "性能优化",
+    "渲染管线",
+    "GPU驱动渲染"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "524ea888fb08",
+  "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
+  "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• presents the architecture of RAD Debugger’s compiler for interactive watch expressions\n• covers lightweight type keys, evaluation across process, thread, and stack-frame contexts, and iterative yield-and-resume compilation\n• explains a bring-your-own-semantics API that keeps identifier, call, and member-access behavior decoupled from the compiler",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "这是 RAD Debugger 评估编译器（evaluation compiler）的架构演讲，用于在调试会话中解析、编译并解释 watch 表达式。它采用轻量级 type key 做类型检查以应对快速变化的大型类型图，支持在单个表达式内跨调用栈帧、线程和进程等多种上下文求值。其核心是“Bring Your Own Semantics”API：编译器被迭代调用，标识符解析、函数调用、成员访问等语义完全由调用方提供，从而适配不同截止时间与异步模型（UI 线程与调试进程控制线程）。该设计使编译器与调试引擎、UI 层解耦，同时保持表达式语言高度可定制。",
+   "points": [
+    "用轻量级 type key 做类型检查，适应调试中快速变化的大型类型图。",
+    "支持在单个表达式内跨栈帧、线程、进程等多种上下文求值。",
+    "编译器迭代式 yield-and-resume 调用，语义（标识符、调用、成员访问）由调用方注入。",
+    "编译器与调试引擎及 UI 解耦，可按不同线程与异步模型定制编译行为。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "acfd6fe6daff",
+  "url": "https://costrice.github.io/remedi/",
+  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
+   "points": [
+    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
+    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
+    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
+    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
+   ],
+   "tags": [
+    "PBR",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "dde8cc6659da",
   "url": "https://github.com/anael-seghezzi/Maratis-Tiny-C-library/wiki/Roberts-quasirandom-sequences-in-fixed-point",
   "title": "Roberts quasirandom sequences in fixed point",
@@ -10409,6 +10635,36 @@
     "着色器"
    ],
    "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "e126d81ebc34",
+  "url": "https://gpfault.net/posts/roughness.html",
+  "title": "What is 'Roughness' Really?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
+   "points": [
+    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
+    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
+    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
+    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
+   ],
+   "tags": [
+    "PBR",
+    "着色器",
+    "渲染管线"
+   ],
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -10528,155 +10784,6 @@
     "GPU驱动渲染",
     "性能优化",
     "虚拟纹理"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "c73ca3ced6d9",
-  "url": "https://www.youtube.com/watch?v=WJU_wdsyr2w",
-  "title": "[video] Programming & Technology | Jan Mróz | 1 Hour GPU Optimization Course | Digital Dragons 2026",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents a practical workflow for GPU optimization based on the vertex and fragment shading pipeline\n• explains how to classify and address different hardware performance bottlenecks\n• applies the process to a game optimization case study\n• discusses how to measure each change instead of guessing from counters alone",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该视频给出了一套基于顶点/片元着色管线的实用 GPU 优化工作流：先对硬件性能瓶颈进行分类，再针对不同瓶颈采取相应措施，并以一个游戏优化案例演示完整流程。作者强调每次改动都要实测验证，而不是仅凭 GPU 计数器猜测。内容偏通用 GPU 性能优化方法论，与 CAD 渲染中的超大装配体、深度精度等具体问题没有直接关联。",
-   "points": [
-    "提出按顶点/片元管线阶段对 GPU 瓶颈分类并逐一处理的优化流程",
-    "以游戏案例演示从定位瓶颈到验证改动的完整闭环",
-    "强调用实测数据验证每次优化，而非依赖计数器猜测",
-    "属于通用 GPU 性能优化方法论，未涉及 CAD/B-Rep 渲染特有问题"
-   ],
-   "tags": [
-    "性能优化",
-    "渲染管线",
-    "GPU驱动渲染"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "524ea888fb08",
-  "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
-  "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents the architecture of RAD Debugger’s compiler for interactive watch expressions\n• covers lightweight type keys, evaluation across process, thread, and stack-frame contexts, and iterative yield-and-resume compilation\n• explains a bring-your-own-semantics API that keeps identifier, call, and member-access behavior decoupled from the compiler",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "这是 RAD Debugger 评估编译器（evaluation compiler）的架构演讲，用于在调试会话中解析、编译并解释 watch 表达式。它采用轻量级 type key 做类型检查以应对快速变化的大型类型图，支持在单个表达式内跨调用栈帧、线程和进程等多种上下文求值。其核心是“Bring Your Own Semantics”API：编译器被迭代调用，标识符解析、函数调用、成员访问等语义完全由调用方提供，从而适配不同截止时间与异步模型（UI 线程与调试进程控制线程）。该设计使编译器与调试引擎、UI 层解耦，同时保持表达式语言高度可定制。",
-   "points": [
-    "用轻量级 type key 做类型检查，适应调试中快速变化的大型类型图。",
-    "支持在单个表达式内跨栈帧、线程、进程等多种上下文求值。",
-    "编译器迭代式 yield-and-resume 调用，语义（标识符、调用、成员访问）由调用方注入。",
-    "编译器与调试引擎及 UI 解耦，可按不同线程与异步模型定制编译行为。"
-   ],
-   "tags": [
-    "性能优化"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
-  "id": "acfd6fe6daff",
-  "url": "https://costrice.github.io/remedi/",
-  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
-   "points": [
-    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
-    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
-    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
-    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
-   ],
-   "tags": [
-    "PBR",
-    "神经渲染"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "8a083b5eab09",
-  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
-  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
-   "points": [
-    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
-    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
-    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
-    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "LOD",
-    "剔除",
-    "MeshShader",
-    "CAD渲染"
-   ],
-   "relevance": 4,
-   "level": "进阶"
-  }
- },
- {
-  "id": "e126d81ebc34",
-  "url": "https://gpfault.net/posts/roughness.html",
-  "title": "What is 'Roughness' Really?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
-   "points": [
-    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
-    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
-    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
-    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
-   ],
-   "tags": [
-    "PBR",
-    "着色器",
-    "渲染管线"
    ],
    "relevance": 3,
    "level": "进阶"
