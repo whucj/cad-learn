@@ -396,29 +396,28 @@
   }
  },
  {
-  "id": "78a1dbd22c3f",
-  "url": "https://www.youtube.com/watch?v=T7vcden_eB8",
-  "title": "[video] Fastest Madden Ever! Practical Lessons from Shipping High Frame Rate Sports Rendering",
+  "id": "0d6063d22a81",
+  "url": "https://www.youtube.com/watch?v=pICak8ZcXZA",
+  "title": "[video] Render: code and test",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents the work behind Madden 27’s performance modes\n• explains practical gains from resolution and shadow scaling, corrected asset settings, CPU job orchestration, PSSR 2 upscaling, and VRR\n• emphasizes the importance of keeping track of frame-time tails and not only averages",
+  "snippet": "• presents a testing workflow for rendering World of Warships Legends across many platforms and presets\n• explains how focused unit and screenshot tests avoid launching the full game\n• discusses techniques and pitfalls to help create deterministic captures",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "这是一场关于 Madden 27 高帧率模式实现的技术演讲，介绍在主机上达到高帧率渲染的工程实践。核心手段包括分辨率与阴影缩放、修正资产设置、CPU 任务编排、PSSR 2 超分辨率与 VRR 支持。演讲强调性能评估应关注帧时间尾部（frame-time tails）而非仅看平均值，对实时渲染性能优化有参考价值，但与 CAD 几何内核及 CAD 渲染主题关联较弱。",
+   "summary": "该视频介绍《World of Warships Legends》渲染管线的测试工作流：通过聚焦的单元测试与截图测试，在不启动完整游戏的情况下验证多平台、多画质预设下的渲染结果，并讨论了实现确定性截图捕获的技术与常见陷阱。内容偏向工程实践与测试流程，而非几何内核或 GPU 渲染算法本身。",
    "points": [
-    "通过分辨率与阴影缩放、修正资产设置获得实际性能收益",
-    "CPU 任务编排与 PSSR 2 超分、VRR 共同支撑高帧率模式",
-    "强调监控帧时间尾部而非仅平均帧率来评估性能"
+    "用单元测试与截图测试替代启动完整游戏，覆盖多平台与多预设的渲染验证",
+    "强调确定性截图捕获，讨论影响结果一致性的技术与陷阱",
+    "属于渲染工程测试流程，未涉及 B-Rep、网格处理或 GPU 剔除等核心算法"
    ],
    "tags": [
-    "性能优化",
     "渲染管线",
-    "抗锯齿"
+    "性能优化"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -456,28 +455,29 @@
   }
  },
  {
-  "id": "0d6063d22a81",
-  "url": "https://www.youtube.com/watch?v=pICak8ZcXZA",
-  "title": "[video] Render: code and test",
+  "id": "78a1dbd22c3f",
+  "url": "https://www.youtube.com/watch?v=T7vcden_eB8",
+  "title": "[video] Fastest Madden Ever! Practical Lessons from Shipping High Frame Rate Sports Rendering",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents a testing workflow for rendering World of Warships Legends across many platforms and presets\n• explains how focused unit and screenshot tests avoid launching the full game\n• discusses techniques and pitfalls to help create deterministic captures",
+  "snippet": "• presents the work behind Madden 27’s performance modes\n• explains practical gains from resolution and shadow scaling, corrected asset settings, CPU job orchestration, PSSR 2 upscaling, and VRR\n• emphasizes the importance of keeping track of frame-time tails and not only averages",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "该视频介绍《World of Warships Legends》渲染管线的测试工作流：通过聚焦的单元测试与截图测试，在不启动完整游戏的情况下验证多平台、多画质预设下的渲染结果，并讨论了实现确定性截图捕获的技术与常见陷阱。内容偏向工程实践与测试流程，而非几何内核或 GPU 渲染算法本身。",
+   "summary": "这是一场关于 Madden 27 高帧率模式实现的技术演讲，介绍在主机上达到高帧率渲染的工程实践。核心手段包括分辨率与阴影缩放、修正资产设置、CPU 任务编排、PSSR 2 超分辨率与 VRR 支持。演讲强调性能评估应关注帧时间尾部（frame-time tails）而非仅看平均值，对实时渲染性能优化有参考价值，但与 CAD 几何内核及 CAD 渲染主题关联较弱。",
    "points": [
-    "用单元测试与截图测试替代启动完整游戏，覆盖多平台与多预设的渲染验证",
-    "强调确定性截图捕获，讨论影响结果一致性的技术与陷阱",
-    "属于渲染工程测试流程，未涉及 B-Rep、网格处理或 GPU 剔除等核心算法"
+    "通过分辨率与阴影缩放、修正资产设置获得实际性能收益",
+    "CPU 任务编排与 PSSR 2 超分、VRR 共同支撑高帧率模式",
+    "强调监控帧时间尾部而非仅平均帧率来评估性能"
    ],
    "tags": [
+    "性能优化",
     "渲染管线",
-    "性能优化"
+    "抗锯齿"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -4038,34 +4038,34 @@
   }
  },
  {
-  "id": "6dd80537521d",
-  "url": "https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/tsnc.html",
-  "title": "Intel Texture Set Neural Compression",
+  "id": "611f964f27ff",
+  "url": "https://firstfinal.studio/media/demos/crosslight-hull/index.html",
+  "title": "Crosslight Hull: Directional Shadows on Camera Frustum Planes",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-13T04:00:00.000Z",
   "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• compresses entire PBR texture sets into a latent representation plus a small MLP instead of compressing each map independently\n• achieves up to 18x smaller memory footprint than uncompressed textures on a fallback FMA path and with hardware acceleration via D3D12 Linear Algebra\n• ships as an open-source SDK with C/C++ and HLSL APIs, command-line tools, and a GUI editor",
+  "snippet": "• projects directional shadows onto the camera frustum boundary instead of fixed orthographic cascades\n• computes a closed-form adaptive warp and exact receiver-plane depth slope to avoid acne and Peter-Panning\n• adds a single diagonal supporting plane for diagonal sun angles\n• for stable VR shadows, introduces a shared stereo hull with hysteresis caching",
   "via": {
    "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
   },
   "ai": {
-   "summary": "Intel 发布 Texture Set Neural Compression（TSNC），将整套 PBR 贴图集（albedo、normal、roughness 等）联合压缩为一个潜在表示加一个小型 MLP，而不是逐张贴图独立压缩。在回退 FMA 路径上相比未压缩贴图最高可减少 18 倍内存占用，并支持通过 D3D12 Linear Algebra 进行硬件加速。该方案以开源 SDK 形式发布，提供 C/C++ 与 HLSL API、命令行工具和 GUI 编辑器。",
+   "summary": "该文章提出 Crosslight Hull 方法，将方向光阴影投射到相机视锥体边界而非固定的正交级联上，通过闭式自适应 warp 与精确的接收面深度斜率来避免 shadow acne 和 Peter-Panning。针对斜向太阳角度，引入单个光对齐的对角支撑平面，把原本跨越 2–3 个视锥面的阴影 pass 合并为一次无缝 pass，实现 100% 矩形填充且无需修改 shader。在接近 dueling frusta 的陡峭三维体对角方向，自动回退到多面 hull，其 texel 密度比单平面高 7.5×–8.8×。该方法还支持共享立体 hull 与 hysteresis 缓存，用于稳定 VR 阴影。",
    "points": [
-    "联合压缩整套 PBR 贴图集为潜在表示 + 小型 MLP，而非逐图独立压缩",
-    "回退 FMA 路径下最高 18x 内存压缩，并支持 D3D12 Linear Algebra 硬件加速",
-    "开源 SDK 提供 C/C++ 与 HLSL API、命令行工具及 GUI 编辑器",
-    "面向游戏开发中的贴图内存与带宽优化"
+    "将阴影投射到相机视锥边界，用闭式自适应 warp 和精确深度斜率消除 acne 与 Peter-Panning。",
+    "对角太阳角度下用单个对角支撑平面合并 2–3 个阴影 pass，实现 100% 矩形填充且零 shader 改动。",
+    "接近 dueling frusta 时自动回退到多面 hull，texel 密度提升 7.5×–8.8×。",
+    "引入共享立体 hull 与 hysteresis 缓存，提升 VR 阴影稳定性。"
    ],
    "tags": [
-    "PBR",
-    "D3D12",
-    "性能优化",
-    "着色器"
+    "阴影",
+    "CAD渲染",
+    "渲染管线",
+    "性能优化"
    ],
    "relevance": 3,
-   "level": "进阶"
+   "level": "专业"
   }
  },
  {
@@ -4284,34 +4284,34 @@
   }
  },
  {
-  "id": "611f964f27ff",
-  "url": "https://firstfinal.studio/media/demos/crosslight-hull/index.html",
-  "title": "Crosslight Hull: Directional Shadows on Camera Frustum Planes",
+  "id": "6dd80537521d",
+  "url": "https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/tsnc.html",
+  "title": "Intel Texture Set Neural Compression",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-13T04:00:00.000Z",
   "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• projects directional shadows onto the camera frustum boundary instead of fixed orthographic cascades\n• computes a closed-form adaptive warp and exact receiver-plane depth slope to avoid acne and Peter-Panning\n• adds a single diagonal supporting plane for diagonal sun angles\n• for stable VR shadows, introduces a shared stereo hull with hysteresis caching",
+  "snippet": "• compresses entire PBR texture sets into a latent representation plus a small MLP instead of compressing each map independently\n• achieves up to 18x smaller memory footprint than uncompressed textures on a fallback FMA path and with hardware acceleration via D3D12 Linear Algebra\n• ships as an open-source SDK with C/C++ and HLSL APIs, command-line tools, and a GUI editor",
   "via": {
    "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
   },
   "ai": {
-   "summary": "该文章提出 Crosslight Hull 方法，将方向光阴影投射到相机视锥体边界而非固定的正交级联上，通过闭式自适应 warp 与精确的接收面深度斜率来避免 shadow acne 和 Peter-Panning。针对斜向太阳角度，引入单个光对齐的对角支撑平面，把原本跨越 2–3 个视锥面的阴影 pass 合并为一次无缝 pass，实现 100% 矩形填充且无需修改 shader。在接近 dueling frusta 的陡峭三维体对角方向，自动回退到多面 hull，其 texel 密度比单平面高 7.5×–8.8×。该方法还支持共享立体 hull 与 hysteresis 缓存，用于稳定 VR 阴影。",
+   "summary": "Intel 发布 Texture Set Neural Compression（TSNC），将整套 PBR 贴图集（albedo、normal、roughness 等）联合压缩为一个潜在表示加一个小型 MLP，而不是逐张贴图独立压缩。在回退 FMA 路径上相比未压缩贴图最高可减少 18 倍内存占用，并支持通过 D3D12 Linear Algebra 进行硬件加速。该方案以开源 SDK 形式发布，提供 C/C++ 与 HLSL API、命令行工具和 GUI 编辑器。",
    "points": [
-    "将阴影投射到相机视锥边界，用闭式自适应 warp 和精确深度斜率消除 acne 与 Peter-Panning。",
-    "对角太阳角度下用单个对角支撑平面合并 2–3 个阴影 pass，实现 100% 矩形填充且零 shader 改动。",
-    "接近 dueling frusta 时自动回退到多面 hull，texel 密度提升 7.5×–8.8×。",
-    "引入共享立体 hull 与 hysteresis 缓存，提升 VR 阴影稳定性。"
+    "联合压缩整套 PBR 贴图集为潜在表示 + 小型 MLP，而非逐图独立压缩",
+    "回退 FMA 路径下最高 18x 内存压缩，并支持 D3D12 Linear Algebra 硬件加速",
+    "开源 SDK 提供 C/C++ 与 HLSL API、命令行工具及 GUI 编辑器",
+    "面向游戏开发中的贴图内存与带宽优化"
    ],
    "tags": [
-    "阴影",
-    "CAD渲染",
-    "渲染管线",
-    "性能优化"
+    "PBR",
+    "D3D12",
+    "性能优化",
+    "着色器"
    ],
    "relevance": 3,
-   "level": "专业"
+   "level": "进阶"
   }
  },
  {
