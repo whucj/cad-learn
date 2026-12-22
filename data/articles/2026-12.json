@@ -3576,37 +3576,6 @@
   }
  },
  {
-  "id": "611f964f27ff",
-  "url": "https://firstfinal.studio/media/demos/crosslight-hull/index.html",
-  "title": "Crosslight Hull: Directional Shadows on Camera Frustum Planes",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• projects directional shadows onto the camera frustum boundary instead of fixed orthographic cascades\n• computes a closed-form adaptive warp and exact receiver-plane depth slope to avoid acne and Peter-Panning\n• adds a single diagonal supporting plane for diagonal sun angles\n• for stable VR shadows, introduces a shared stereo hull with hysteresis caching",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "该文章提出 Crosslight Hull 方法，将方向光阴影投射到相机视锥体边界而非固定的正交级联上，通过闭式自适应 warp 与精确的接收面深度斜率来避免 shadow acne 和 Peter-Panning。针对斜向太阳角度，引入单个光对齐的对角支撑平面，把原本跨越 2–3 个视锥面的阴影 pass 合并为一次无缝 pass，实现 100% 矩形填充且无需修改 shader。在接近 dueling frusta 的陡峭三维体对角方向，自动回退到多面 hull，其 texel 密度比单平面高 7.5×–8.8×。该方法还支持共享立体 hull 与 hysteresis 缓存，用于稳定 VR 阴影。",
-   "points": [
-    "将阴影投射到相机视锥边界，用闭式自适应 warp 和精确深度斜率消除 acne 与 Peter-Panning。",
-    "对角太阳角度下用单个对角支撑平面合并 2–3 个阴影 pass，实现 100% 矩形填充且零 shader 改动。",
-    "接近 dueling frusta 时自动回退到多面 hull，texel 密度提升 7.5×–8.8×。",
-    "引入共享立体 hull 与 hysteresis 缓存，提升 VR 阴影稳定性。"
-   ],
-   "tags": [
-    "阴影",
-    "CAD渲染",
-    "渲染管线",
-    "性能优化"
-   ],
-   "relevance": 3,
-   "level": "专业"
-  }
- },
- {
   "id": "28a99cd54a2f",
   "url": "https://wcandillon.dev/articles/webgpu-for-two-computers",
   "title": "WebGPU for Two Computers",
@@ -3635,6 +3604,37 @@
    ],
    "relevance": 3,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "611f964f27ff",
+  "url": "https://firstfinal.studio/media/demos/crosslight-hull/index.html",
+  "title": "Crosslight Hull: Directional Shadows on Camera Frustum Planes",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• projects directional shadows onto the camera frustum boundary instead of fixed orthographic cascades\n• computes a closed-form adaptive warp and exact receiver-plane depth slope to avoid acne and Peter-Panning\n• adds a single diagonal supporting plane for diagonal sun angles\n• for stable VR shadows, introduces a shared stereo hull with hysteresis caching",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "该文章提出 Crosslight Hull 方法，将方向光阴影投射到相机视锥体边界而非固定的正交级联上，通过闭式自适应 warp 与精确的接收面深度斜率来避免 shadow acne 和 Peter-Panning。针对斜向太阳角度，引入单个光对齐的对角支撑平面，把原本跨越 2–3 个视锥面的阴影 pass 合并为一次无缝 pass，实现 100% 矩形填充且无需修改 shader。在接近 dueling frusta 的陡峭三维体对角方向，自动回退到多面 hull，其 texel 密度比单平面高 7.5×–8.8×。该方法还支持共享立体 hull 与 hysteresis 缓存，用于稳定 VR 阴影。",
+   "points": [
+    "将阴影投射到相机视锥边界，用闭式自适应 warp 和精确深度斜率消除 acne 与 Peter-Panning。",
+    "对角太阳角度下用单个对角支撑平面合并 2–3 个阴影 pass，实现 100% 矩形填充且零 shader 改动。",
+    "接近 dueling frusta 时自动回退到多面 hull，texel 密度提升 7.5×–8.8×。",
+    "引入共享立体 hull 与 hysteresis 缓存，提升 VR 阴影稳定性。"
+   ],
+   "tags": [
+    "阴影",
+    "CAD渲染",
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "专业"
   }
  },
  {
@@ -7583,9 +7583,9 @@
   }
  },
  {
-  "id": "22f779b559a1",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
-  "title": "wgpu-v31.0.1",
+  "id": "bd5341eb6289",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
+  "title": "wgpu-naga-bridge-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -7593,20 +7593,20 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
+   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
    "points": [
-    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
-    "无法确认 v31.0.1 的具体修复项或新特性",
-    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
+    "发布页面未包含任何可读的变更日志或修复说明",
+    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
+    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
+    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
    ],
    "tags": [
     "WebGPU",
-    "Vulkan",
-    "D3D12",
+    "着色器",
     "版本发布"
    ],
    "relevance": 2,
-   "level": "入门"
+   "level": "进阶"
   }
  },
  {
@@ -7715,9 +7715,9 @@
   }
  },
  {
-  "id": "bd5341eb6289",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
-  "title": "wgpu-naga-bridge-v31.0.1",
+  "id": "22f779b559a1",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
+  "title": "wgpu-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -7725,20 +7725,20 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
+   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
    "points": [
-    "发布页面未包含任何可读的变更日志或修复说明",
-    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
-    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
-    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
+    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
+    "无法确认 v31.0.1 的具体修复项或新特性",
+    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
    ],
    "tags": [
     "WebGPU",
-    "着色器",
+    "Vulkan",
+    "D3D12",
     "版本发布"
    ],
    "relevance": 2,
-   "level": "进阶"
+   "level": "入门"
   }
  },
  {
