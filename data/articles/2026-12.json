@@ -966,34 +966,32 @@
   }
  },
  {
-  "id": "728bc3adf455",
-  "url": "https://www.collabora.com/news-and-blog/blog/2026/12/16/is-it-time-to-build-a-new-vulkan-runtime/",
-  "title": "Is it time to build a new Vulkan runtime?",
+  "id": "367b09103ccf",
+  "url": "https://www.linkedin.com/pulse/wave-optics-glints-brdf-from-research-production-maximilian-tarpini-z6sme/",
+  "title": "Wave-Optics Glints BRDF: from Research to Production",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• explains that Mesa’s shared runtime is split across optional helpers, inherited objects, and driver entry points\n• proposes a clean runtime layer where every Vulkan object and entrypoint can apply shared behavior before passing work to a driver\n• discusses how the design could simplify features such as legacy compatibility and image emulation",
+  "snippet": "• presents an implementation of wave-optics glints that keeps the colored sparkle missing from conventional microfacet BRDFs\n• explains techniques to reduce the evaluation cost for sampling\n• covers defensive sampling and horizon compensation that keep sample weights bounded while preserving energy at grazing angles",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "文章回顾了 Mesa 自 2015 年起构建 Vulkan 驱动的历史，指出随着 Vulkan API 演进，原先“Vulkan 贴近硬件、无需抽象”的假设已不成立。当前 Mesa 的 Vulkan runtime 存在分层违规问题：WSI 与旧版入口点实现位于驱动之外，而基础结构体、图形状态辅助函数和动态状态跟踪则嵌入驱动内部，形成多种不一致的抽象方式。作者提议构建一个类似 Gallium 的、面向 Vulkan 的干净 runtime 层，使每个 Vulkan 对象和入口点都能在转发给驱动前统一应用共享行为，从而简化旧版兼容与图像模拟等功能。",
+   "summary": "文章介绍了基于波动光学的 glints BRDF 从研究到生产的实现，用于补足传统 microfacet BRDF 缺失的彩色闪烁效果。作者说明了降低采样评估开销的技术，包括防御性采样（defensive sampling）与地平线补偿（horizon compensation），使采样权重保持有界，同时在掠射角下保持能量守恒。",
    "points": [
-    "Mesa 现有 Vulkan runtime 由可选辅助函数、继承式基础结构体和驱动入口点混合构成，分层违规日益限制扩展。",
-    "提议的新 runtime 层让所有 Vulkan 对象与入口点先经过共享行为处理，再交由驱动执行。",
-    "该设计可简化旧版 API 兼容、图像模拟等跨驱动共享功能的实现。",
-    "讨论源于 XDC 2026 的演讲，目前处于设计讨论阶段，尚无具体实现。"
+    "提出波动光学 glints BRDF 的生产级实现，恢复传统 microfacet 模型缺失的彩色闪烁。",
+    "通过防御性采样降低评估开销并保持采样权重有界。",
+    "引入地平线补偿，在掠射角下维持能量守恒。"
    ],
    "tags": [
-    "Vulkan",
-    "GPU驱动渲染",
-    "渲染管线",
+    "PBR",
+    "着色器",
     "性能优化"
    ],
-   "relevance": 3,
-   "level": "进阶"
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -1090,32 +1088,34 @@
   }
  },
  {
-  "id": "367b09103ccf",
-  "url": "https://www.linkedin.com/pulse/wave-optics-glints-brdf-from-research-production-maximilian-tarpini-z6sme/",
-  "title": "Wave-Optics Glints BRDF: from Research to Production",
+  "id": "728bc3adf455",
+  "url": "https://www.collabora.com/news-and-blog/blog/2026/12/16/is-it-time-to-build-a-new-vulkan-runtime/",
+  "title": "Is it time to build a new Vulkan runtime?",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents an implementation of wave-optics glints that keeps the colored sparkle missing from conventional microfacet BRDFs\n• explains techniques to reduce the evaluation cost for sampling\n• covers defensive sampling and horizon compensation that keep sample weights bounded while preserving energy at grazing angles",
+  "snippet": "• explains that Mesa’s shared runtime is split across optional helpers, inherited objects, and driver entry points\n• proposes a clean runtime layer where every Vulkan object and entrypoint can apply shared behavior before passing work to a driver\n• discusses how the design could simplify features such as legacy compatibility and image emulation",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "文章介绍了基于波动光学的 glints BRDF 从研究到生产的实现，用于补足传统 microfacet BRDF 缺失的彩色闪烁效果。作者说明了降低采样评估开销的技术，包括防御性采样（defensive sampling）与地平线补偿（horizon compensation），使采样权重保持有界，同时在掠射角下保持能量守恒。",
+   "summary": "文章回顾了 Mesa 自 2015 年起构建 Vulkan 驱动的历史，指出随着 Vulkan API 演进，原先“Vulkan 贴近硬件、无需抽象”的假设已不成立。当前 Mesa 的 Vulkan runtime 存在分层违规问题：WSI 与旧版入口点实现位于驱动之外，而基础结构体、图形状态辅助函数和动态状态跟踪则嵌入驱动内部，形成多种不一致的抽象方式。作者提议构建一个类似 Gallium 的、面向 Vulkan 的干净 runtime 层，使每个 Vulkan 对象和入口点都能在转发给驱动前统一应用共享行为，从而简化旧版兼容与图像模拟等功能。",
    "points": [
-    "提出波动光学 glints BRDF 的生产级实现，恢复传统 microfacet 模型缺失的彩色闪烁。",
-    "通过防御性采样降低评估开销并保持采样权重有界。",
-    "引入地平线补偿，在掠射角下维持能量守恒。"
+    "Mesa 现有 Vulkan runtime 由可选辅助函数、继承式基础结构体和驱动入口点混合构成，分层违规日益限制扩展。",
+    "提议的新 runtime 层让所有 Vulkan 对象与入口点先经过共享行为处理，再交由驱动执行。",
+    "该设计可简化旧版 API 兼容、图像模拟等跨驱动共享功能的实现。",
+    "讨论源于 XDC 2026 的演讲，目前处于设计讨论阶段，尚无具体实现。"
    ],
    "tags": [
-    "PBR",
-    "着色器",
+    "Vulkan",
+    "GPU驱动渲染",
+    "渲染管线",
     "性能优化"
    ],
-   "relevance": 2,
-   "level": "专业"
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -8790,33 +8790,6 @@
   }
  },
  {
-  "id": "22f779b559a1",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
-  "title": "wgpu-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
-   "points": [
-    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
-    "无法确认 v31.0.1 的具体修复项或新特性",
-    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
-   ],
-   "tags": [
-    "WebGPU",
-    "Vulkan",
-    "D3D12",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
   "id": "bd5341eb6289",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
   "title": "wgpu-naga-bridge-v31.0.1",
@@ -8841,6 +8814,33 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "22f779b559a1",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-v31.0.1",
+  "title": "wgpu-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 的 v31.0.1 补丁版本发布页面，但抓取到的正文只有 GitHub 的页面框架和加载错误提示，没有实际的发布说明内容，因此无法判断本次修复或新增了哪些功能。wgpu 是 Rust 生态的跨平台 GPU 抽象层，可映射到 Vulkan、D3D12、Metal 与 WebGPU 后端，与图形渲染管线开发相关。就本条信息而言，学习价值有限。",
+   "points": [
+    "发布页正文缺失，仅剩 GitHub 页面框架与加载错误提示",
+    "无法确认 v31.0.1 的具体修复项或新特性",
+    "wgpu 本身是 Rust 跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU 后端"
+   ],
+   "tags": [
+    "WebGPU",
+    "Vulkan",
+    "D3D12",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
   }
  },
  {
@@ -9289,32 +9289,6 @@
   }
  },
  {
-  "id": "911ede9dcad8",
-  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
-  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Connor Pedersen",
-  "published": "2026-12-04T16:00:00.000Z",
-  "fetched": "2026-12-04T21:07:27.087498Z",
-  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
-  "ai": {
-   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
-   "points": [
-    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
-    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
-    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
-    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "727a66b4c404",
   "url": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
   "title": "GenSS: Generative supersampling for real-time path tracing",
@@ -9338,6 +9312,32 @@
     "性能优化"
    ],
    "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "911ede9dcad8",
+  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Connor Pedersen",
+  "published": "2026-12-04T16:00:00.000Z",
+  "fetched": "2026-12-04T21:07:27.087498Z",
+  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+  "ai": {
+   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
+   "points": [
+    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
+    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
+    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
+    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 2,
    "level": "进阶"
   }
  },
