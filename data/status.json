@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T23:09:06.118069Z",
+ "generatedAt": "2026-12-25T03:17:03.675157Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,7 +16,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 2
   },
   {
    "name": "arXiv NURBS / B-Rep",
@@ -65,7 +65,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 6
   },
   {
    "name": "Graphics Programming Weekly",

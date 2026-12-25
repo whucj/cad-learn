@@ -23,6 +23,216 @@
   }
  },
  {
+  "id": "fb2d68c09c47",
+  "url": "https://arxiv.org/abs/2612.40742",
+  "title": "SpectraSim: Characterizing and Modeling Modern GPU Ray-Tracing Architectures",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Wenbin Liao",
+  "published": "2026-12-24T10:45:31.000Z",
+  "fetched": "2026-12-25T03:16:45.518567Z",
+  "snippet": "Modern GPUs split ray tracing between programmable shaders and fixed-function traversal hardware, where APIs leave hit-feedback timing and internal resource sharing unspecified. We present a model-guided reverse-engineering framework that uses competing timing models to design paired probes, and app…",
+  "ai": {
+   "summary": "本文针对现代 GPU 光线追踪中可编程着色器与固定功能遍历硬件之间的未公开行为，提出模型引导的逆向工程框架，并构建了 NVIDIA L40 的周期级微架构模拟器 SpectraSim。通过成对探针揭示了命中后分组候选交付、SM 间非对称干扰、TPC 共享 16 项节点/叶 L0 缓存与 Ring-NMRU 替换、7 位虚拟地址 XOR 双 L1 路由、依赖请求者的 opacity micromap 复用以及 SER 非线性开销等机制。SpectraSim 将原生 SM89 着色器重放与 GPU 构建 BVH 的执行驱动遍历闭环耦合，在 WKND 场景上对 4096 条光线中的 3883 条匹配精确硬件实例测试序列，并在 LumiBench 上实现 100% 逐光线命中/未命中一致性和 6.72% 的 warm dispatch-time MAPE，模拟速度提升 6–20 倍。",
+   "points": [
+    "提出模型引导的逆向工程框架，用竞争时序模型设计成对探针，揭示 L40 光线追踪硬件的缓存、路由与调度细节。",
+    "SpectraSim 将 SM89 着色器重放与执行驱动 BVH 遍历闭环耦合，命中结果可剪枝待处理工作。",
+    "在 WKND 场景上精确匹配 3883/4096 条光线的实例测试序列，优于 Vulkan-Sim 2.0 的 2096 条。",
+    "在 LumiBench 七场景上达到 100% 逐光线命中一致性和 6.72% warm dispatch-time MAPE，且模拟速度快 6–20 倍。"
+   ],
+   "tags": [
+    "光线追踪",
+    "GPU架构",
+    "性能优化",
+    "BVH",
+    "版本发布"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "289ce2834fc5",
+  "url": "https://arxiv.org/abs/2612.40661",
+  "title": "Complexity of Clearance-Constrained Geometric Matching",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Damir Hasić",
+  "published": "2026-12-24T09:28:51.000Z",
+  "fetched": "2026-12-25T03:16:34.513490Z",
+  "snippet": "Here we study the complexity of the problem of finding a clearance-constrained matching in geometric graphs. Clearance-constrained means that every two edges of the matching must be at a distance greater than a given constant. The motivation for this problem comes from various applications in air tr…",
+  "ai": {
+   "summary": "本文研究几何图中带间隙约束的匹配问题：匹配中任意两条边之间的距离必须大于给定常数，动机来自空管、无人机路径规划与机器人避碰。作者证明多种图类型下判定是否存在间隙约束完美匹配是 NP-complete，按匹配大小 k 参数化后得到 W[1]-complete 与 NP-complete 结果；对最大基数版本，在平面中给出拟多项式时间近似方案（QPTAS），并在每条边长度至多为间隙常数倍时，于常数维 R^d 中给出多项式时间近似方案（PTAS）。",
+   "points": [
+    "定义间隙约束匹配：匹配中任意两条边距离大于给定常数，用于避碰场景。",
+    "证明多种几何图上的间隙约束完美匹配判定为 NP-complete，参数化版本为 W[1]-complete。",
+    "最大基数版本在平面中可用 QPTAS 近似求解。",
+    "边长为间隙常数倍时，在常数维 R^d 中存在 PTAS。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "073293a1883d",
+  "url": "https://arxiv.org/abs/2612.40383",
+  "title": "PNEO: Pairwise Neural Energy Operators for Scalable Collision Dynamics of 3D Deformable Objects",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Yixiong Jing",
+  "published": "2026-12-24T05:57:22.000Z",
+  "fetched": "2026-12-25T03:16:45.518567Z",
+  "snippet": "Accurate prediction of 3D deformable-object collision dynamics is important for robotic interaction, world model, and a broad range of engineering simulation problems. Numerical methods are accurate but become increasingly inefficient as the number of interacting objects grows. Learning-based simula…",
+  "ai": {
+   "summary": "论文提出 PNEO（Pairwise Neural Energy Operator），从两物体碰撞中学习接触能量交换与耗散规律，再通过接触图求和组合到多物体场景，使学习到的交互律与场景物体数量无关。方法用标量势能与 Rayleigh 耗散项建模每对接触物体，并在接触图上累加恢复多体动力学。实验表明，仅在双物体碰撞上训练的单个 PNEO 可零样本迁移到最多 50 个物体、不同点云分辨率与力学属性，无需重训练或微调，并在多物体评测中优于基线且随场景规模增大保持稳定。",
+   "points": [
+    "提出成对神经能量算子，用势能与 Rayleigh 耗散项建模每对接触物体的保守与耗散交互。",
+    "通过接触图求和组合成对交互律，使模型不依赖场景物体数量，可零样本扩展到多物体。",
+    "仅用双物体碰撞数据训练，即可迁移到最多 50 个物体、不同点云分辨率与力学属性。",
+    "在多物体碰撞评测中优于基线，并随场景规模增大保持轨迹、接触与变形精度稳定。"
+   ],
+   "tags": [
+    "网格处理",
+    "计算几何",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "f1dcc057c87b",
+  "url": "https://arxiv.org/abs/2612.40376",
+  "title": "PercepTune: Human-Perception-Guided Code Search for Graphics Programming",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Ethan Chen",
+  "published": "2026-12-24T05:51:46.000Z",
+  "fetched": "2026-12-25T03:16:45.518567Z",
+  "snippet": "Graphics rendering is computationally expensive, particularly on resource-constrained devices. Exploiting human visual perception can reduce rendering cost with minimal perceptual quality loss. However, discovering effective optimizations requires navigating a vast design space of rendering algorith…",
+  "ai": {
+   "summary": "PercepTune 针对图形渲染程序优化中设计空间过大、人工探索不现实的问题，提出一个人机协同的代码搜索系统，用于发现延迟-质量 Pareto 前沿上的图形程序。系统将代码搜索解耦为 LLM 驱动的新程序结构搜索与程序参数搜索，并在有限算力预算下利用跨程序观测优先采样对 Pareto 前沿期望改进最大的区域。此外，它从有限的人类反馈中学习应用特定的感知质量度量，使优化更贴合人类视觉感知。用户主观研究表明，PercepTune 生成的程序在统计显著程度上优于黑盒编码代理和基于 LLM 的进化搜索。",
+   "points": [
+    "将图形程序优化解耦为 LLM 驱动的结构搜索与参数搜索，降低联合搜索难度。",
+    "利用跨程序观测在有限算力下优先采样对 Pareto 前沿期望改进最大的区域。",
+    "从有限人类反馈中学习应用特定的感知质量度量，使延迟-质量权衡更符合人眼感知。",
+    "主观用户研究显示生成程序在感知质量上显著优于黑盒编码代理与 LLM 进化搜索。"
+   ],
+   "tags": [
+    "性能优化",
+    "渲染管线",
+    "着色器"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "bf241cc8f457",
+  "url": "https://arxiv.org/abs/2612.40175",
+  "title": "The Exact Minimum Distance of the Two-Dimensional Sobol' Sequence",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Tianyu Huang",
+  "published": "2026-12-24T02:03:54.000Z",
+  "fetched": "2026-12-25T03:16:34.513490Z",
+  "snippet": "We determine the minimum distance $d(N)$, in the maximum norm, of the first $N$ points of the two-dimensional Sobol' sequence, in radical-inverse order, for every $N\\ge2$. For $N=2^m$ this is a theorem of Suzuki. We deduce that $\\frac12N^{-1}",
+  "ai": {
+   "summary": "论文给出了二维 Sobol' 序列（radical-inverse 顺序）前 N 个点在最大范数下的最小距离 d(N) 的精确公式，对所有 N≥2 成立，并推广了 Suzuki 关于 N=2^m 的定理。作者由此推出 d(N) 与 1/(2N) 之间的渐近关系。该结果属于低差异序列与计算几何的纯理论分析，与 CAD 几何内核或 GPU 渲染无直接关联。",
+   "points": [
+    "给出二维 Sobol' 序列前 N 点最大范数最小距离 d(N) 的精确表达式，覆盖所有 N≥2。",
+    "将 Suzuki 关于 N=2^m 的定理推广到任意 N。",
+    "推导出 d(N) 与 1/(2N) 的渐近界，可用于评估采样点分布质量。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "f47f19f6cb5f",
+  "url": "https://arxiv.org/abs/2612.40133",
+  "title": "Controllable Biophysical Human Faces",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Minghao Liu",
+  "published": "2026-12-24T01:01:23.000Z",
+  "fetched": "2026-12-25T03:16:45.518567Z",
+  "snippet": "We present a novel generative model that synthesizes photorealistic, biophysically plausible faces by capturing the intricate relationships between facial geometry and biophysical attributes. Our approach models facial appearance in a biophysically grounded manner, allowing for the editing of both h…",
+  "ai": {
+   "summary": "该论文提出一种可控的人脸生成模型，通过建模面部几何与生物物理属性（如黑色素含量、血含量、年龄、性别）之间的关联，合成照片级真实且生物物理上合理的人脸。模型可连续编辑皮肤物理属性并联动形状变化，并支持编辑已捕获 3D 人脸的纹理贴图，以及作为可微渲染下的人脸重建先验。生成结果具有一致拓扑与 UV 布局，可接入传统图形管线并支持基于物理的重光照。",
+   "points": [
+    "建模面部几何与生物物理属性（黑色素、血含量等）的关联，实现属性与形状的联动编辑。",
+    "支持对已有 3D 人脸纹理贴图的编辑，并可作为可微渲染人脸重建的强先验。",
+    "输出具有一致拓扑与 UV 布局、可重光照的 PBR 人脸资产，可集成到传统图形管线。"
+   ],
+   "tags": [
+    "神经渲染",
+    "PBR",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "59092eaa869c",
+  "url": "https://arxiv.org/abs/2612.39975",
+  "title": "PhysFauna: World-Grounded 3D Quadruped Motion Across Species",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Yuhan Wu",
+  "published": "2026-12-23T21:09:42.000Z",
+  "fetched": "2026-12-25T03:16:45.518567Z",
+  "snippet": "Wildlife footage offers diverse examples of natural quadruped movement that can serve as reference for character animation. However, recovering 3D quadruped motion in a gravity-aligned world frame from monocular video remains challenging and underconstrained. Unlike human motion capture, limited pub…",
+  "ai": {
+   "summary": "PhysFauna 提出两阶段框架，从单目野生动物视频恢复重力对齐世界坐标系下的四足动物 3D 运动。第一阶段用离线优化器估计相机运动与骨骼长度，求解刚体平衡与接触，并用 IK 精化肢体姿态，构建覆盖 23 个物种的 20,906 条带质量评分的轨迹；第二阶段结合动捕数据训练 Temporal Transformer，按重建质量加权监督并加入相机噪声增强，无需物种标签即可逐片段估计骨骼长度。在 584 段配对野生动物视频及移动相机渲染上，该方法在相对足部配置上优于 AniMer、3D-Fauna，并降低相对 PhysPony 运动学阶段的姿态误差，可重定向到蒙皮网格或作为物理控制跟踪目标。",
+   "points": [
+    "两阶段框架：离线优化求解相机、骨骼长度、刚体平衡与接触，再用 IK 精化肢体姿态。",
+    "构建 23 个物种、20,906 条带质量评分的世界坐标系四足运动轨迹数据集。",
+    "Temporal Transformer 结合动捕数据训练，无需物种标签即可逐片段估计骨骼长度。",
+    "在野生动物视频与移动相机渲染上优于 AniMer、3D-Fauna 和 PhysPony 运动学阶段。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "84b608c40dc0",
+  "url": "https://arxiv.org/abs/2612.39800",
+  "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Xinyu Lian",
+  "published": "2026-12-23T19:00:03.000Z",
+  "fetched": "2026-12-25T03:16:45.518567Z",
+  "snippet": "Recent advances in 3D generation have enabled high-quality object synthesis, yet most generated assets remain static, limiting their use in physical simulation and embodied learning. A simulation-ready articulated asset must specify not only its geometry and appearance, but also how its components a…",
+  "ai": {
+   "summary": "该论文针对现有 3D 生成资产多为静态、难以直接用于物理仿真的问题，提出自底向上的自回归生成框架，将细粒度几何部件与刚性运动学链接建模为不同但相连的层级，统一生成几何、关节结构及关节动力学等仿真相关物理属性。为缓解完整标注的关节化数据稀缺，作者构建可扩展数据管线，并用大规模部件感知几何与仿真就绪资产联合训练。实验在几何保真度、关节准确性和仿真可执行性上达到 SOTA，且基于生成资产采集轨迹训练的操作策略可迁移到真实物体。",
+   "points": [
+    "将几何部件与运动学链接分层建模，兼顾细节保留与紧凑物理结构",
+    "统一生成几何、关节连接与关节动力学等仿真属性",
+    "构建可扩展数据管线并联合训练部件感知几何与仿真就绪资产",
+    "生成资产可用于 sim-to-real 机器人操作策略训练与迁移"
+   ],
+   "tags": [
+    "网格处理",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "69c62dd967b1",
   "url": "https://arxiv.org/abs/2612.39632",
   "title": "Implicit Painting: Geometric Design of Two-Dimensional Vector Fields for Artistic Image Synthesis and Visualization",
@@ -1180,248 +1390,6 @@
   }
  },
  {
-  "id": "add5b12e72d3",
-  "url": "https://graphicsprogrammingconference.com/archive/2026/",
-  "title": "GPC 2026",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents the collections of videos and slides of the talks from the Graphics Programming Conference 2026\n• all talks have been released at this point\n• covers a large number of topics, including D3D12 memory management, ray tracing, Variable Rate Shading, and much more",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "这是 Graphics Programming Conference 2026（GPC 2026）的演讲视频与幻灯片归档页面。会议于 2026 年 11 月 17–19 日在荷兰布雷达举行，内容涵盖 D3D12 内存管理、光线追踪、Variable Rate Shading 等图形编程主题，并列出赞助商信息。该页面本身是会议资源索引，不包含具体技术细节。",
-   "points": [
-    "GPC 2026 全部演讲的视频与幻灯片已发布，可按演讲检索",
-    "主题包括 D3D12 内存管理、光线追踪、Variable Rate Shading 等",
-    "页面主要提供会议归档与赞助商信息，无具体技术内容"
-   ],
-   "tags": [
-    "D3D12",
-    "光线追踪",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
-  "id": "ab953ff1cc9d",
-  "url": "https://www.youtube.com/watch?v=EKS-P41mt-k",
-  "title": "[video] Which shader lines actually ran? Code coverage for GPU shaders with Slang",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• introduces shader code coverage that Slang adds through compiler instrumentation without changes to shader source\n• explains how engines bind a metadata-defined counter buffer, run their existing dispatches, and export results to the standard LCOV format\n• covers divergent-thread counting, a lighter hit-or-miss mode, and reports across SPIR-V, CUDA, Metal, and CPU targets",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "该视频介绍 Slang 编译器新增的 shader 代码覆盖率功能：通过编译器插桩实现，无需修改 shader 源码。引擎只需绑定由元数据定义的计数器缓冲区，运行现有 dispatch，即可将结果导出为标准 LCOV 格式。内容涵盖分支发散线程的计数方式、更轻量的 hit-or-miss 模式，以及 SPIR-V、CUDA、Metal 和 CPU 多后端的报告支持。",
-   "points": [
-    "覆盖率通过编译器插桩实现，不修改 shader 源码",
-    "引擎绑定元数据定义的计数器缓冲区并复用现有 dispatch",
-    "支持分支发散线程计数与轻量 hit-or-miss 两种模式",
-    "结果导出为 LCOV 格式，覆盖 SPIR-V、CUDA、Metal 与 CPU 后端"
-   ],
-   "tags": [
-    "着色器",
-    "性能优化",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "1ee005ec874e",
-  "url": "https://www.youtube.com/watch?v=DLEItuXaqNw",
-  "title": "[video] Not Your Grandma's HLSL",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• traces the HLSL history from FXC and the DXC fork toward upstream Clang support\n• covers Shader Model 6.10 additions, including shader debugging, clustered geometry, work lists, and more\n• outlines the planned DXIL to SPIR-V transition, compiler migration tooling, and experiments around safer diagnostics",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "该视频梳理了 HLSL 编译器从 FXC 到 DXC 分支、再到上游 Clang 支持的演进历程，并介绍了 Shader Model 6.10 的新特性，包括着色器调试、clustered geometry、work lists 等。内容还涵盖 DXIL 向 SPIR-V 迁移的计划、编译器迁移工具，以及更安全的诊断机制实验。整体偏向着色器语言与编译工具链的现状与路线图，而非几何建模或渲染算法本身。",
-   "points": [
-    "HLSL 编译链从 FXC、DXC 分支走向上游 Clang 支持的历史与现状",
-    "Shader Model 6.10 新增着色器调试、clustered geometry、work lists 等特性",
-    "DXIL 到 SPIR-V 的迁移计划与编译器迁移工具",
-    "围绕更安全诊断机制的实验性工作"
-   ],
-   "tags": [
-    "着色器",
-    "渲染管线",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "367b09103ccf",
-  "url": "https://www.linkedin.com/pulse/wave-optics-glints-brdf-from-research-production-maximilian-tarpini-z6sme/",
-  "title": "Wave-Optics Glints BRDF: from Research to Production",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents an implementation of wave-optics glints that keeps the colored sparkle missing from conventional microfacet BRDFs\n• explains techniques to reduce the evaluation cost for sampling\n• covers defensive sampling and horizon compensation that keep sample weights bounded while preserving energy at grazing angles",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "文章介绍了基于波动光学的 glints BRDF 从研究到生产的实现，用于补足传统 microfacet BRDF 缺失的彩色闪烁效果。作者说明了降低采样评估开销的技术，包括防御性采样（defensive sampling）与地平线补偿（horizon compensation），使采样权重保持有界，同时在掠射角下保持能量守恒。",
-   "points": [
-    "提出波动光学 glints BRDF 的生产级实现，恢复传统 microfacet 模型缺失的彩色闪烁。",
-    "通过防御性采样降低评估开销并保持采样权重有界。",
-    "引入地平线补偿，在掠射角下维持能量守恒。"
-   ],
-   "tags": [
-    "PBR",
-    "着色器",
-    "性能优化"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
-  "id": "72b597445083",
-  "url": "https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog",
-  "title": "Into the Woods: Bringing Animated Forests to Real-Time Path Tracing",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents a path-tracing demo with 60 million independently animated plants across 25 square kilometers\n• explains how opacity micromaps, reusable cluster acceleration structures, and distance-based LOD preserve foliage appearance while merging motion and geometry\n• additionally covers partitioned acceleration structure updates and adaptive terrain",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "NVIDIA 开源森林路径追踪演示在 25 km² 场景中实时渲染 6000 万株独立风动植物，RTX 4090 上超过 60 FPS，显存占用仅 6 GB。核心方法结合 opacity micromaps 与 RTX Mega Geometry 的 Cluster Acceleration Structures (CLAS)，在不同 LOD 间共享几何并保留叶片细节，将 LOD 资产、实例与加速结构内存降低 8 倍；同时用 Partitioned Top-Level Acceleration Structure (PTLAS) 仅重建受植物运动影响的分区，帧时间减少 25%。地形则通过自适应细分与 cluster 模板实例化生成。该演示提供 Vulkan 与 DXR 两套开源实现，展示了大规模动态植被实时路径追踪的可行路径。",
-   "points": [
-    "CLAS 在植物 LOD 间复用几何，配合 opacity micromaps 保留细叶外观，内存降低 8 倍。",
-    "PTLAS 支持分区更新，仅重建受运动影响的分区，帧时间降低 25%。",
-    "地形采用自适应细分与 cluster 模板实例化，解决光线追踪缺乏自适应地形着色器的问题。",
-    "提供 Vulkan 扩展与跨厂商 DXR 两套开源实现，覆盖 6000 万株植物、29 个模型。"
-   ],
-   "tags": [
-    "光线追踪",
-    "LOD",
-    "GPU驱动渲染",
-    "性能优化",
-    "Vulkan"
-   ],
-   "relevance": 3,
-   "level": "专业"
-  }
- },
- {
-  "id": "2823aefb2baa",
-  "url": "https://www.youtube.com/watch?v=-8uWVVg9j2M",
-  "title": "[video] Copying Ray Tracing Homework Across Space & Time: A Digestible Introduction to ReSTIR",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• explains ReSTIR from Monte Carlo integration and importance sampling through multiple importance sampling for direct illumination\n• introduces resampled importance sampling, weighted reservoirs, unbiased contribution weights, and confidence tracking as the algorithm’s building blocks\n• demonstrates how temporal and spatial reuse share useful light samples\n• extends the idea to path reuse",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "该视频从蒙特卡洛积分与重要性采样讲起，经多重重要性采样处理直接光照，逐步引入重采样重要性采样（RIS）、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 核心构件，并演示时间与空间复用如何共享有效光源样本，最后将思路扩展到路径复用。整体属于面向初学者的系统讲解，覆盖 ReSTIR 的算法基础与复用机制。",
-   "points": [
-    "从蒙特卡洛积分、重要性采样到多重重要性采样铺垫直接光照估计",
-    "介绍 RIS、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 基本构件",
-    "演示时间复用与空间复用如何共享光源样本以降低方差",
-    "将复用思想扩展到路径复用（path reuse）"
-   ],
-   "tags": [
-    "光线追踪",
-    "全局光照",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "入门"
-  }
- },
- {
-  "id": "37bf403ca562",
-  "url": "https://www.lunarg.com/lunarg-releases-vulkan-sdk-1-4-370-0/",
-  "title": "Shader Abort Tools, major KosmicKrisp improvements, enhanced monitor layer, and new extensions",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• Vulkan SDK 1.4.370.0 introduces new VK_KHR_shader_abort helpers, extensions, validation coverage, and tooling\n• The extension allows shaders to trigger failures that the runtime can handle",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "LunarG 发布 Vulkan SDK 1.4.370.0，新增 VK_KHR_shader_abort 扩展及配套辅助工具，允许着色器主动触发可由运行时处理的失败，用于调试与鲁棒性测试。同时改进了 KosmicKrisp（Vulkan 在 macOS 上的开源实现）的兼容性，增强了 monitor layer 的监控能力，并补充了新的扩展与验证层覆盖。文中还介绍了三星基于 GFXReconstruct 构建的开源 Android GPU 分析器 Sokatoa。",
-   "points": [
-    "新增 VK_KHR_shader_abort 扩展与工具，着色器可触发运行时可控的失败，便于调试与鲁棒性验证。",
-    "KosmicKrisp 有重大改进，提升 macOS 上 Vulkan 实现的兼容性与可用性。",
-    "monitor layer 增强，提供更细粒度的 GPU 调用与性能监控。",
-    "三星基于 GFXReconstruct 开发开源 Android GPU profiler Sokatoa，支持实时多帧可见性分析。"
-   ],
-   "tags": [
-    "Vulkan",
-    "版本发布",
-    "性能优化",
-    "着色器"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "728bc3adf455",
-  "url": "https://www.collabora.com/news-and-blog/blog/2026/12/16/is-it-time-to-build-a-new-vulkan-runtime/",
-  "title": "Is it time to build a new Vulkan runtime?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• explains that Mesa’s shared runtime is split across optional helpers, inherited objects, and driver entry points\n• proposes a clean runtime layer where every Vulkan object and entrypoint can apply shared behavior before passing work to a driver\n• discusses how the design could simplify features such as legacy compatibility and image emulation",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "文章回顾了 Mesa 自 2015 年起构建 Vulkan 驱动的历史，指出随着 Vulkan API 演进，原先“Vulkan 贴近硬件、无需抽象”的假设已不成立。当前 Mesa 的 Vulkan runtime 存在分层违规问题：WSI 与旧版入口点实现位于驱动之外，而基础结构体、图形状态辅助函数和动态状态跟踪则嵌入驱动内部，形成多种不一致的抽象方式。作者提议构建一个类似 Gallium 的、面向 Vulkan 的干净 runtime 层，使每个 Vulkan 对象和入口点都能在转发给驱动前统一应用共享行为，从而简化旧版兼容与图像模拟等功能。",
-   "points": [
-    "Mesa 现有 Vulkan runtime 由可选辅助函数、继承式基础结构体和驱动入口点混合构成，分层违规日益限制扩展。",
-    "提议的新 runtime 层让所有 Vulkan 对象与入口点先经过共享行为处理，再交由驱动执行。",
-    "该设计可简化旧版 API 兼容、图像模拟等跨驱动共享功能的实现。",
-    "讨论源于 XDC 2026 的演讲，目前处于设计讨论阶段，尚无具体实现。"
-   ],
-   "tags": [
-    "Vulkan",
-    "GPU驱动渲染",
-    "渲染管线",
-    "性能优化"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "0d6063d22a81",
   "url": "https://www.youtube.com/watch?v=pICak8ZcXZA",
   "title": "[video] Render: code and test",
@@ -1506,6 +1474,248 @@
     "抗锯齿"
    ],
    "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "37bf403ca562",
+  "url": "https://www.lunarg.com/lunarg-releases-vulkan-sdk-1-4-370-0/",
+  "title": "Shader Abort Tools, major KosmicKrisp improvements, enhanced monitor layer, and new extensions",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• Vulkan SDK 1.4.370.0 introduces new VK_KHR_shader_abort helpers, extensions, validation coverage, and tooling\n• The extension allows shaders to trigger failures that the runtime can handle",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "LunarG 发布 Vulkan SDK 1.4.370.0，新增 VK_KHR_shader_abort 扩展及配套辅助工具，允许着色器主动触发可由运行时处理的失败，用于调试与鲁棒性测试。同时改进了 KosmicKrisp（Vulkan 在 macOS 上的开源实现）的兼容性，增强了 monitor layer 的监控能力，并补充了新的扩展与验证层覆盖。文中还介绍了三星基于 GFXReconstruct 构建的开源 Android GPU 分析器 Sokatoa。",
+   "points": [
+    "新增 VK_KHR_shader_abort 扩展与工具，着色器可触发运行时可控的失败，便于调试与鲁棒性验证。",
+    "KosmicKrisp 有重大改进，提升 macOS 上 Vulkan 实现的兼容性与可用性。",
+    "monitor layer 增强，提供更细粒度的 GPU 调用与性能监控。",
+    "三星基于 GFXReconstruct 开发开源 Android GPU profiler Sokatoa，支持实时多帧可见性分析。"
+   ],
+   "tags": [
+    "Vulkan",
+    "版本发布",
+    "性能优化",
+    "着色器"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "2823aefb2baa",
+  "url": "https://www.youtube.com/watch?v=-8uWVVg9j2M",
+  "title": "[video] Copying Ray Tracing Homework Across Space & Time: A Digestible Introduction to ReSTIR",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• explains ReSTIR from Monte Carlo integration and importance sampling through multiple importance sampling for direct illumination\n• introduces resampled importance sampling, weighted reservoirs, unbiased contribution weights, and confidence tracking as the algorithm’s building blocks\n• demonstrates how temporal and spatial reuse share useful light samples\n• extends the idea to path reuse",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "该视频从蒙特卡洛积分与重要性采样讲起，经多重重要性采样处理直接光照，逐步引入重采样重要性采样（RIS）、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 核心构件，并演示时间与空间复用如何共享有效光源样本，最后将思路扩展到路径复用。整体属于面向初学者的系统讲解，覆盖 ReSTIR 的算法基础与复用机制。",
+   "points": [
+    "从蒙特卡洛积分、重要性采样到多重重要性采样铺垫直接光照估计",
+    "介绍 RIS、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 基本构件",
+    "演示时间复用与空间复用如何共享光源样本以降低方差",
+    "将复用思想扩展到路径复用（path reuse）"
+   ],
+   "tags": [
+    "光线追踪",
+    "全局光照",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "72b597445083",
+  "url": "https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog",
+  "title": "Into the Woods: Bringing Animated Forests to Real-Time Path Tracing",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• presents a path-tracing demo with 60 million independently animated plants across 25 square kilometers\n• explains how opacity micromaps, reusable cluster acceleration structures, and distance-based LOD preserve foliage appearance while merging motion and geometry\n• additionally covers partitioned acceleration structure updates and adaptive terrain",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "NVIDIA 开源森林路径追踪演示在 25 km² 场景中实时渲染 6000 万株独立风动植物，RTX 4090 上超过 60 FPS，显存占用仅 6 GB。核心方法结合 opacity micromaps 与 RTX Mega Geometry 的 Cluster Acceleration Structures (CLAS)，在不同 LOD 间共享几何并保留叶片细节，将 LOD 资产、实例与加速结构内存降低 8 倍；同时用 Partitioned Top-Level Acceleration Structure (PTLAS) 仅重建受植物运动影响的分区，帧时间减少 25%。地形则通过自适应细分与 cluster 模板实例化生成。该演示提供 Vulkan 与 DXR 两套开源实现，展示了大规模动态植被实时路径追踪的可行路径。",
+   "points": [
+    "CLAS 在植物 LOD 间复用几何，配合 opacity micromaps 保留细叶外观，内存降低 8 倍。",
+    "PTLAS 支持分区更新，仅重建受运动影响的分区，帧时间降低 25%。",
+    "地形采用自适应细分与 cluster 模板实例化，解决光线追踪缺乏自适应地形着色器的问题。",
+    "提供 Vulkan 扩展与跨厂商 DXR 两套开源实现，覆盖 6000 万株植物、29 个模型。"
+   ],
+   "tags": [
+    "光线追踪",
+    "LOD",
+    "GPU驱动渲染",
+    "性能优化",
+    "Vulkan"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "367b09103ccf",
+  "url": "https://www.linkedin.com/pulse/wave-optics-glints-brdf-from-research-production-maximilian-tarpini-z6sme/",
+  "title": "Wave-Optics Glints BRDF: from Research to Production",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• presents an implementation of wave-optics glints that keeps the colored sparkle missing from conventional microfacet BRDFs\n• explains techniques to reduce the evaluation cost for sampling\n• covers defensive sampling and horizon compensation that keep sample weights bounded while preserving energy at grazing angles",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "文章介绍了基于波动光学的 glints BRDF 从研究到生产的实现，用于补足传统 microfacet BRDF 缺失的彩色闪烁效果。作者说明了降低采样评估开销的技术，包括防御性采样（defensive sampling）与地平线补偿（horizon compensation），使采样权重保持有界，同时在掠射角下保持能量守恒。",
+   "points": [
+    "提出波动光学 glints BRDF 的生产级实现，恢复传统 microfacet 模型缺失的彩色闪烁。",
+    "通过防御性采样降低评估开销并保持采样权重有界。",
+    "引入地平线补偿，在掠射角下维持能量守恒。"
+   ],
+   "tags": [
+    "PBR",
+    "着色器",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "1ee005ec874e",
+  "url": "https://www.youtube.com/watch?v=DLEItuXaqNw",
+  "title": "[video] Not Your Grandma's HLSL",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• traces the HLSL history from FXC and the DXC fork toward upstream Clang support\n• covers Shader Model 6.10 additions, including shader debugging, clustered geometry, work lists, and more\n• outlines the planned DXIL to SPIR-V transition, compiler migration tooling, and experiments around safer diagnostics",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "该视频梳理了 HLSL 编译器从 FXC 到 DXC 分支、再到上游 Clang 支持的演进历程，并介绍了 Shader Model 6.10 的新特性，包括着色器调试、clustered geometry、work lists 等。内容还涵盖 DXIL 向 SPIR-V 迁移的计划、编译器迁移工具，以及更安全的诊断机制实验。整体偏向着色器语言与编译工具链的现状与路线图，而非几何建模或渲染算法本身。",
+   "points": [
+    "HLSL 编译链从 FXC、DXC 分支走向上游 Clang 支持的历史与现状",
+    "Shader Model 6.10 新增着色器调试、clustered geometry、work lists 等特性",
+    "DXIL 到 SPIR-V 的迁移计划与编译器迁移工具",
+    "围绕更安全诊断机制的实验性工作"
+   ],
+   "tags": [
+    "着色器",
+    "渲染管线",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "ab953ff1cc9d",
+  "url": "https://www.youtube.com/watch?v=EKS-P41mt-k",
+  "title": "[video] Which shader lines actually ran? Code coverage for GPU shaders with Slang",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• introduces shader code coverage that Slang adds through compiler instrumentation without changes to shader source\n• explains how engines bind a metadata-defined counter buffer, run their existing dispatches, and export results to the standard LCOV format\n• covers divergent-thread counting, a lighter hit-or-miss mode, and reports across SPIR-V, CUDA, Metal, and CPU targets",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "该视频介绍 Slang 编译器新增的 shader 代码覆盖率功能：通过编译器插桩实现，无需修改 shader 源码。引擎只需绑定由元数据定义的计数器缓冲区，运行现有 dispatch，即可将结果导出为标准 LCOV 格式。内容涵盖分支发散线程的计数方式、更轻量的 hit-or-miss 模式，以及 SPIR-V、CUDA、Metal 和 CPU 多后端的报告支持。",
+   "points": [
+    "覆盖率通过编译器插桩实现，不修改 shader 源码",
+    "引擎绑定元数据定义的计数器缓冲区并复用现有 dispatch",
+    "支持分支发散线程计数与轻量 hit-or-miss 两种模式",
+    "结果导出为 LCOV 格式，覆盖 SPIR-V、CUDA、Metal 与 CPU 后端"
+   ],
+   "tags": [
+    "着色器",
+    "性能优化",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "add5b12e72d3",
+  "url": "https://graphicsprogrammingconference.com/archive/2026/",
+  "title": "GPC 2026",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• presents the collections of videos and slides of the talks from the Graphics Programming Conference 2026\n• all talks have been released at this point\n• covers a large number of topics, including D3D12 memory management, ray tracing, Variable Rate Shading, and much more",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "这是 Graphics Programming Conference 2026（GPC 2026）的演讲视频与幻灯片归档页面。会议于 2026 年 11 月 17–19 日在荷兰布雷达举行，内容涵盖 D3D12 内存管理、光线追踪、Variable Rate Shading 等图形编程主题，并列出赞助商信息。该页面本身是会议资源索引，不包含具体技术细节。",
+   "points": [
+    "GPC 2026 全部演讲的视频与幻灯片已发布，可按演讲检索",
+    "主题包括 D3D12 内存管理、光线追踪、Variable Rate Shading 等",
+    "页面主要提供会议归档与赞助商信息，无具体技术内容"
+   ],
+   "tags": [
+    "D3D12",
+    "光线追踪",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "入门"
+  }
+ },
+ {
+  "id": "728bc3adf455",
+  "url": "https://www.collabora.com/news-and-blog/blog/2026/12/16/is-it-time-to-build-a-new-vulkan-runtime/",
+  "title": "Is it time to build a new Vulkan runtime?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• explains that Mesa’s shared runtime is split across optional helpers, inherited objects, and driver entry points\n• proposes a clean runtime layer where every Vulkan object and entrypoint can apply shared behavior before passing work to a driver\n• discusses how the design could simplify features such as legacy compatibility and image emulation",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "文章回顾了 Mesa 自 2015 年起构建 Vulkan 驱动的历史，指出随着 Vulkan API 演进，原先“Vulkan 贴近硬件、无需抽象”的假设已不成立。当前 Mesa 的 Vulkan runtime 存在分层违规问题：WSI 与旧版入口点实现位于驱动之外，而基础结构体、图形状态辅助函数和动态状态跟踪则嵌入驱动内部，形成多种不一致的抽象方式。作者提议构建一个类似 Gallium 的、面向 Vulkan 的干净 runtime 层，使每个 Vulkan 对象和入口点都能在转发给驱动前统一应用共享行为，从而简化旧版兼容与图像模拟等功能。",
+   "points": [
+    "Mesa 现有 Vulkan runtime 由可选辅助函数、继承式基础结构体和驱动入口点混合构成，分层违规日益限制扩展。",
+    "提议的新 runtime 层让所有 Vulkan 对象与入口点先经过共享行为处理，再交由驱动执行。",
+    "该设计可简化旧版 API 兼容、图像模拟等跨驱动共享功能的实现。",
+    "讨论源于 XDC 2026 的演讲，目前处于设计讨论阶段，尚无具体实现。"
+   ],
+   "tags": [
+    "Vulkan",
+    "GPU驱动渲染",
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -2916,6 +3126,31 @@
   }
  },
  {
+  "id": "88c9c7adfbe4",
+  "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+  "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Shokoufeh Monejzi Kouchak",
+  "published": "2026-12-16T17:00:00.000Z",
+  "fetched": "2026-12-16T21:20:23.581535Z",
+  "snippet": "Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts. Before a team approves one, it needs to...",
+  "ai": {
+   "summary": "NVIDIA 介绍了一种面向 coding agent 的 skill/plugin 安全分发方案：将 skill 打包为带签名的 OCI 制品，发布到 NGC Catalog Registry，并开源 Agent Package Specification 与 SkillEvaluator。团队可在内部 registry 中审核、验证包签名与内嵌 skill 签名后再安装，从而确保开发者拿到的是经批准的精确版本。文章以 cuOpt 数值优化 API skill 为例演示了检索、验签与安装流程。",
+   "points": [
+    "将 skill/plugin 作为版本化 OCI 制品分发，支持内部 registry 与离线环境，避免 agent 直接访问 GitHub。",
+    "每个发布可关联签名、评估报告、SBOM 与 VEX 声明，便于团队审核发布者身份与内容完整性。",
+    "开源 SkillEvaluator 与 Agent Package Specification，用于评估 skill 质量/安全/性能并推动格式标准化。",
+    "以 cuOpt skill 为例演示从 NGC 获取、验证 OCI 包与内嵌 skill 签名并安装到 coding agent 的完整流程。"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
   "id": "ca51a32a9e00",
   "url": "https://developer.nvidia.com/blog/streaming-market-data-at-scale-with-nvidia-holoscan-finance/",
   "title": "Streaming Market Data at Scale with NVIDIA Holoscan Finance",
@@ -2939,31 +3174,6 @@
    ],
    "relevance": 1,
    "level": "进阶"
-  }
- },
- {
-  "id": "88c9c7adfbe4",
-  "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
-  "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Shokoufeh Monejzi Kouchak",
-  "published": "2026-12-16T17:00:00.000Z",
-  "fetched": "2026-12-16T21:20:23.581535Z",
-  "snippet": "Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts. Before a team approves one, it needs to...",
-  "ai": {
-   "summary": "NVIDIA 介绍了一种面向 coding agent 的 skill/plugin 安全分发方案：将 skill 打包为带签名的 OCI 制品，发布到 NGC Catalog Registry，并开源 Agent Package Specification 与 SkillEvaluator。团队可在内部 registry 中审核、验证包签名与内嵌 skill 签名后再安装，从而确保开发者拿到的是经批准的精确版本。文章以 cuOpt 数值优化 API skill 为例演示了检索、验签与安装流程。",
-   "points": [
-    "将 skill/plugin 作为版本化 OCI 制品分发，支持内部 registry 与离线环境，避免 agent 直接访问 GitHub。",
-    "每个发布可关联签名、评估报告、SBOM 与 VEX 声明，便于团队审核发布者身份与内容完整性。",
-    "开源 SkillEvaluator 与 Agent Package Specification，用于评估 skill 质量/安全/性能并推动格式标准化。",
-    "以 cuOpt skill 为例演示从 NGC 获取、验证 OCI 包与内嵌 skill 签名并安装到 coding agent 的完整流程。"
-   ],
-   "tags": [
-    "版本发布"
-   ],
-   "relevance": 1,
-   "level": "入门"
   }
  },
  {
@@ -4302,32 +4512,6 @@
   }
  },
  {
-  "id": "8f8983398079",
-  "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
-  "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Simon Jégou",
-  "published": "2026-12-14T17:00:00.000Z",
-  "fetched": "2026-12-14T21:22:29.374218Z",
-  "snippet": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
-  "ai": {
-   "summary": "NVIDIA 发布 cuopt-mip-algorithm-discovery skill，让编码代理在 cuOpt 上自动开展混合整数规划（MIP）算法研究循环，通过实验尝试不同建模、参数调优和自定义启发式，并跟踪 optimality gap 等指标。在生产计划基准 FrontierOR 的 carvalho2022 任务上，3 小时研究预算内得到的程序在 4 个 held-out 实例上将平均 optimality gap 降低 100 倍以上至 0.67%。",
-   "points": [
-    "该 skill 为编码代理提供结构化研究流程，自动在开发实例上迭代实验并生成可复用的 Python 求解程序。",
-    "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
-    "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
-    "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
-   ],
-   "tags": [
-    "性能优化",
-    "GPU架构"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
   "id": "c03eb9d3e371",
   "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
   "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
@@ -4344,6 +4528,32 @@
     "RL rollout 中 decode 占一半以上时间，工具调用仅约 5%，延迟而非吞吐是主要优化目标",
     "通过 trainer 步时与最大并发推导延迟预算，再按每 GPU 吞吐-延迟曲线选择部署配方",
     "56/64 GPU 采用 prefill/decode 分离布局（DEP），1024 GPU 采用聚合布局（TEP）"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8f8983398079",
+  "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+  "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Simon Jégou",
+  "published": "2026-12-14T17:00:00.000Z",
+  "fetched": "2026-12-14T21:22:29.374218Z",
+  "snippet": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
+  "ai": {
+   "summary": "NVIDIA 发布 cuopt-mip-algorithm-discovery skill，让编码代理在 cuOpt 上自动开展混合整数规划（MIP）算法研究循环，通过实验尝试不同建模、参数调优和自定义启发式，并跟踪 optimality gap 等指标。在生产计划基准 FrontierOR 的 carvalho2022 任务上，3 小时研究预算内得到的程序在 4 个 held-out 实例上将平均 optimality gap 降低 100 倍以上至 0.67%。",
+   "points": [
+    "该 skill 为编码代理提供结构化研究流程，自动在开发实例上迭代实验并生成可复用的 Python 求解程序。",
+    "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
+    "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
+    "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
    ],
    "tags": [
     "性能优化",
@@ -5624,32 +5834,6 @@
   }
  },
  {
-  "id": "9ed63f7d77eb",
-  "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research/",
-  "title": "Anisotropic filtering for neural texture compression",
-  "source": "AMD GPUOpen",
-  "topic": "rendering",
-  "published": "2026-12-10T17:00:00.000Z",
-  "fetched": "2026-12-11T06:05:09.663841Z",
-  "snippet": "Read how AF-NTC, presented at SIGGRAPH Asia 2026, brings anisotropic filtering to neural texture compression, using the size, shape and direction of each pixel's footprint to return one filtered, noise-free value per decode.",
-  "ai": {
-   "summary": "本文介绍 AMD GPUOpen 发布的 AF-NTC（各向异性过滤神经纹理压缩）研究，该工作发表于 SIGGRAPH Asia 2026。它解决神经纹理压缩在采样时缺乏各向异性过滤、导致噪声与走样的问题，利用每个像素足迹的大小、形状和方向，在单次解码中返回一个经过滤波、无噪声的值。这属于 GPU 纹理采样与神经压缩交叉方向，对 CAD 渲染中的纹理与材质显示有间接参考价值，但与几何内核及 CAD 渲染核心主题距离较远。",
-   "points": [
-    "AF-NTC 将各向异性过滤引入神经纹理压缩，按像素足迹的大小、形状和方向进行滤波。",
-    "每次解码直接输出一个滤波后、无噪声的纹理值，避免传统多采样带来的开销与噪声。",
-    "该工作发表于 SIGGRAPH Asia 2026，由 AMD GPUOpen 发布。",
-    "与 CAD 几何内核无关，对 CAD 渲染仅属外围的纹理采样技术参考。"
-   ],
-   "tags": [
-    "神经渲染",
-    "着色器",
-    "GPU驱动渲染"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
   "id": "83d80ef77a47",
   "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
   "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
@@ -5699,6 +5883,32 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "9ed63f7d77eb",
+  "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research/",
+  "title": "Anisotropic filtering for neural texture compression",
+  "source": "AMD GPUOpen",
+  "topic": "rendering",
+  "published": "2026-12-10T17:00:00.000Z",
+  "fetched": "2026-12-11T06:05:09.663841Z",
+  "snippet": "Read how AF-NTC, presented at SIGGRAPH Asia 2026, brings anisotropic filtering to neural texture compression, using the size, shape and direction of each pixel's footprint to return one filtered, noise-free value per decode.",
+  "ai": {
+   "summary": "本文介绍 AMD GPUOpen 发布的 AF-NTC（各向异性过滤神经纹理压缩）研究，该工作发表于 SIGGRAPH Asia 2026。它解决神经纹理压缩在采样时缺乏各向异性过滤、导致噪声与走样的问题，利用每个像素足迹的大小、形状和方向，在单次解码中返回一个经过滤波、无噪声的值。这属于 GPU 纹理采样与神经压缩交叉方向，对 CAD 渲染中的纹理与材质显示有间接参考价值，但与几何内核及 CAD 渲染核心主题距离较远。",
+   "points": [
+    "AF-NTC 将各向异性过滤引入神经纹理压缩，按像素足迹的大小、形状和方向进行滤波。",
+    "每次解码直接输出一个滤波后、无噪声的纹理值，避免传统多采样带来的开销与噪声。",
+    "该工作发表于 SIGGRAPH Asia 2026，由 AMD GPUOpen 发布。",
+    "与 CAD 几何内核无关，对 CAD 渲染仅属外围的纹理采样技术参考。"
+   ],
+   "tags": [
+    "神经渲染",
+    "着色器",
+    "GPU驱动渲染"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -7994,6 +8204,31 @@
   }
  },
  {
+  "id": "ca3b6d8c1463",
+  "url": "https://arxiv.org/abs/2612.10443",
+  "title": "PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Shaofeng Yin",
+  "published": "2026-12-07T06:44:40.000Z",
+  "fetched": "2026-12-08T06:10:47.924598Z",
+  "snippet": "Modern automatic-rigging predictors (UniRig, Make-It-Animatable, RigNet) place a skeleton on a 3D mesh in seconds, but the resulting skinning weights can animate poorly. Linear-blend skinning (LBS) is non-linear in pose space, so noisy weights amplify into visible candy-wrapper artifacts -- the surf…",
+  "ai": {
+   "summary": "该论文针对自动绑定预测器生成的蒙皮权重在 LBS 下易产生 candy-wrapper 伪影与体积塌陷的问题，提出 Pose-Interpolation Smoothness (PIS)——一种自监督、免训练、测试时运行的权重精化方法。PIS 通过最小化每个顶点在随机两姿态 SO(3) 测地中点处的形变与两端点形变线性平均之间的差距来优化权重，利用极投影在有限角度下精确实现旋转均值。由于只调整 LBS 已使用的权重，PIS 可无缝接入任意基于 LBS 的管线而无需修改着色器。在 Objaverse-LVIS 等数据集上，该方法将边缘拉伸、ARAP 能量、Jacobian 各向异性和面积畸变分别平均降低 35.5%、39.3%、19.8% 和 43.2%。",
+   "points": [
+    "提出 PIS 自监督测试时权重精化，无需训练即可嵌入现有 LBS 管线",
+    "以 SO(3) 测地中点形变与线性平均的逐顶点差距为损失，仅对权重求梯度",
+    "在 Objaverse-LVIS 等数据上四项形变鲁棒性指标平均降低 19.8%–43.2%",
+    "不改变骨架与运行时 LBS 算子，兼容游戏引擎与 AR/VR 渲染路径"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "07e24aff9399",
   "url": "https://arxiv.org/abs/2612.10442",
   "title": "DressFlow: Unifying Geometry and Motion for Dynamic Garment Reconstruction",
@@ -8018,31 +8253,6 @@
    ],
    "relevance": 2,
    "level": "专业"
-  }
- },
- {
-  "id": "ca3b6d8c1463",
-  "url": "https://arxiv.org/abs/2612.10443",
-  "title": "PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement",
-  "source": "arXiv cs.GR 图形学",
-  "topic": "rendering",
-  "author": "Shaofeng Yin",
-  "published": "2026-12-07T06:44:40.000Z",
-  "fetched": "2026-12-08T06:10:47.924598Z",
-  "snippet": "Modern automatic-rigging predictors (UniRig, Make-It-Animatable, RigNet) place a skeleton on a 3D mesh in seconds, but the resulting skinning weights can animate poorly. Linear-blend skinning (LBS) is non-linear in pose space, so noisy weights amplify into visible candy-wrapper artifacts -- the surf…",
-  "ai": {
-   "summary": "该论文针对自动绑定预测器生成的蒙皮权重在 LBS 下易产生 candy-wrapper 伪影与体积塌陷的问题，提出 Pose-Interpolation Smoothness (PIS)——一种自监督、免训练、测试时运行的权重精化方法。PIS 通过最小化每个顶点在随机两姿态 SO(3) 测地中点处的形变与两端点形变线性平均之间的差距来优化权重，利用极投影在有限角度下精确实现旋转均值。由于只调整 LBS 已使用的权重，PIS 可无缝接入任意基于 LBS 的管线而无需修改着色器。在 Objaverse-LVIS 等数据集上，该方法将边缘拉伸、ARAP 能量、Jacobian 各向异性和面积畸变分别平均降低 35.5%、39.3%、19.8% 和 43.2%。",
-   "points": [
-    "提出 PIS 自监督测试时权重精化，无需训练即可嵌入现有 LBS 管线",
-    "以 SO(3) 测地中点形变与线性平均的逐顶点差距为损失，仅对权重求梯度",
-    "在 Objaverse-LVIS 等数据上四项形变鲁棒性指标平均降低 19.8%–43.2%",
-    "不改变骨架与运行时 LBS 算子，兼容游戏引擎与 AR/VR 渲染路径"
-   ],
-   "tags": [
-    "性能优化"
-   ],
-   "relevance": 2,
-   "level": "进阶"
   }
  },
  {
@@ -8329,6 +8539,130 @@
   }
  },
  {
+  "id": "c0326f26dd67",
+  "url": "https://arxiv.org/abs/2605.17557",
+  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
+   "points": [
+    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
+    "在空间与时间两个维度联合重建 coverage 与 tangent。",
+    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
+    "与现有头发专用降噪器做质量对比，验证重建效果。"
+   ],
+   "tags": [
+    "抗锯齿",
+    "着色器",
+    "神经渲染",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "91f20ee76823",
+  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
+  "title": "Wait, we have templates in GPU shaders?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
+   "points": [
+    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
+    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
+    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
+    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
+   ],
+   "tags": [
+    "着色器",
+    "Vulkan",
+    "性能优化",
+    "GPU驱动渲染"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "401f148d5b7c",
+  "url": "https://www.youtube.com/watch?v=kFwv2a_DEn8",
+  "title": "[video] Programming & Technology | Mattias Liljeson | GPU Submission Strategies | DD 2026",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• explains how GPU submission timing and strategy affect application performance\n• covers recommended submission practices and anti-patterns across differnt OSs’, drivers, and GPUs\n• traces why certain submission choices change observed frame behavior",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该视频讲解 GPU 提交（submission）的时机与策略如何影响应用性能，覆盖不同操作系统、驱动和 GPU 上的推荐做法与反模式，并通过 trace 分析说明某些提交选择为何会改变实际观察到的帧行为。内容聚焦于 CPU 侧向 GPU 提交命令的调度机制，而非几何建模或 CAD 渲染算法本身。对从事 GPU 驱动渲染与性能优化的学习者有参考价值，但属于通用图形管线底层实践。",
+   "points": [
+    "讨论 GPU submission 的时机与策略对帧行为和应用性能的影响",
+    "总结跨 OS、驱动与 GPU 的推荐提交实践与常见反模式",
+    "用 trace 解释特定提交选择为何改变观察到的帧行为",
+    "属于通用 GPU 驱动层性能话题，与 CAD 渲染管线间接相关"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "性能优化",
+    "渲染管线"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "ac14ff415b9c",
+  "url": "https://shokado.org/",
+  "title": "GPU compiler infrastructure",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• introduces Shokado a C library for GPU language infrastructure\n• provides structured SSA IR, verification, linking, optimization, code generation, bytecode, and tools\n• generates SPIR-V, DXIL, AIR, and GLSL\n• additionally releases Bento as a GPU language built on the library",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "Shokado 是一个无依赖的 C 库，为 GPU 语言提供类似 LLVM 的基础设施：结构化 SSA IR、验证器、链接器、优化器、代码生成器（直接生成 SPIR-V、DXIL、AIR、GLSL）和字节码 VM。它强调可安全处理不可信输入，并附带基于该库的 GPU 语言 Bento，原生理解 barrier、subgroup、uniformity 和 uber shader 等概念。优化器包含内联、mem2reg、CSE 等，性能对标 spirv-opt 和 DXC 最高优化级别。",
+   "points": [
+    "提供语言无关的结构化 SSA IR，块归属于 if/loop 指令而非控制流图，可编程构建、编辑、打印和验证。",
+    "直接生成 SPIR-V、DXIL、AIR 和 GLSL，无需中间编译器，并支持构建时或运行时链接模块。",
+    "优化器包含内联、mem2reg、标量聚合替换、CSE 和规则驱动代数化简，性能与 spirv-opt 和 DXC 最高优化级别相当。",
+    "Bento 语言原生支持 barrier、subgroup、uniformity 和 uber shader 等 GPU 概念，而非 C 宏或内建函数。"
+   ],
+   "tags": [
+    "着色器",
+    "渲染管线",
+    "Vulkan",
+    "D3D12",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "837bcd92d29e",
   "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
   "title": "D3D12 Work Lists",
@@ -8507,130 +8841,6 @@
    ],
    "relevance": 3,
    "level": "专业"
-  }
- },
- {
-  "id": "ac14ff415b9c",
-  "url": "https://shokado.org/",
-  "title": "GPU compiler infrastructure",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• introduces Shokado a C library for GPU language infrastructure\n• provides structured SSA IR, verification, linking, optimization, code generation, bytecode, and tools\n• generates SPIR-V, DXIL, AIR, and GLSL\n• additionally releases Bento as a GPU language built on the library",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "Shokado 是一个无依赖的 C 库，为 GPU 语言提供类似 LLVM 的基础设施：结构化 SSA IR、验证器、链接器、优化器、代码生成器（直接生成 SPIR-V、DXIL、AIR、GLSL）和字节码 VM。它强调可安全处理不可信输入，并附带基于该库的 GPU 语言 Bento，原生理解 barrier、subgroup、uniformity 和 uber shader 等概念。优化器包含内联、mem2reg、CSE 等，性能对标 spirv-opt 和 DXC 最高优化级别。",
-   "points": [
-    "提供语言无关的结构化 SSA IR，块归属于 if/loop 指令而非控制流图，可编程构建、编辑、打印和验证。",
-    "直接生成 SPIR-V、DXIL、AIR 和 GLSL，无需中间编译器，并支持构建时或运行时链接模块。",
-    "优化器包含内联、mem2reg、标量聚合替换、CSE 和规则驱动代数化简，性能与 spirv-opt 和 DXC 最高优化级别相当。",
-    "Bento 语言原生支持 barrier、subgroup、uniformity 和 uber shader 等 GPU 概念，而非 C 宏或内建函数。"
-   ],
-   "tags": [
-    "着色器",
-    "渲染管线",
-    "Vulkan",
-    "D3D12",
-    "性能优化"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "c0326f26dd67",
-  "url": "https://arxiv.org/abs/2605.17557",
-  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
-   "points": [
-    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
-    "在空间与时间两个维度联合重建 coverage 与 tangent。",
-    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
-    "与现有头发专用降噪器做质量对比，验证重建效果。"
-   ],
-   "tags": [
-    "抗锯齿",
-    "着色器",
-    "神经渲染",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
-  "id": "91f20ee76823",
-  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
-  "title": "Wait, we have templates in GPU shaders?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
-   "points": [
-    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
-    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
-    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
-    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
-   ],
-   "tags": [
-    "着色器",
-    "Vulkan",
-    "性能优化",
-    "GPU驱动渲染"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "401f148d5b7c",
-  "url": "https://www.youtube.com/watch?v=kFwv2a_DEn8",
-  "title": "[video] Programming & Technology | Mattias Liljeson | GPU Submission Strategies | DD 2026",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains how GPU submission timing and strategy affect application performance\n• covers recommended submission practices and anti-patterns across differnt OSs’, drivers, and GPUs\n• traces why certain submission choices change observed frame behavior",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该视频讲解 GPU 提交（submission）的时机与策略如何影响应用性能，覆盖不同操作系统、驱动和 GPU 上的推荐做法与反模式，并通过 trace 分析说明某些提交选择为何会改变实际观察到的帧行为。内容聚焦于 CPU 侧向 GPU 提交命令的调度机制，而非几何建模或 CAD 渲染算法本身。对从事 GPU 驱动渲染与性能优化的学习者有参考价值，但属于通用图形管线底层实践。",
-   "points": [
-    "讨论 GPU submission 的时机与策略对帧行为和应用性能的影响",
-    "总结跨 OS、驱动与 GPU 的推荐提交实践与常见反模式",
-    "用 trace 解释特定提交选择为何改变观察到的帧行为",
-    "属于通用 GPU 驱动层性能话题，与 CAD 渲染管线间接相关"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "性能优化",
-    "渲染管线"
-   ],
-   "relevance": 3,
-   "level": "进阶"
   }
  },
  {
@@ -9182,32 +9392,6 @@
   }
  },
  {
-  "id": "925d110e3ee3",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
-  "title": "wgpu-core-remote-types-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
-   "points": [
-    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
-    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
-    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
-    "无具体变更信息可供评估"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "f48b93c1d4a9",
   "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-sync-v31.0.1",
   "title": "wgpu-sync-v31.0.1",
@@ -9232,6 +9416,32 @@
    ],
    "relevance": 2,
    "level": "入门"
+  }
+ },
+ {
+  "id": "925d110e3ee3",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-remote-types-v31.0.1",
+  "title": "wgpu-core-remote-types-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu 项目 wgpu-core-remote-types 子 crate 的 v31.0.1 发布说明页面，但页面正文只有 GitHub 的加载错误提示和签名验证信息，没有实际发布内容。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、WebGPU 等后端；wgpu-core-remote-types 属于其远程类型序列化相关的内部组件。由于缺少具体变更说明，无法判断本次发布涉及哪些功能或修复。",
+   "points": [
+    "发布页面未加载出实际内容，仅有 GitHub 错误提示",
+    "wgpu 是 Rust 跨平台 GPU 抽象层，覆盖 Vulkan/D3D12/WebGPU 后端",
+    "wgpu-core-remote-types 属于内部类型序列化组件，与渲染管线核心功能关系较远",
+    "无具体变更信息可供评估"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -12654,36 +12864,6 @@
   }
  },
  {
-  "id": "e126d81ebc34",
-  "url": "https://gpfault.net/posts/roughness.html",
-  "title": "What is 'Roughness' Really?",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
-   "points": [
-    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
-    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
-    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
-    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
-   ],
-   "tags": [
-    "PBR",
-    "着色器",
-    "渲染管线"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "be52bba520b6",
   "url": "https://gpuopen.com/download/GPC2026_Ray_Tracing_Large_Dynamic_Game_Worlds_on_AMD_GPUs.pdf",
   "title": "Ray Tracing Large Dynamic Game Worlds on AMD GPUs",
@@ -12712,6 +12892,65 @@
    ],
    "relevance": 3,
    "level": "专业"
+  }
+ },
+ {
+  "id": "8d22c534679a",
+  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
+  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
+   "points": [
+    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
+    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
+    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
+    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
+   ],
+   "tags": [
+    "全局光照",
+    "光线追踪"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "e126d81ebc34",
+  "url": "https://gpfault.net/posts/roughness.html",
+  "title": "What is 'Roughness' Really?",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• derives the geometric meaning of the roughness parameter in the Trowbridge-Reitz or GGX normal distribution\n• explains alpha as the height-to-width ratio of an ellipsoid representing the average microsurface irregularity\n• shows why the artist-facing roughness value is commonly squared to give better control",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "文章从微表面理论出发，解释 PBR 中 roughness 参数在 Trowbridge-Reitz（GGX）分布下的几何意义：α 可理解为代表平均微表面不规则性的椭球的高度与宽度之比，并说明为何面向美术的 roughness 值常被平方以提供更好的控制。",
+   "points": [
+    "roughness 参数控制法线分布函数（NDF），其精确含义取决于所选 NDF（如 Beckmann、Trowbridge-Reitz）。",
+    "在 Trowbridge-Reitz 分布中，α 可解释为平均微表面椭球的高度与宽度之比。",
+    "面向美术的 roughness 值通常被平方后作为 α 使用，以改善参数调节的直观性。",
+    "OpenPBR、glTF、Blender Principled BSDF 等主流标准均采用 Trowbridge-Reitz 分布。"
+   ],
+   "tags": [
+    "PBR",
+    "着色器",
+    "渲染管线"
+   ],
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -12921,35 +13160,6 @@
     "GPU驱动渲染"
    ],
    "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "8d22c534679a",
-  "url": "https://www.youtube.com/live/BeXxdS_rTI4",
-  "title": "[video] Ask the Experts Session #11 - A Trip Through Global Illumination Techniques",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• surveys the progression from baked irradiance and light probes to dynamic global-illumination techniques\n• covers spherical harmonics, virtual point lights, light propagation volumes, voxel cone tracing, DDGI, surfel-based methods, and ray-traced hybrid systems\n• compares memory, update cost, spatial resolution, specular coverage, and responsiveness to dynamic lights and geometry",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "这是一场专家座谈视频，系统梳理了全局光照技术的演进路线：从烘焙辐照度与光照探针，到球谐函数、虚拟点光源、光传播体积、体素锥追踪、DDGI、基于 surfel 的方法，再到光线追踪混合系统。内容对比了各类方法在内存占用、更新开销、空间分辨率、镜面反射覆盖能力以及对动态光源和动态几何的响应性上的差异。属于通用渲染技术的综述性讲解，与 CAD 渲染或几何内核无直接关联。",
-   "points": [
-    "按时间线梳理从烘焙光照到动态 GI 的技术谱系",
-    "覆盖球谐、VPL、LPV、体素锥追踪、DDGI、surfel 与光追混合方案",
-    "从内存、更新成本、分辨率、镜面覆盖、动态响应五个维度横向对比",
-    "属于通用渲染综述，未涉及 CAD 大装配体或 B-Rep 相关议题"
-   ],
-   "tags": [
-    "全局光照",
-    "光线追踪"
-   ],
-   "relevance": 2,
    "level": "进阶"
   }
  },
