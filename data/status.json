@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T11:43:46.464966Z",
+ "generatedAt": "2026-12-25T18:56:02.857028Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,7 +16,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 1
+   "added": 0
   },
   {
    "name": "arXiv NURBS / B-Rep",
@@ -65,7 +65,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 1
+   "added": 0
   },
   {
    "name": "Graphics Programming Weekly",
@@ -84,8 +84,9 @@
   {
    "name": "Aras Pranckevičius 博客",
    "topic": "rendering",
-   "ok": false,
-   "error": "网络错误：TimeoutException after 0:00:25.000000: Future not completed"
+   "ok": true,
+   "items": 40,
+   "added": 0
   },
   {
    "name": "Interplay of Light",
