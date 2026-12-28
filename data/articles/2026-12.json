@@ -1472,6 +1472,37 @@
   }
  },
  {
+  "id": "55134af3595f",
+  "url": "https://amini-allight.org/post/introducing-gvrl-and-watch-out-for-gl_rayflagsterminateonfirsthitext",
+  "title": "Introducing gVRL, and Watch Out for gl_RayFlagsTerminateOnFirstHitEXT",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• introduces gVRL, an engine-agnostic static lightmapper for PBR scenes exported from glTF, where lighting data is emitted in a simple JSON-based format\n• demonstrates that gl_RayFlagsTerminateOnFirstHitEXT stops on the first traversal hit, not the closest hit",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "作者开发了引擎无关的静态光照贴图工具 gVRL，用于 glTF 导出的 PBR 场景，并以 JSON 格式输出光照数据。在调试光照贴图不对称和阴影缺失问题时，发现使用 GL_EXT_ray_query 的 gl_RayFlagsTerminateOnFirstHitEXT 标志会在第一次遍历命中时终止，而不是在最近命中处终止，导致光线穿透近处表面。文章通过反射探针测试场景定位了该问题，并提醒开发者注意此标志的语义。",
+   "points": [
+    "gVRL 是一个基于硬件加速光线追踪的静态光照贴图烘焙器，支持 glTF/PBR 场景并输出 JSON 格式光照数据。",
+    "gl_RayFlagsTerminateOnFirstHitEXT 会在第一次遍历命中时终止，而非最近命中，导致光线查询结果错误。",
+    "通过对称场景和反射探针测试，定位到加速结构查询中的该标志是阴影缺失和不对称的根源。",
+    "文章提醒使用 GL_EXT_ray_query 的开发者注意该标志的语义，避免类似的光线穿透问题。"
+   ],
+   "tags": [
+    "光线追踪",
+    "全局光照",
+    "PBR",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "72b597445083",
   "url": "https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog",
   "title": "Into the Woods: Bringing Animated Forests to Real-Time Path Tracing",
@@ -1501,37 +1532,6 @@
    ],
    "relevance": 3,
    "level": "专业"
-  }
- },
- {
-  "id": "55134af3595f",
-  "url": "https://amini-allight.org/post/introducing-gvrl-and-watch-out-for-gl_rayflagsterminateonfirsthitext",
-  "title": "Introducing gVRL, and Watch Out for gl_RayFlagsTerminateOnFirstHitEXT",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• introduces gVRL, an engine-agnostic static lightmapper for PBR scenes exported from glTF, where lighting data is emitted in a simple JSON-based format\n• demonstrates that gl_RayFlagsTerminateOnFirstHitEXT stops on the first traversal hit, not the closest hit",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "作者开发了引擎无关的静态光照贴图工具 gVRL，用于 glTF 导出的 PBR 场景，并以 JSON 格式输出光照数据。在调试光照贴图不对称和阴影缺失问题时，发现使用 GL_EXT_ray_query 的 gl_RayFlagsTerminateOnFirstHitEXT 标志会在第一次遍历命中时终止，而不是在最近命中处终止，导致光线穿透近处表面。文章通过反射探针测试场景定位了该问题，并提醒开发者注意此标志的语义。",
-   "points": [
-    "gVRL 是一个基于硬件加速光线追踪的静态光照贴图烘焙器，支持 glTF/PBR 场景并输出 JSON 格式光照数据。",
-    "gl_RayFlagsTerminateOnFirstHitEXT 会在第一次遍历命中时终止，而非最近命中，导致光线查询结果错误。",
-    "通过对称场景和反射探针测试，定位到加速结构查询中的该标志是阴影缺失和不对称的根源。",
-    "文章提醒使用 GL_EXT_ray_query 的开发者注意该标志的语义，避免类似的光线穿透问题。"
-   ],
-   "tags": [
-    "光线追踪",
-    "全局光照",
-    "PBR",
-    "性能优化"
-   ],
-   "relevance": 3,
-   "level": "进阶"
   }
  },
  {
@@ -4594,32 +4594,6 @@
   }
  },
  {
-  "id": "8f8983398079",
-  "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
-  "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Simon Jégou",
-  "published": "2026-12-14T17:00:00.000Z",
-  "fetched": "2026-12-14T21:22:29.374218Z",
-  "snippet": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
-  "ai": {
-   "summary": "NVIDIA 发布 cuopt-mip-algorithm-discovery skill，让编码代理在 cuOpt 上自动开展混合整数规划（MIP）算法研究循环，通过实验尝试不同建模、参数调优和自定义启发式，并跟踪 optimality gap 等指标。在生产计划基准 FrontierOR 的 carvalho2022 任务上，3 小时研究预算内得到的程序在 4 个 held-out 实例上将平均 optimality gap 降低 100 倍以上至 0.67%。",
-   "points": [
-    "该 skill 为编码代理提供结构化研究流程，自动在开发实例上迭代实验并生成可复用的 Python 求解程序。",
-    "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
-    "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
-    "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
-   ],
-   "tags": [
-    "性能优化",
-    "GPU架构"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
   "id": "c03eb9d3e371",
   "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
   "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
@@ -4636,6 +4610,32 @@
     "RL rollout 中 decode 占一半以上时间，工具调用仅约 5%，延迟而非吞吐是主要优化目标",
     "通过 trainer 步时与最大并发推导延迟预算，再按每 GPU 吞吐-延迟曲线选择部署配方",
     "56/64 GPU 采用 prefill/decode 分离布局（DEP），1024 GPU 采用聚合布局（TEP）"
+   ],
+   "tags": [
+    "性能优化",
+    "GPU架构"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8f8983398079",
+  "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+  "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Simon Jégou",
+  "published": "2026-12-14T17:00:00.000Z",
+  "fetched": "2026-12-14T21:22:29.374218Z",
+  "snippet": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
+  "ai": {
+   "summary": "NVIDIA 发布 cuopt-mip-algorithm-discovery skill，让编码代理在 cuOpt 上自动开展混合整数规划（MIP）算法研究循环，通过实验尝试不同建模、参数调优和自定义启发式，并跟踪 optimality gap 等指标。在生产计划基准 FrontierOR 的 carvalho2022 任务上，3 小时研究预算内得到的程序在 4 个 held-out 实例上将平均 optimality gap 降低 100 倍以上至 0.67%。",
+   "points": [
+    "该 skill 为编码代理提供结构化研究流程，自动在开发实例上迭代实验并生成可复用的 Python 求解程序。",
+    "实验覆盖模型重构、求解器参数调优、自定义启发式以及组合多次 cuOpt 求解等策略。",
+    "代理通过 dashboard 监控 optimality gap、primal objective 和 dual bound 等指标。",
+    "在 FrontierOR 生产计划任务上，3 小时研究预算内将 held-out 实例的平均 optimality gap 降至 0.67%。"
    ],
    "tags": [
     "性能优化",
@@ -8652,34 +8652,34 @@
   }
  },
  {
-  "id": "837bcd92d29e",
-  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
-  "title": "D3D12 Work Lists",
+  "id": "91f20ee76823",
+  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
+  "title": "Wait, we have templates in GPU shaders?",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
+  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
+   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
    "points": [
-    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
-    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
-    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
-    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
+    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
+    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
+    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
+    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
    ],
    "tags": [
-    "GPU驱动渲染",
-    "D3D12",
-    "渲染管线",
-    "性能优化"
+    "着色器",
+    "Vulkan",
+    "性能优化",
+    "GPU驱动渲染"
    ],
-   "relevance": 4,
-   "level": "专业"
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -8895,34 +8895,34 @@
   }
  },
  {
-  "id": "91f20ee76823",
-  "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
-  "title": "Wait, we have templates in GPU shaders?",
+  "id": "837bcd92d29e",
+  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
+  "title": "D3D12 Work Lists",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains why HLSL templates can specialize GPU algorithms for device capabilities and SPIR-V extensions\n• demonstrates accessor types that separate algorithm from resource types (buffers, buffers of addresses, images, and workgroup memory)\n• shows type traits, enable-if constraints, and templated overloads for selecting integer and floating-point SPIR-V instructions",
+  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "文章介绍了在 HLSL 着色器中使用模板（templates）的实践，主要来自 Nabla 的 HLSL 库。核心方法包括：利用模板特化根据 GPU 特性/扩展（如 subgroup 操作）选择最优实现；使用访问器（accessor）模式抽象资源类型（Uniform Buffer、StructuredBuffer、Buffer Device Address、Image、Workgroup memory），使算法与资源类型解耦；通过类型特征（type traits）和 enable_if_t 约束模板重载，为整数和浮点类型选择正确的 SPIR-V 指令（如原子操作），并自动声明所需的 SPIR-V 能力和扩展。结论是模板能显著提升着色器代码的复用性和可移植性，值得在 GPU 编程中推广。",
+   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
    "points": [
-    "模板特化可根据 GPU 特性（如 subgroup 算术）自动选择高效指令或回退实现。",
-    "访问器模式将算法与资源类型（buffer、image、workgroup 内存）解耦，统一 get/set 接口。",
-    "enable_if_t 和类型特征用于约束模板重载，为不同数据类型分派正确的 SPIR-V 指令。",
-    "模板重载可自动声明所需的 SPIR-V 能力和扩展（如 Int64Atomics、AtomicFloat32MinMaxEXT）。"
+    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
+    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
+    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
+    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
    ],
    "tags": [
-    "着色器",
-    "Vulkan",
-    "性能优化",
-    "GPU驱动渲染"
+    "GPU驱动渲染",
+    "D3D12",
+    "渲染管线",
+    "性能优化"
    ],
-   "relevance": 3,
-   "level": "进阶"
+   "relevance": 4,
+   "level": "专业"
   }
  },
  {

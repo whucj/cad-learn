@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T13:33:18.032309Z",
+ "generatedAt": "2026-12-28T22:53:15.992170Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -58,7 +58,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 1,
-   "added": 1
+   "added": 0
   },
   {
    "name": "arXiv cs.GR 图形学",
