@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T22:32:52.052723Z",
+ "generatedAt": "2026-12-28T03:03:45.576529Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -14,9 +14,8 @@
   {
    "name": "arXiv cs.CG 计算几何",
    "topic": "geometry",
-   "ok": true,
-   "items": 30,
-   "added": 0
+   "ok": false,
+   "error": "网络错误：TimeoutException after 0:00:25.000000: Future not completed"
   },
   {
    "name": "arXiv NURBS / B-Rep",
