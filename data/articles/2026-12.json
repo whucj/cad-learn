@@ -1,5 +1,33 @@
 [
  {
+  "id": "0a403126b39c",
+  "url": "https://quaoar.su/blog/page/analysis-situs-20262-is-out",
+  "title": "Analysis Situs 2026.2 is out",
+  "source": "Quaoar（Analysis Situs）博客",
+  "topic": "geometry",
+  "published": "2026-12-28T08:00:00.000Z",
+  "fetched": "2026-12-28T13:33:09.950644Z",
+  "snippet": "So here we are, with yet another planned release of the Analysis Situs software package. This page explores what was going on in the open-source part of this whole business, while for commercial users there is a dedicated page. Check it out to see what we've been working on regarding sheet metal and…",
+  "ai": {
+   "summary": "Analysis Situs 2026.2 发布，新增 Assembly Explorer 装配体浏览与 BOM 工具，改进去特征（defeaturing）算法使其不再卡死，并支持独立轮廓线（silhouettes）与斑马纹分析。项目迁移至 Qt 6 与 VTK 9 并支持 Wayland，OpenGeom（OpenCASCADE 分支）也获得多项修复。此外，顶点凸凹性检查新增对光滑顶点的分类，离散 HLR 与 outliner 增强了对微边和孤立边的鲁棒性。",
+   "points": [
+    "新增 Assembly Explorer 面板与 Tcl 命令，支持 STEP 装配体加载、场景树与 BOM 浏览及装配级操作。",
+    "去特征算法改进，新增圆角/混合面去特征案例，并修复其挂起问题。",
+    "顶点凸凹性检查支持对光滑顶点按凸/凹分类，用于平面特征识别。",
+    "迁移至 Qt 6 与 VTK 9，支持 Wayland 与 Apple Silicon，离散 HLR 和 outliner 对微边更鲁棒。"
+   ],
+   "tags": [
+    "OCCT",
+    "B-Rep",
+    "CAD渲染",
+    "版本发布",
+    "几何鲁棒性"
+   ],
+   "relevance": 4,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "21aa4aeddf87",
   "url": "https://arxiv.org/abs/2612.41154",
   "title": "GeoMo: Geometry Is Enough for Camera-Motion Recognition",
@@ -1444,31 +1472,35 @@
   }
  },
  {
-  "id": "0d6063d22a81",
-  "url": "https://www.youtube.com/watch?v=pICak8ZcXZA",
-  "title": "[video] Render: code and test",
+  "id": "72b597445083",
+  "url": "https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog",
+  "title": "Into the Woods: Bringing Animated Forests to Real-Time Path Tracing",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents a testing workflow for rendering World of Warships Legends across many platforms and presets\n• explains how focused unit and screenshot tests avoid launching the full game\n• discusses techniques and pitfalls to help create deterministic captures",
+  "snippet": "• presents a path-tracing demo with 60 million independently animated plants across 25 square kilometers\n• explains how opacity micromaps, reusable cluster acceleration structures, and distance-based LOD preserve foliage appearance while merging motion and geometry\n• additionally covers partitioned acceleration structure updates and adaptive terrain",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "该视频介绍《World of Warships Legends》渲染管线的测试工作流：通过聚焦的单元测试与截图测试，在不启动完整游戏的情况下验证多平台、多画质预设下的渲染结果，并讨论了实现确定性截图捕获的技术与常见陷阱。内容偏向工程实践与测试流程，而非几何内核或 GPU 渲染算法本身。",
+   "summary": "NVIDIA 开源森林路径追踪演示在 25 km² 场景中实时渲染 6000 万株独立风动植物，RTX 4090 上超过 60 FPS，显存占用仅 6 GB。核心方法结合 opacity micromaps 与 RTX Mega Geometry 的 Cluster Acceleration Structures (CLAS)，在不同 LOD 间共享几何并保留叶片细节，将 LOD 资产、实例与加速结构内存降低 8 倍；同时用 Partitioned Top-Level Acceleration Structure (PTLAS) 仅重建受植物运动影响的分区，帧时间减少 25%。地形则通过自适应细分与 cluster 模板实例化生成。该演示提供 Vulkan 与 DXR 两套开源实现，展示了大规模动态植被实时路径追踪的可行路径。",
    "points": [
-    "用单元测试与截图测试替代启动完整游戏，覆盖多平台与多预设的渲染验证",
-    "强调确定性截图捕获，讨论影响结果一致性的技术与陷阱",
-    "属于渲染工程测试流程，未涉及 B-Rep、网格处理或 GPU 剔除等核心算法"
+    "CLAS 在植物 LOD 间复用几何，配合 opacity micromaps 保留细叶外观，内存降低 8 倍。",
+    "PTLAS 支持分区更新，仅重建受运动影响的分区，帧时间降低 25%。",
+    "地形采用自适应细分与 cluster 模板实例化，解决光线追踪缺乏自适应地形着色器的问题。",
+    "提供 Vulkan 扩展与跨厂商 DXR 两套开源实现，覆盖 6000 万株植物、29 个模型。"
    ],
    "tags": [
-    "渲染管线",
-    "性能优化"
+    "光线追踪",
+    "LOD",
+    "GPU驱动渲染",
+    "性能优化",
+    "Vulkan"
    ],
-   "relevance": 2,
-   "level": "进阶"
+   "relevance": 3,
+   "level": "专业"
   }
  },
  {
@@ -1503,65 +1535,31 @@
   }
  },
  {
-  "id": "2823aefb2baa",
-  "url": "https://www.youtube.com/watch?v=-8uWVVg9j2M",
-  "title": "[video] Copying Ray Tracing Homework Across Space & Time: A Digestible Introduction to ReSTIR",
+  "id": "0d6063d22a81",
+  "url": "https://www.youtube.com/watch?v=pICak8ZcXZA",
+  "title": "[video] Render: code and test",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• explains ReSTIR from Monte Carlo integration and importance sampling through multiple importance sampling for direct illumination\n• introduces resampled importance sampling, weighted reservoirs, unbiased contribution weights, and confidence tracking as the algorithm’s building blocks\n• demonstrates how temporal and spatial reuse share useful light samples\n• extends the idea to path reuse",
+  "snippet": "• presents a testing workflow for rendering World of Warships Legends across many platforms and presets\n• explains how focused unit and screenshot tests avoid launching the full game\n• discusses techniques and pitfalls to help create deterministic captures",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "该视频从蒙特卡洛积分与重要性采样讲起，经多重重要性采样处理直接光照，逐步引入重采样重要性采样（RIS）、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 核心构件，并演示时间与空间复用如何共享有效光源样本，最后将思路扩展到路径复用。整体属于面向初学者的系统讲解，覆盖 ReSTIR 的算法基础与复用机制。",
+   "summary": "该视频介绍《World of Warships Legends》渲染管线的测试工作流：通过聚焦的单元测试与截图测试，在不启动完整游戏的情况下验证多平台、多画质预设下的渲染结果，并讨论了实现确定性截图捕获的技术与常见陷阱。内容偏向工程实践与测试流程，而非几何内核或 GPU 渲染算法本身。",
    "points": [
-    "从蒙特卡洛积分、重要性采样到多重重要性采样铺垫直接光照估计",
-    "介绍 RIS、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 基本构件",
-    "演示时间复用与空间复用如何共享光源样本以降低方差",
-    "将复用思想扩展到路径复用（path reuse）"
+    "用单元测试与截图测试替代启动完整游戏，覆盖多平台与多预设的渲染验证",
+    "强调确定性截图捕获，讨论影响结果一致性的技术与陷阱",
+    "属于渲染工程测试流程，未涉及 B-Rep、网格处理或 GPU 剔除等核心算法"
    ],
    "tags": [
-    "光线追踪",
-    "全局光照",
-    "渲染管线"
+    "渲染管线",
+    "性能优化"
    ],
    "relevance": 2,
-   "level": "入门"
-  }
- },
- {
-  "id": "72b597445083",
-  "url": "https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog",
-  "title": "Into the Woods: Bringing Animated Forests to Real-Time Path Tracing",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents a path-tracing demo with 60 million independently animated plants across 25 square kilometers\n• explains how opacity micromaps, reusable cluster acceleration structures, and distance-based LOD preserve foliage appearance while merging motion and geometry\n• additionally covers partitioned acceleration structure updates and adaptive terrain",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "NVIDIA 开源森林路径追踪演示在 25 km² 场景中实时渲染 6000 万株独立风动植物，RTX 4090 上超过 60 FPS，显存占用仅 6 GB。核心方法结合 opacity micromaps 与 RTX Mega Geometry 的 Cluster Acceleration Structures (CLAS)，在不同 LOD 间共享几何并保留叶片细节，将 LOD 资产、实例与加速结构内存降低 8 倍；同时用 Partitioned Top-Level Acceleration Structure (PTLAS) 仅重建受植物运动影响的分区，帧时间减少 25%。地形则通过自适应细分与 cluster 模板实例化生成。该演示提供 Vulkan 与 DXR 两套开源实现，展示了大规模动态植被实时路径追踪的可行路径。",
-   "points": [
-    "CLAS 在植物 LOD 间复用几何，配合 opacity micromaps 保留细叶外观，内存降低 8 倍。",
-    "PTLAS 支持分区更新，仅重建受运动影响的分区，帧时间降低 25%。",
-    "地形采用自适应细分与 cluster 模板实例化，解决光线追踪缺乏自适应地形着色器的问题。",
-    "提供 Vulkan 扩展与跨厂商 DXR 两套开源实现，覆盖 6000 万株植物、29 个模型。"
-   ],
-   "tags": [
-    "光线追踪",
-    "LOD",
-    "GPU驱动渲染",
-    "性能优化",
-    "Vulkan"
-   ],
-   "relevance": 3,
-   "level": "专业"
+   "level": "进阶"
   }
  },
  {
@@ -1771,6 +1769,36 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "2823aefb2baa",
+  "url": "https://www.youtube.com/watch?v=-8uWVVg9j2M",
+  "title": "[video] Copying Ray Tracing Homework Across Space & Time: A Digestible Introduction to ReSTIR",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• explains ReSTIR from Monte Carlo integration and importance sampling through multiple importance sampling for direct illumination\n• introduces resampled importance sampling, weighted reservoirs, unbiased contribution weights, and confidence tracking as the algorithm’s building blocks\n• demonstrates how temporal and spatial reuse share useful light samples\n• extends the idea to path reuse",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "该视频从蒙特卡洛积分与重要性采样讲起，经多重重要性采样处理直接光照，逐步引入重采样重要性采样（RIS）、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 核心构件，并演示时间与空间复用如何共享有效光源样本，最后将思路扩展到路径复用。整体属于面向初学者的系统讲解，覆盖 ReSTIR 的算法基础与复用机制。",
+   "points": [
+    "从蒙特卡洛积分、重要性采样到多重重要性采样铺垫直接光照估计",
+    "介绍 RIS、加权蓄水池、无偏贡献权重与置信度跟踪等 ReSTIR 基本构件",
+    "演示时间复用与空间复用如何共享光源样本以降低方差",
+    "将复用思想扩展到路径复用（path reuse）"
+   ],
+   "tags": [
+    "光线追踪",
+    "全局光照",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "入门"
   }
  },
  {
@@ -5086,63 +5114,34 @@
   }
  },
  {
-  "id": "5d9a12246c41",
-  "url": "https://www.mattkeeter.com/blog/2026-11-23-snowflake/",
-  "title": "An O(N) implicit representation for the Koch Snowflake",
+  "id": "7d59a15cf0aa",
+  "url": "https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/",
+  "title": "Neural Radiance Caching in Evolve: benchmarking neural rendering with DirectX Linear Algebra",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-13T04:00:00.000Z",
   "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• derives a closed-form signed distance function for the Koch snowflake that stays linear in the number of fractal levels\n• replaces exponential recursive subdivision with a repeating triangle tile modulated by level",
+  "snippet": "• adds a Neural Radiance Caching benchmark to Evolve that uses DirectX Linear Algebra for hardware-accelerated inference\n• fuses inference into a single shader and compares Thread, ThreadGroup, and Wave scopes against a software VALU baseline\n• shows LinAlg inference is 4.1x to 9.6x faster than software on the GPUs tested\n• presents a large variation in vendor and driver state",
   "via": {
    "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
   },
   "ai": {
-   "summary": "文章针对 Koch Snowflake 的隐式表示，提出一种复杂度随分形层级线性增长的闭式 signed distance function，替代传统递归细分带来的 O(4^N) 指数级元素数量。核心方法是用 modulo 运算构造无限重复的三角形平铺图案，再按层级缩放，从而以 O(1) 表达式项生成每一层；同时通过 hexify 变换消除三角形之间的 butt joint 裂缝，并利用距离场偏移构造“安全区”以只保留中央雪花。该工作面向 Fidget 隐式内核的闭式求值约束，对隐式曲面与距离场建模有参考价值。",
+   "summary": "Evolve 基准测试新增 Neural Radiance Caching (NRC) 项目，利用 DirectX 12 的 Linear Algebra (LinAlg) 在 Shader Model 6.10 下将神经网络推理融合进单个 shader，在 GPU 的 AI 矩阵单元上执行。NRC 用小型 MLP 在线缓存漫反射 GI 与反射的辐射度，每帧推理三次（漫反射 GI、反射、自传播）。测试显示 LinAlg 推理比软件 VALU 实现快 4.1x–9.6x（AMD Thread scope 仅 1.1x），并暴露了厂商与驱动状态差异。",
    "points": [
-    "用 modulo 构造无限重复三角形平铺，使每层分形以 O(1) 表达式项生成，整体复杂度为 O(N)。",
-    "通过 hexify 变换合并小三角形，消除距离场中的 butt joint 裂缝与零距离歧义。",
-    "利用距离场偏移构造各层级的“安全区”，过滤掉平铺产生的多余三角形，仅保留中央雪花。",
-    "方法面向 Fidget 隐式内核的闭式、无递归、无循环求值约束，并假设公共子表达式消除。"
+    "NRC 将辐射度缓存存入小型 MLP 权重，每帧在线训练，查询点位于路径第二顶点以降低误差可见性。",
+    "推理完全融合进单个 shader：位置编码、辅助输入编码、全部 MLP 层与输出处理一次完成，输入与中间结果不离开 shader。",
+    "基准只测推理（每帧三次，1440p 下两次半分辨率），刻意排除训练以降低内存带宽噪声。",
+    "LinAlg 推理相对软件实现加速 4.1x–9.6x，但 AMD Thread scope 仅 1.1x，且厂商/驱动差异显著。"
    ],
    "tags": [
-    "计算几何",
-    "隐式曲面",
-    "距离场",
-    "性能优化"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "c72508261c7a",
-  "url": "https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead/",
-  "title": "DirectX Compute Graph Compiler (DXCGC) 26",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• reports progress on DXCGC, an MLIR-based compiler and runtime for machine-learning workloads integrated with D3D12\n• notes the Agility SDK now exposes MLIR interfaces in retail, enabling hardware vendors to specialize compute graphs\n• targets early 2027 for public preview and full open-source release",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "微软介绍了 DirectX Compute Graph Compiler (DXCGC) 的进展：这是一个基于 MLIR、与 D3D12 深度集成的编译器与运行时，用于把机器学习工作负载表示为计算图并针对硬件逐步 lower 优化。2026 年 10 月 Agility SDK 已在零售版中暴露 MLIR 接口，使硬件驱动可原生对计算图做特化与优化，最终代码生成封装为可执行状态对象中的 MLIR Program，支持大量算子融合并避免中间内存流量。Ignite 2026 上 Windows ML 实验性引入 CGC 作为后端。计划 2027 年初公开预览并完全开源。",
-   "points": [
-    "DXCGC 基于 MLIR 的统一硬件无关 IR，逐步 lower 到目标硬件，通过 D3D12 执行。",
-    "Agility SDK 零售版已暴露 MLIR 接口，驱动可即时特化计算图，实现算子融合并减少中间内存读写。",
-    "编译后的计算图可与现有 D3D12 代码混用，封装为可执行状态对象中的 MLIR Program。",
-    "目标 2027 年初公开预览并完全开源，Windows ML 已实验性接入 CGC 后端。"
-   ],
-   "tags": [
+    "神经渲染",
     "D3D12",
-    "版本发布",
+    "着色器",
+    "全局光照",
     "性能优化"
    ],
-   "relevance": 2,
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -5209,34 +5208,33 @@
   }
  },
  {
-  "id": "7d59a15cf0aa",
-  "url": "https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/",
-  "title": "Neural Radiance Caching in Evolve: benchmarking neural rendering with DirectX Linear Algebra",
+  "id": "5d9a12246c41",
+  "url": "https://www.mattkeeter.com/blog/2026-11-23-snowflake/",
+  "title": "An O(N) implicit representation for the Koch Snowflake",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-13T04:00:00.000Z",
   "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• adds a Neural Radiance Caching benchmark to Evolve that uses DirectX Linear Algebra for hardware-accelerated inference\n• fuses inference into a single shader and compares Thread, ThreadGroup, and Wave scopes against a software VALU baseline\n• shows LinAlg inference is 4.1x to 9.6x faster than software on the GPUs tested\n• presents a large variation in vendor and driver state",
+  "snippet": "• derives a closed-form signed distance function for the Koch snowflake that stays linear in the number of fractal levels\n• replaces exponential recursive subdivision with a repeating triangle tile modulated by level",
   "via": {
    "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
   },
   "ai": {
-   "summary": "Evolve 基准测试新增 Neural Radiance Caching (NRC) 项目，利用 DirectX 12 的 Linear Algebra (LinAlg) 在 Shader Model 6.10 下将神经网络推理融合进单个 shader，在 GPU 的 AI 矩阵单元上执行。NRC 用小型 MLP 在线缓存漫反射 GI 与反射的辐射度，每帧推理三次（漫反射 GI、反射、自传播）。测试显示 LinAlg 推理比软件 VALU 实现快 4.1x–9.6x（AMD Thread scope 仅 1.1x），并暴露了厂商与驱动状态差异。",
+   "summary": "文章针对 Koch Snowflake 的隐式表示，提出一种复杂度随分形层级线性增长的闭式 signed distance function，替代传统递归细分带来的 O(4^N) 指数级元素数量。核心方法是用 modulo 运算构造无限重复的三角形平铺图案，再按层级缩放，从而以 O(1) 表达式项生成每一层；同时通过 hexify 变换消除三角形之间的 butt joint 裂缝，并利用距离场偏移构造“安全区”以只保留中央雪花。该工作面向 Fidget 隐式内核的闭式求值约束，对隐式曲面与距离场建模有参考价值。",
    "points": [
-    "NRC 将辐射度缓存存入小型 MLP 权重，每帧在线训练，查询点位于路径第二顶点以降低误差可见性。",
-    "推理完全融合进单个 shader：位置编码、辅助输入编码、全部 MLP 层与输出处理一次完成，输入与中间结果不离开 shader。",
-    "基准只测推理（每帧三次，1440p 下两次半分辨率），刻意排除训练以降低内存带宽噪声。",
-    "LinAlg 推理相对软件实现加速 4.1x–9.6x，但 AMD Thread scope 仅 1.1x，且厂商/驱动差异显著。"
+    "用 modulo 构造无限重复三角形平铺，使每层分形以 O(1) 表达式项生成，整体复杂度为 O(N)。",
+    "通过 hexify 变换合并小三角形，消除距离场中的 butt joint 裂缝与零距离歧义。",
+    "利用距离场偏移构造各层级的“安全区”，过滤掉平铺产生的多余三角形，仅保留中央雪花。",
+    "方法面向 Fidget 隐式内核的闭式、无递归、无循环求值约束，并假设公共子表达式消除。"
    ],
    "tags": [
-    "神经渲染",
-    "D3D12",
-    "着色器",
-    "全局光照",
+    "计算几何",
+    "隐式曲面",
+    "距离场",
     "性能优化"
    ],
-   "relevance": 3,
+   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -5391,6 +5389,36 @@
     "Vulkan"
    ],
    "relevance": 4,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c72508261c7a",
+  "url": "https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead/",
+  "title": "DirectX Compute Graph Compiler (DXCGC) 26",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• reports progress on DXCGC, an MLIR-based compiler and runtime for machine-learning workloads integrated with D3D12\n• notes the Agility SDK now exposes MLIR interfaces in retail, enabling hardware vendors to specialize compute graphs\n• targets early 2027 for public preview and full open-source release",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "微软介绍了 DirectX Compute Graph Compiler (DXCGC) 的进展：这是一个基于 MLIR、与 D3D12 深度集成的编译器与运行时，用于把机器学习工作负载表示为计算图并针对硬件逐步 lower 优化。2026 年 10 月 Agility SDK 已在零售版中暴露 MLIR 接口，使硬件驱动可原生对计算图做特化与优化，最终代码生成封装为可执行状态对象中的 MLIR Program，支持大量算子融合并避免中间内存流量。Ignite 2026 上 Windows ML 实验性引入 CGC 作为后端。计划 2027 年初公开预览并完全开源。",
+   "points": [
+    "DXCGC 基于 MLIR 的统一硬件无关 IR，逐步 lower 到目标硬件，通过 D3D12 执行。",
+    "Agility SDK 零售版已暴露 MLIR 接口，驱动可即时特化计算图，实现算子融合并减少中间内存读写。",
+    "编译后的计算图可与现有 D3D12 代码混用，封装为可执行状态对象中的 MLIR Program。",
+    "目标 2027 年初公开预览并完全开源，Windows ML 已实验性接入 CGC 后端。"
+   ],
+   "tags": [
+    "D3D12",
+    "版本发布",
+    "性能优化"
+   ],
+   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -9238,9 +9266,9 @@
   }
  },
  {
-  "id": "ab50e5f7cc70",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
-  "title": "wgpu-core-deps-windows-v31.0.1",
+  "id": "72cd8f515a37",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
+  "title": "wgpu-hal-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -9248,18 +9276,18 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
+   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
    "points": [
-    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
-    "发布说明未列出任何具体功能变更或修复内容。",
-    "该版本与几何内核或 CAD 渲染算法无直接关联。"
+    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
+    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
+    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
    ],
    "tags": [
-    "版本发布",
-    "WebGPU"
+    "WebGPU",
+    "版本发布"
    ],
-   "relevance": 1,
-   "level": "入门"
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -9474,9 +9502,9 @@
   }
  },
  {
-  "id": "72cd8f515a37",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
-  "title": "wgpu-hal-v31.0.1",
+  "id": "ab50e5f7cc70",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-deps-windows-v31.0.1",
+  "title": "wgpu-core-deps-windows-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -9484,18 +9512,18 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
+   "summary": "这是 wgpu 项目的一个补丁版本发布（wgpu-core-deps-windows-v31.0.1），主要针对 Windows 平台的依赖更新。发布说明内容极少，仅标注版本号 v31.0.1，未提供具体变更细节。对学习 GPU 驱动渲染或 CAD 渲染的读者而言，此发布本身没有实质性的技术内容可供学习。",
    "points": [
-    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
-    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
-    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
+    "发布版本为 wgpu-core-deps-windows-v31.0.1，属于 wgpu 的 Windows 依赖包补丁更新。",
+    "发布说明未列出任何具体功能变更或修复内容。",
+    "该版本与几何内核或 CAD 渲染算法无直接关联。"
    ],
    "tags": [
-    "WebGPU",
-    "版本发布"
+    "版本发布",
+    "WebGPU"
    ],
-   "relevance": 2,
-   "level": "进阶"
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {

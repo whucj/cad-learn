@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T03:03:45.576529Z",
+ "generatedAt": "2026-12-28T13:33:18.032309Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -14,8 +14,9 @@
   {
    "name": "arXiv cs.CG 计算几何",
    "topic": "geometry",
-   "ok": false,
-   "error": "网络错误：TimeoutException after 0:00:25.000000: Future not completed"
+   "ok": true,
+   "items": 30,
+   "added": 0
   },
   {
    "name": "arXiv NURBS / B-Rep",
@@ -57,7 +58,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 1,
-   "added": 0
+   "added": 1
   },
   {
    "name": "arXiv cs.GR 图形学",
