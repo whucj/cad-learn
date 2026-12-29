@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T12:56:33.155143Z",
+ "generatedAt": "2026-12-29T20:20:14.240466Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,14 +16,14 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 19
+   "added": 0
   },
   {
    "name": "arXiv NURBS / B-Rep",
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 4
+   "added": 0
   },
   {
    "name": "OCCT Releases",
@@ -65,7 +65,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 16
+   "added": 0
   },
   {
    "name": "Graphics Programming Weekly",
