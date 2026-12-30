@@ -1096,34 +1096,30 @@
   }
  },
  {
-  "id": "b5294e89815a",
-  "url": "https://www.youtube.com/watch?v=4Ry2SXDiTyU",
-  "title": "[video] Parallax Occlusion Mapping Explained – Depth Without Geometry!",
+  "id": "db3d1f3123b4",
+  "url": "https://www.youtube.com/watch?v=wLmLlKhBNsA",
+  "title": "[video] What is a Neural Network, actually?",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-27T04:00:00.000Z",
   "fetched": "2026-12-30T19:50:41.088240Z",
-  "snippet": "• explains parallax occlusion mapping and related techniques such as bump and pixel depth offset\n• demonstrates building a parallax occlusion mapping material in Unreal Engine 5 and compares it with Nanite displacement\n• covers performance costs, optimization options, and practical applications across game art",
+  "snippet": "• introduces neural networks as the building blocks behind modern LLMs\n• explains how they work and how they learn patterns",
   "via": {
    "title": "Graphics Programming weekly - Issue 469 - December 27th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-469/"
   },
   "ai": {
-   "summary": "该视频讲解 Parallax Occlusion Mapping（POM）及其相关的 bump 与 pixel depth offset 技术，演示如何在 Unreal Engine 5 中搭建 POM 材质，并与 Nanite displacement 进行对比。内容涵盖性能开销、优化选项以及游戏美术中的实际应用，核心思路是用深度信息在光栅化阶段伪造表面起伏，从而不增加几何体。",
+   "summary": "这是一段面向大众的科普视频，介绍神经网络作为现代 LLM 的基础构件，解释其如何工作以及如何学习模式。内容属于入门级机器学习科普，不涉及 CAD 几何内核或 GPU 渲染技术。",
    "points": [
-    "解释 POM 如何通过深度图在片元阶段做光线步进，实现无需真实几何的视差遮挡效果",
-    "对比 POM 与 Nanite displacement 在视觉质量与性能成本上的差异",
-    "介绍 pixel depth offset 与 bump 等相关技术的配合使用",
-    "给出性能优化手段与游戏美术中的适用场景"
+    "介绍神经网络的基本概念及其与 LLM 的关系",
+    "解释神经网络如何从数据中学习模式",
+    "属于入门科普，无图形学或几何建模技术细节"
    ],
    "tags": [
-    "着色器",
-    "光栅化",
-    "性能优化",
-    "CAD渲染"
+    "神经渲染"
    ],
-   "relevance": 2,
-   "level": "进阶"
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -1249,30 +1245,34 @@
   }
  },
  {
-  "id": "db3d1f3123b4",
-  "url": "https://www.youtube.com/watch?v=wLmLlKhBNsA",
-  "title": "[video] What is a Neural Network, actually?",
+  "id": "b5294e89815a",
+  "url": "https://www.youtube.com/watch?v=4Ry2SXDiTyU",
+  "title": "[video] Parallax Occlusion Mapping Explained – Depth Without Geometry!",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-27T04:00:00.000Z",
   "fetched": "2026-12-30T19:50:41.088240Z",
-  "snippet": "• introduces neural networks as the building blocks behind modern LLMs\n• explains how they work and how they learn patterns",
+  "snippet": "• explains parallax occlusion mapping and related techniques such as bump and pixel depth offset\n• demonstrates building a parallax occlusion mapping material in Unreal Engine 5 and compares it with Nanite displacement\n• covers performance costs, optimization options, and practical applications across game art",
   "via": {
    "title": "Graphics Programming weekly - Issue 469 - December 27th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-469/"
   },
   "ai": {
-   "summary": "这是一段面向大众的科普视频，介绍神经网络作为现代 LLM 的基础构件，解释其如何工作以及如何学习模式。内容属于入门级机器学习科普，不涉及 CAD 几何内核或 GPU 渲染技术。",
+   "summary": "该视频讲解 Parallax Occlusion Mapping（POM）及其相关的 bump 与 pixel depth offset 技术，演示如何在 Unreal Engine 5 中搭建 POM 材质，并与 Nanite displacement 进行对比。内容涵盖性能开销、优化选项以及游戏美术中的实际应用，核心思路是用深度信息在光栅化阶段伪造表面起伏，从而不增加几何体。",
    "points": [
-    "介绍神经网络的基本概念及其与 LLM 的关系",
-    "解释神经网络如何从数据中学习模式",
-    "属于入门科普，无图形学或几何建模技术细节"
+    "解释 POM 如何通过深度图在片元阶段做光线步进，实现无需真实几何的视差遮挡效果",
+    "对比 POM 与 Nanite displacement 在视觉质量与性能成本上的差异",
+    "介绍 pixel depth offset 与 bump 等相关技术的配合使用",
+    "给出性能优化手段与游戏美术中的适用场景"
    ],
    "tags": [
-    "神经渲染"
+    "着色器",
+    "光栅化",
+    "性能优化",
+    "CAD渲染"
    ],
-   "relevance": 1,
-   "level": "入门"
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -3442,28 +3442,29 @@
   }
  },
  {
-  "id": "0d6063d22a81",
-  "url": "https://www.youtube.com/watch?v=pICak8ZcXZA",
-  "title": "[video] Render: code and test",
+  "id": "78a1dbd22c3f",
+  "url": "https://www.youtube.com/watch?v=T7vcden_eB8",
+  "title": "[video] Fastest Madden Ever! Practical Lessons from Shipping High Frame Rate Sports Rendering",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents a testing workflow for rendering World of Warships Legends across many platforms and presets\n• explains how focused unit and screenshot tests avoid launching the full game\n• discusses techniques and pitfalls to help create deterministic captures",
+  "snippet": "• presents the work behind Madden 27’s performance modes\n• explains practical gains from resolution and shadow scaling, corrected asset settings, CPU job orchestration, PSSR 2 upscaling, and VRR\n• emphasizes the importance of keeping track of frame-time tails and not only averages",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "该视频介绍《World of Warships Legends》渲染管线的测试工作流：通过聚焦的单元测试与截图测试，在不启动完整游戏的情况下验证多平台、多画质预设下的渲染结果，并讨论了实现确定性截图捕获的技术与常见陷阱。内容偏向工程实践与测试流程，而非几何内核或 GPU 渲染算法本身。",
+   "summary": "这是一场关于 Madden 27 高帧率模式实现的技术演讲，介绍在主机上达到高帧率渲染的工程实践。核心手段包括分辨率与阴影缩放、修正资产设置、CPU 任务编排、PSSR 2 超分辨率与 VRR 支持。演讲强调性能评估应关注帧时间尾部（frame-time tails）而非仅看平均值，对实时渲染性能优化有参考价值，但与 CAD 几何内核及 CAD 渲染主题关联较弱。",
    "points": [
-    "用单元测试与截图测试替代启动完整游戏，覆盖多平台与多预设的渲染验证",
-    "强调确定性截图捕获，讨论影响结果一致性的技术与陷阱",
-    "属于渲染工程测试流程，未涉及 B-Rep、网格处理或 GPU 剔除等核心算法"
+    "通过分辨率与阴影缩放、修正资产设置获得实际性能收益",
+    "CPU 任务编排与 PSSR 2 超分、VRR 共同支撑高帧率模式",
+    "强调监控帧时间尾部而非仅平均帧率来评估性能"
    ],
    "tags": [
+    "性能优化",
     "渲染管线",
-    "性能优化"
+    "抗锯齿"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -3501,29 +3502,28 @@
   }
  },
  {
-  "id": "78a1dbd22c3f",
-  "url": "https://www.youtube.com/watch?v=T7vcden_eB8",
-  "title": "[video] Fastest Madden Ever! Practical Lessons from Shipping High Frame Rate Sports Rendering",
+  "id": "0d6063d22a81",
+  "url": "https://www.youtube.com/watch?v=pICak8ZcXZA",
+  "title": "[video] Render: code and test",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-20T04:00:00.000Z",
   "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents the work behind Madden 27’s performance modes\n• explains practical gains from resolution and shadow scaling, corrected asset settings, CPU job orchestration, PSSR 2 upscaling, and VRR\n• emphasizes the importance of keeping track of frame-time tails and not only averages",
+  "snippet": "• presents a testing workflow for rendering World of Warships Legends across many platforms and presets\n• explains how focused unit and screenshot tests avoid launching the full game\n• discusses techniques and pitfalls to help create deterministic captures",
   "via": {
    "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
   },
   "ai": {
-   "summary": "这是一场关于 Madden 27 高帧率模式实现的技术演讲，介绍在主机上达到高帧率渲染的工程实践。核心手段包括分辨率与阴影缩放、修正资产设置、CPU 任务编排、PSSR 2 超分辨率与 VRR 支持。演讲强调性能评估应关注帧时间尾部（frame-time tails）而非仅看平均值，对实时渲染性能优化有参考价值，但与 CAD 几何内核及 CAD 渲染主题关联较弱。",
+   "summary": "该视频介绍《World of Warships Legends》渲染管线的测试工作流：通过聚焦的单元测试与截图测试，在不启动完整游戏的情况下验证多平台、多画质预设下的渲染结果，并讨论了实现确定性截图捕获的技术与常见陷阱。内容偏向工程实践与测试流程，而非几何内核或 GPU 渲染算法本身。",
    "points": [
-    "通过分辨率与阴影缩放、修正资产设置获得实际性能收益",
-    "CPU 任务编排与 PSSR 2 超分、VRR 共同支撑高帧率模式",
-    "强调监控帧时间尾部而非仅平均帧率来评估性能"
+    "用单元测试与截图测试替代启动完整游戏，覆盖多平台与多预设的渲染验证",
+    "强调确定性截图捕获，讨论影响结果一致性的技术与陷阱",
+    "属于渲染工程测试流程，未涉及 B-Rep、网格处理或 GPU 剔除等核心算法"
    ],
    "tags": [
-    "性能优化",
     "渲染管线",
-    "抗锯齿"
+    "性能优化"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -6842,34 +6842,34 @@
   }
  },
  {
-  "id": "7d59a15cf0aa",
-  "url": "https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/",
-  "title": "Neural Radiance Caching in Evolve: benchmarking neural rendering with DirectX Linear Algebra",
+  "id": "62559889faa9",
+  "url": "https://developer.chrome.com/blog/new-in-webgpu-157-160",
+  "title": "What's new in WebGPU (Chrome 157-160)",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-13T04:00:00.000Z",
   "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• adds a Neural Radiance Caching benchmark to Evolve that uses DirectX Linear Algebra for hardware-accelerated inference\n• fuses inference into a single shader and compares Thread, ThreadGroup, and Wave scopes against a software VALU baseline\n• shows LinAlg inference is 4.1x to 9.6x faster than software on the GPUs tested\n• presents a large variation in vendor and driver state",
+  "snippet": "• adds 64-bit unsigned integer atomic min/max through atomic\n• exposes unsafe WebGPU features and adds a flag to force the OpenGL ES backend for compatibility testing\n• ships Dawn stability versioning, Vulkan adapter UUID queries, and an API for Android WebView apps to disable WebGPU",
   "via": {
    "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
   },
   "ai": {
-   "summary": "Evolve 基准测试新增 Neural Radiance Caching (NRC) 项目，利用 DirectX 12 的 Linear Algebra (LinAlg) 在 Shader Model 6.10 下将神经网络推理融合进单个 shader，在 GPU 的 AI 矩阵单元上执行。NRC 用小型 MLP 在线缓存漫反射 GI 与反射的辐射度，每帧推理三次（漫反射 GI、反射、自传播）。测试显示 LinAlg 推理比软件 VALU 实现快 4.1x–9.6x（AMD Thread scope 仅 1.1x），并暴露了厂商与驱动状态差异。",
+   "summary": "Chrome 157-160 的 WebGPU 更新新增 atomic-vec2u-min-max 特性，在 WGSL 中通过 atomic<vec2u> 实现 64 位无符号整数的原子 min/max，典型用途是软件光栅化的可见性缓冲（高 32 位存深度、低 32 位存三角形 ID）。同时新增强制 OpenGL ES 后端的调试 flag、Android WebView 关闭 WebGPU 的 API，以及 Dawn 的稳定版本标记、Vulkan adapter UUID 查询和实验 API 开关。",
    "points": [
-    "NRC 将辐射度缓存存入小型 MLP 权重，每帧在线训练，查询点位于路径第二顶点以降低误差可见性。",
-    "推理完全融合进单个 shader：位置编码、辅助输入编码、全部 MLP 层与输出处理一次完成，输入与中间结果不离开 shader。",
-    "基准只测推理（每帧三次，1440p 下两次半分辨率），刻意排除训练以降低内存带宽噪声。",
-    "LinAlg 推理相对软件实现加速 4.1x–9.6x，但 AMD Thread scope 仅 1.1x，且厂商/驱动差异显著。"
+    "atomic-vec2u-min-max 让 WGSL 在无 64 位整数支持的情况下完成 64 位原子 min/max，可用于可见性缓冲等软件光栅化算法。",
+    "atomic<vec2u> 仅支持 storage read_write 地址空间，且只提供 atomicStoreMin/atomicStoreMax，不返回值、不支持 atomicLoad。",
+    "新增 chrome://flags/#force-webgpu-adapter 可强制使用 OpenGL ES 后端做兼容性测试，chrome://gpu 可显示 unsafe WebGPU 特性。",
+    "Dawn 引入 dawn_version.json 稳定 API 标记、GetStableProcAddress()、allow_experimental_apis 开关，以及 Vulkan adapter 的 device/driver UUID 查询。"
    ],
    "tags": [
-    "神经渲染",
-    "D3D12",
-    "着色器",
-    "全局光照",
-    "性能优化"
+    "WebGPU",
+    "GPU驱动渲染",
+    "版本发布",
+    "光栅化",
+    "Vulkan"
    ],
-   "relevance": 3,
+   "relevance": 4,
    "level": "进阶"
   }
  },
@@ -6997,34 +6997,34 @@
   }
  },
  {
-  "id": "62559889faa9",
-  "url": "https://developer.chrome.com/blog/new-in-webgpu-157-160",
-  "title": "What's new in WebGPU (Chrome 157-160)",
+  "id": "7d59a15cf0aa",
+  "url": "https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/",
+  "title": "Neural Radiance Caching in Evolve: benchmarking neural rendering with DirectX Linear Algebra",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-13T04:00:00.000Z",
   "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• adds 64-bit unsigned integer atomic min/max through atomic\n• exposes unsafe WebGPU features and adds a flag to force the OpenGL ES backend for compatibility testing\n• ships Dawn stability versioning, Vulkan adapter UUID queries, and an API for Android WebView apps to disable WebGPU",
+  "snippet": "• adds a Neural Radiance Caching benchmark to Evolve that uses DirectX Linear Algebra for hardware-accelerated inference\n• fuses inference into a single shader and compares Thread, ThreadGroup, and Wave scopes against a software VALU baseline\n• shows LinAlg inference is 4.1x to 9.6x faster than software on the GPUs tested\n• presents a large variation in vendor and driver state",
   "via": {
    "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
   },
   "ai": {
-   "summary": "Chrome 157-160 的 WebGPU 更新新增 atomic-vec2u-min-max 特性，在 WGSL 中通过 atomic<vec2u> 实现 64 位无符号整数的原子 min/max，典型用途是软件光栅化的可见性缓冲（高 32 位存深度、低 32 位存三角形 ID）。同时新增强制 OpenGL ES 后端的调试 flag、Android WebView 关闭 WebGPU 的 API，以及 Dawn 的稳定版本标记、Vulkan adapter UUID 查询和实验 API 开关。",
+   "summary": "Evolve 基准测试新增 Neural Radiance Caching (NRC) 项目，利用 DirectX 12 的 Linear Algebra (LinAlg) 在 Shader Model 6.10 下将神经网络推理融合进单个 shader，在 GPU 的 AI 矩阵单元上执行。NRC 用小型 MLP 在线缓存漫反射 GI 与反射的辐射度，每帧推理三次（漫反射 GI、反射、自传播）。测试显示 LinAlg 推理比软件 VALU 实现快 4.1x–9.6x（AMD Thread scope 仅 1.1x），并暴露了厂商与驱动状态差异。",
    "points": [
-    "atomic-vec2u-min-max 让 WGSL 在无 64 位整数支持的情况下完成 64 位原子 min/max，可用于可见性缓冲等软件光栅化算法。",
-    "atomic<vec2u> 仅支持 storage read_write 地址空间，且只提供 atomicStoreMin/atomicStoreMax，不返回值、不支持 atomicLoad。",
-    "新增 chrome://flags/#force-webgpu-adapter 可强制使用 OpenGL ES 后端做兼容性测试，chrome://gpu 可显示 unsafe WebGPU 特性。",
-    "Dawn 引入 dawn_version.json 稳定 API 标记、GetStableProcAddress()、allow_experimental_apis 开关，以及 Vulkan adapter 的 device/driver UUID 查询。"
+    "NRC 将辐射度缓存存入小型 MLP 权重，每帧在线训练，查询点位于路径第二顶点以降低误差可见性。",
+    "推理完全融合进单个 shader：位置编码、辅助输入编码、全部 MLP 层与输出处理一次完成，输入与中间结果不离开 shader。",
+    "基准只测推理（每帧三次，1440p 下两次半分辨率），刻意排除训练以降低内存带宽噪声。",
+    "LinAlg 推理相对软件实现加速 4.1x–9.6x，但 AMD Thread scope 仅 1.1x，且厂商/驱动差异显著。"
    ],
    "tags": [
-    "WebGPU",
-    "GPU驱动渲染",
-    "版本发布",
-    "光栅化",
-    "Vulkan"
+    "神经渲染",
+    "D3D12",
+    "着色器",
+    "全局光照",
+    "性能优化"
    ],
-   "relevance": 4,
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -10349,33 +10349,35 @@
   }
  },
  {
-  "id": "f769f873c883",
-  "url": "https://iliyan.com/publications/RegressionMultiMipmaps/",
-  "title": "Regression multi-mipmaps for tessellation-free displacement ray tracing",
+  "id": "0b26f4794308",
+  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
+  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a tessellation-free ray tracing method for triangle meshes with displacement maps\n• casts ray-surface intersection as a 1D scalar root-finding problem using displacement affine regression bounds",
+  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "该论文提出一种无需预细分的位移贴图光线追踪方法，将光线与位移表面的求交转化为一维标量函数求根问题，并利用一种新的数据结构在纹理空间的矩形区域上提供位移仿射回归边界，从而高效求解。相比现有的无细分方法，在最具挑战性的实时路径追踪场景中显著缩短渲染时间，同时保持较低内存占用和轻量预计算。",
+   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
    "points": [
-    "将位移贴图光线求交转化为一维标量函数求根问题，避免预细分。",
-    "提出基于纹理空间矩形区域的位移仿射回归边界数据结构，加速求根过程。",
-    "在实时路径追踪场景中相比无细分最先进方法显著提速。",
-    "保持低内存占用和轻量预计算，兼顾质量与性能。"
+    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
+    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
+    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
+    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
    ],
    "tags": [
-    "光线追踪",
-    "性能优化",
-    "渲染管线"
+    "GPU驱动渲染",
+    "着色器",
+    "D3D12",
+    "版本发布",
+    "光线追踪"
    ],
    "relevance": 3,
-   "level": "专业"
+   "level": "进阶"
   }
  },
  {
@@ -10622,35 +10624,33 @@
   }
  },
  {
-  "id": "0b26f4794308",
-  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
-  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
+  "id": "f769f873c883",
+  "url": "https://iliyan.com/publications/RegressionMultiMipmaps/",
+  "title": "Regression multi-mipmaps for tessellation-free displacement ray tracing",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
+  "snippet": "• presents a tessellation-free ray tracing method for triangle meshes with displacement maps\n• casts ray-surface intersection as a 1D scalar root-finding problem using displacement affine regression bounds",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
+   "summary": "该论文提出一种无需预细分的位移贴图光线追踪方法，将光线与位移表面的求交转化为一维标量函数求根问题，并利用一种新的数据结构在纹理空间的矩形区域上提供位移仿射回归边界，从而高效求解。相比现有的无细分方法，在最具挑战性的实时路径追踪场景中显著缩短渲染时间，同时保持较低内存占用和轻量预计算。",
    "points": [
-    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
-    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
-    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
-    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
+    "将位移贴图光线求交转化为一维标量函数求根问题，避免预细分。",
+    "提出基于纹理空间矩形区域的位移仿射回归边界数据结构，加速求根过程。",
+    "在实时路径追踪场景中相比无细分最先进方法显著提速。",
+    "保持低内存占用和轻量预计算，兼顾质量与性能。"
    ],
    "tags": [
-    "GPU驱动渲染",
-    "着色器",
-    "D3D12",
-    "版本发布",
-    "光线追踪"
+    "光线追踪",
+    "性能优化",
+    "渲染管线"
    ],
    "relevance": 3,
-   "level": "进阶"
+   "level": "专业"
   }
  },
  {
@@ -10994,9 +10994,9 @@
   }
  },
  {
-  "id": "d3099e0ff8bf",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
-  "title": "wgpu-types-v31.0.1",
+  "id": "bd5341eb6289",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
+  "title": "wgpu-naga-bridge-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -11004,14 +11004,16 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
+   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
    "points": [
-    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
-    "页面正文加载失败，未包含实际 changelog 或修复条目",
-    "无法判断是否涉及渲染管线、着色器或性能相关改动"
+    "发布页面未包含任何可读的变更日志或修复说明",
+    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
+    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
+    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
    ],
    "tags": [
     "WebGPU",
+    "着色器",
     "版本发布"
    ],
    "relevance": 2,
@@ -11173,9 +11175,9 @@
   }
  },
  {
-  "id": "bd5341eb6289",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
-  "title": "wgpu-naga-bridge-v31.0.1",
+  "id": "d3099e0ff8bf",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v31.0.1",
+  "title": "wgpu-types-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -11183,16 +11185,14 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
+   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v31.0.1 补丁版本发布说明页面，但页面正文未能加载出实际的变更日志内容，仅包含 GitHub 发布页的通用界面元素与加载错误提示。因此无法从中获知具体修复或新增功能。对 CAD 几何内核与 GPU 渲染方向而言，wgpu 作为 WebGPU 的 Rust 实现属于底层图形 API 生态，但本次发布未提供可评估的技术细节。",
    "points": [
-    "发布页面未包含任何可读的变更日志或修复说明",
-    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
-    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
-    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
+    "发布为 wgpu-types v31.0.1 补丁版本，属 wgpu/WebGPU 生态的 Rust 类型定义 crate",
+    "页面正文加载失败，未包含实际 changelog 或修复条目",
+    "无法判断是否涉及渲染管线、着色器或性能相关改动"
    ],
    "tags": [
     "WebGPU",
-    "着色器",
     "版本发布"
    ],
    "relevance": 2,
@@ -11700,6 +11700,32 @@
   }
  },
  {
+  "id": "911ede9dcad8",
+  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Connor Pedersen",
+  "published": "2026-12-04T16:00:00.000Z",
+  "fetched": "2026-12-04T21:07:27.087498Z",
+  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+  "ai": {
+   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
+   "points": [
+    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
+    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
+    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
+    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "727a66b4c404",
   "url": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
   "title": "GenSS: Generative supersampling for real-time path tracing",
@@ -11723,32 +11749,6 @@
     "性能优化"
    ],
    "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "911ede9dcad8",
-  "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
-  "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Connor Pedersen",
-  "published": "2026-12-04T16:00:00.000Z",
-  "fetched": "2026-12-04T21:07:27.087498Z",
-  "snippet": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
-  "ai": {
-   "summary": "文章介绍 NVIDIA 提出的 Tensor Flop Utilization (TFU)，一种基于 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）而非 FLOPs 公式的 MFU 代理指标，用于在大规模 GPU 集群上衡量计算效率。TFU 避免了 MFU/HFU 在混合精度和模型架构变化下的计算脆弱性，在 6144 块 GB200 上的 MoE 混合 Mamba-Transformer 预训练中与 MFU 平均误差仅 1 个百分点，相关系数 0.98。对 5480 万 GPU 小时的测量显示，通用 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。该方法适用于任何 Tensor Core 工作负载，包括视觉、语音、多模态、推理和强化学习。",
-   "points": [
-    "TFU 利用 GPU 遥测数据（Tensor Core 活动与 SM 时钟比）估算计算效率，无需逐模型计算 FLOPs。",
-    "在 6144 块 GB200 上验证，TFU 与 MFU 平均误差 1 个百分点，相关系数 0.98。",
-    "TFU 规避了混合精度和模型架构变化导致的 MFU 计算问题，适用于多种 Tensor Core 工作负载。",
-    "大规模测量显示 LLM 训练平均 TFU 为 17.2%，最佳调优运行达 30-40%。"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
-   ],
-   "relevance": 2,
    "level": "进阶"
   }
  },
