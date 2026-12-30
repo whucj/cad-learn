@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T23:49:53.155569Z",
+ "generatedAt": "2026-12-30T03:37:53.858195Z",
  "schedule": {
   "every": "4x-daily",
   "label": "每天 4 次",
@@ -16,7 +16,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 3
   },
   {
    "name": "arXiv NURBS / B-Rep",
@@ -37,7 +37,7 @@
    "topic": "geometry",
    "ok": true,
    "items": 10,
-   "added": 0
+   "added": 1
   },
   {
    "name": "CGAL Releases",
@@ -65,7 +65,7 @@
    "topic": "rendering",
    "ok": true,
    "items": 30,
-   "added": 0
+   "added": 5
   },
   {
    "name": "Graphics Programming Weekly",
@@ -84,9 +84,8 @@
   {
    "name": "Aras Pranckevičius 博客",
    "topic": "rendering",
-   "ok": true,
-   "items": 40,
-   "added": 0
+   "ok": false,
+   "error": "网络错误：TimeoutException after 0:00:25.000000: Future not completed"
   },
   {
    "name": "Interplay of Light",
