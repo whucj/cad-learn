@@ -1,5 +1,111 @@
 [
  {
+  "id": "0b67d5c73336",
+  "url": "https://arxiv.org/abs/2612.48186",
+  "title": "DriveWeave: Feed-Forward Dynamic Scene Geometry for Autonomous Driving",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Jiyang Xu",
+  "published": "2026-12-30T10:35:09.000Z",
+  "fetched": "2026-12-31T03:47:00.663215Z",
+  "snippet": "Reconstructing dynamic driving scenes requires jointly modeling 3D geometry and its temporal evolution. Existing paradigms typically estimate geometry and motion independently, lacking explicit mechanisms to couple their evolution and resulting in spatiotemporal scale drift and structural misalignme…",
+  "ai": {
+   "summary": "DriveWeave 提出一种面向自动驾驶的前馈式动态场景几何重建范式，单次前向即可从环视视频预测度量深度、光流、6-DoF 自车运动与 3D Gaussian 基元。为降低稠密 4D 注意力的二次复杂度，论文设计 4D Synchronized Register Attention（4D-SyncAttn），通过视角-帧寄存器同步实现高效全局上下文聚合。同时提出流驱动的时空演化机制，在帧间施加可微的光度与几何互补约束，使几何、运动与 3DGS 渲染流形保持统一且时序一致。实验在多个驾驶基准上取得度量深度、点云重建、自车运动估计与高斯场景渲染的 SOTA 结果，并具备更高的前馈效率。",
+   "points": [
+    "单次前向联合预测度量深度、光流、6-DoF 自车运动与 3D Gaussian 基元，实现几何与运动的耦合建模。",
+    "4D-SyncAttn 利用视角-帧寄存器同步，缓解稠密 4D 注意力的二次复杂度问题。",
+    "流驱动的时空演化机制通过可微光度与几何约束，提升跨帧几何一致性与结构对齐。",
+    "在驾驶基准上于深度估计、点云重建、自车运动与 3DGS 渲染均达到 SOTA。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "76a69f0bedf1",
+  "url": "https://arxiv.org/abs/2612.48008",
+  "title": "The Optimal Dispersion Constant of the Unit Square",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Tianyu Huang",
+  "published": "2026-12-30T08:38:17.000Z",
+  "fetched": "2026-12-31T03:47:00.663215Z",
+  "snippet": "Let $\\operatorname{disp}(N)$ be the infimum, over all sets of $N$ points of the unit square, of the area of the largest open axis-parallel box in the square that contains none of the points. We show that $N\\operatorname{disp}(N)$ tends to $\\varphi^3/\\sqrt{5}=1.894427\\ldots$ as $N\\to\\infty$, where $\\…",
+  "ai": {
+   "summary": "本文研究单位正方形中 N 个点的最优色散问题：定义 disp(N) 为所有 N 点配置中最大空轴平行矩形面积的下确界。作者证明 N·disp(N) 在 N→∞ 时趋于 φ³/√5 ≈ 1.894427（φ 为黄金比例），并证明由黄金比例格点经轴平行正方形截取、缩放至单位正方形的点集达到该极限。这解决了 Kritzinger 与 Wiart 提出的上界最优性猜想，并给出全平面中空盒面积约束下点密度的渐近下界，以及对格点平移有限并的类似不等式。",
+   "points": [
+    "证明 N·disp(N) 的极限为 φ³/√5 ≈ 1.894427，确认 Kritzinger–Wiart 上界的最优性。",
+    "构造基于黄金比例格点的点集，证明其达到该渐近极限。",
+    "将结果推广到全平面：空轴平行盒面积至多 A 时，点密度渐近至少为 φ³/(√5·A)。",
+    "对格点平移的有限并证明了与 Lachmann–Wiart 定理类似的不等式。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "61daaf82889e",
+  "url": "https://arxiv.org/abs/2612.47900",
+  "title": "HighVisc-GS: Physics-Aware Simulation of Highly Viscous Materials with 3D Gaussian Splatting",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Yidan Fan",
+  "published": "2026-12-30T07:15:14.000Z",
+  "fetched": "2026-12-31T03:47:07.754058Z",
+  "snippet": "3D Gaussian Splatting (3DGS) is moving from static reconstruction toward interactive physical simulation, yet visually realistic results are not physically correct. This gap is particularly evident for high-viscosity materials such as honey and dough, which are common in daily life and industry. The…",
+  "ai": {
+   "summary": "HighVisc-GS 提出一种面向高黏度材料（如蜂蜜、面团）的物理感知 3D Gaussian Splatting 框架，旨在解决 3DGS 从静态重建走向交互式物理仿真时视觉真实但物理不正确的问题。其核心是用一个共享参考构型统一物理仿真与高斯外观更新：物理侧采用参考锚定的隐式物质点法（MPM）求解器，在大变形下保持材料连通性；外观侧在同一参考构型中自适应分裂生成粒子驱动的渲染基元，维持变形过程中的视觉连续性。定量验证表明仿真结果与解析参考一致并优于现有高斯仿真方法，且使用独立测量的材料属性后能较好复现真实实验中的流体铺展。",
+   "points": [
+    "提出共享参考构型，将 MPM 物理仿真与 3D Gaussian 外观更新统一在同一坐标系下",
+    "参考锚定的隐式 MPM 求解器在大变形下保持材料连通性，支持跨动作与物理状态的稳定预测",
+    "在同一参考构型中自适应分裂生成粒子驱动渲染基元，保证变形时视觉连续",
+    "定量验证与解析解一致、优于现有高斯仿真方法，并复现真实高黏度流体铺展实验"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "物理仿真"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "fd3f3400e9f3",
+  "url": "https://arxiv.org/abs/2612.47772",
+  "title": "Computational Design of Visuotactile Lattices",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Zhiyong He",
+  "published": "2026-12-30T05:07:58.000Z",
+  "fetched": "2026-12-31T03:47:07.754058Z",
+  "snippet": "Tactile sensing is essential for contact-rich robotic tasks, yet high performance and low-cost fabrication remain difficult to reconcile. Electrical and magnetic sensors can be cheaper, but they often provide limited force sensing or suffer from interference. Vision-based sensors recover rich contac…",
+  "ai": {
+   "summary": "本文提出一种计算设计视触觉晶格（visuotactile lattice）的系统，通过3D打印一体成型的晶格结构将微小杆件应变放大为普通相机可追踪的节点球运动，从而无需嵌入式电子器件或磁体即可实现低成本、高精度的接触力感知。核心方法包括：将杆件建模为支持大旋转的非线性 Timoshenko 梁、将实体节点凝聚为超单元以高效仿真晶格变形；基于该仿真器用稀疏 Gauss-Newton 从节点运动反解接触力；并通过拓扑优化调整晶格几何以最小化力恢复误差或实现指定运动，同时选择节点球颜色以提升相机追踪可靠性。实验表明仿真结果与网格收敛的实体有限元模型一致，反解器在仿真和打印晶格上均能可靠恢复力，优化设计对测量噪声更鲁棒。",
+   "points": [
+    "提出将杆件建模为非线性 Timoshenko 梁、节点凝聚为超单元的晶格仿真方法，兼顾大旋转变形与计算效率",
+    "基于稀疏 Gauss-Newton 的逆求解器从相机观测的节点球运动恢复接触力",
+    "通过拓扑优化定制晶格几何以最小化力恢复误差或实现指定运动，并优化节点球颜色以利追踪",
+    "仿真与实体有限元模型一致，打印晶格实验验证了力恢复的可靠性与抗噪鲁棒性"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
   "id": "dd41ab697221",
   "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.12.30",
   "title": "FreeCAD Development Build weekly-2026.12.30",
@@ -21,6 +127,192 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "b61775dabec1",
+  "url": "https://arxiv.org/abs/2612.47602",
+  "title": "The Minimum Size of a Euclidean Tree Cover",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Boris Chervonenkis",
+  "published": "2026-12-30T02:29:35.000Z",
+  "fetched": "2026-12-31T03:47:00.663215Z",
+  "snippet": "A tree cover of a finite metric space is a family of trees on its point set. The length of each edge is the distance between its endpoints. A cover has stretch at most $C$ if, for every pair of points, the distance between them in at least one of the trees is at most $C$ times their original distanc…",
+  "ai": {
+   "summary": "该论文研究有限度量空间的树覆盖（tree cover）问题：用若干棵树上点集之间的路径距离来近似原始度量，要求拉伸（stretch）有界。作者证明，对任意正整数 d，覆盖 R^d 中所有非空有限子集所需的最少树数恰好为 d，且下界可推广到任意有限维紧度量空间——若存在 k 棵树、拉伸 C 的覆盖，则该空间的 Lebesgue 覆盖维数不超过 k。上界方面，作者为每个有限点集构造 d 棵树，使得任意子集在至少一棵树中的直径不超过其欧氏直径的 C(d) 倍。",
+   "points": [
+    "证明 R^d 中所有非空有限子集的最小树覆盖数为 d，且拉伸上界仅依赖 d。",
+    "下界推广到任意有限维紧度量空间：k 棵树覆盖蕴含 Lebesgue 覆盖维数不超过 k。",
+    "构造性上界：为每个有限点集显式构造 d 棵树，保证任意子集在至少一棵树中直径有界。",
+    "属于纯计算几何/度量几何理论，与 CAD 几何内核及 GPU 渲染无直接关联。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "aaa1d84a7855",
+  "url": "https://arxiv.org/abs/2612.47492",
+  "title": "Horizon4D: Scaling Text-Driven 4D Mesh Generation with Compact Trajectory Voxel Latents",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Zhangyu Jin",
+  "published": "2026-12-29T23:59:23.000Z",
+  "fetched": "2026-12-31T03:47:07.754058Z",
+  "snippet": "Generating realistic 4D mesh animations from text is a significant challenge in 3D content creation. While recent methods achieve promising results, they struggle to generate spatially and temporally complex motions over long sequences. In this paper, we propose Horizon4D, a text-driven framework th…",
+  "ai": {
+   "summary": "Horizon4D 提出一种文本驱动的 4D 网格动画生成框架，针对现有方法难以生成长序列中空间与时间复杂运动的问题。核心是 Trajectory Voxels（T-Voxels）表示，将运动绑定到位置与网格连通性上，使接触表面可独立运动同时保持拓扑一致；并通过时空压缩得到紧凑 latent 空间以支持稠密网格与长序列。作者还构建了 Horizon-1600h 数据集，实验在几何保真度、运动质量和文本对齐上优于基线。",
+   "points": [
+    "提出 T-Voxels 4D 网格表示，将运动与位置和网格连通性绑定，支持接触表面独立运动且拓扑一致",
+    "对 T-Voxels 做时空压缩为紧凑 latent，使稠密网格与长序列生成可扩展",
+    "发布 Horizon-1600h 数据集，时长与多样性超过现有 4D 网格数据集",
+    "支持按顺序文本提示生成连贯长序列，几何保真度、运动质量与文本对齐均优于基线"
+   ],
+   "tags": [
+    "网格处理",
+    "LOD",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "2ce4cb872733",
+  "url": "https://arxiv.org/abs/2612.47451",
+  "title": "Optimal Online Metric Matching on the Line",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Parth Gor",
+  "published": "2026-12-29T22:56:27.000Z",
+  "fetched": "2026-12-31T03:47:00.663215Z",
+  "snippet": "Online minimum-cost metric matching was introduced more than three decades ago by Kalyanasundaram and Pruhs and, independently, by Khuller, Mitchell, and Vazirani, who gave a $(2n-1)$-competitive algorithm for every metric, including the line. On the line, this was later improved to $O(\\log n)$ by G…",
+  "ai": {
+   "summary": "该论文研究直线度量上的在线最小代价匹配问题，长期最优竞争比未知。作者给出一个 O(√log n)-竞争比的随机算法，与 Peserico 和 Scquizzato 的 Ω(√log n) 下界匹配，从而确定了直线上的最优竞争比。该算法仅对经典的 permutation 算法做了轻微修改，分析分为两部分：先将在线代价归约为直线函数上的抽象变分不等式，再用几何论证证明该不等式。",
+   "points": [
+    "给出直线度量上在线最小代价匹配的 O(√log n)-竞争比随机算法，匹配已知下界。",
+    "算法是对 Kalyanasundaram-Pruhs 与 Khuller-Mitchell-Vazirani 所用 permutation 算法的轻微修改。",
+    "分析将在线代价归约为直线函数上的抽象变分不等式，并用几何论证证明。",
+    "结论确定了直线这一基本度量上的最优竞争比。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "566d9792d88b",
+  "url": "https://arxiv.org/abs/2612.47388",
+  "title": "Topological Root Isolation on Spherical Polygons for Exact Circular, Elliptical, and Oblique Cylinder Reconstruction",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Tolga Özaslan",
+  "published": "2026-12-29T21:35:14.000Z",
+  "fetched": "2026-12-31T03:47:00.663215Z",
+  "snippet": "Fitting cylindrical surfaces to three-dimensional point sets is a fundamental problem in computational geometry, computer-aided reverse engineering, and solid modeling. Because the unknown axis orientation introduces non-linearity into the surface constraints, existing approaches rely on iterative n…",
+  "ai": {
+   "summary": "该论文针对三维点集拟合圆柱面时轴方向非线性导致现有方法依赖迭代优化或高次多项式求解的问题，提出一个纯几何与拓扑的精确重建框架。对最小五点集，先给出轮廓可容许性的凸包充要判据，将候选轴限制在单位球面上六对内部不相交的对跖凸球面多边形内；再通过边界轮廓积分（Brouwer degree）与自适应空间划分检测并隔离右圆柱的多个实解。加入更多点后，用球面多边形求交剪除伪分支并单调收缩可行轴搜索空间，同时始终保留真实轴。利用轮廓凸性在可逆平面仿射变换下的不变性，该判据与多点球面多边形求交可直接推广到右椭圆柱，并通过截面几何对偶推广到斜圆柱与斜椭圆柱；最后分析了采样点集在坐标噪声下的几何条件数与扰动敏感性。",
+   "points": [
+    "用凸包充要判据将候选圆柱轴限制在单位球面上六对对跖凸球面多边形内，避免非线性优化与高次多项式求解。",
+    "通过边界轮廓积分（Brouwer degree）结合自适应空间划分，检测并隔离右圆柱的零个、一个或多个实解。",
+    "多点球面多边形求交可剪除伪分支、单调收缩可行轴空间，并借仿射不变性与截面几何对偶推广到椭圆与斜圆柱。",
+    "分析了采样点集在轻微坐标噪声下的几何条件数与扰动敏感性。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性",
+    "曲面求交",
+    "B-Rep"
+   ],
+   "relevance": 4,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "19f4643401e1",
+  "url": "https://arxiv.org/abs/2612.47350",
+  "title": "ShaderArt: Image-Conditioned Shader Code Generation with Vision-Language Models",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Leeyam Gabay",
+  "published": "2026-12-29T20:49:34.000Z",
+  "fetched": "2026-12-31T03:47:07.754058Z",
+  "snippet": "Vision-language models can now translate an image directly into working code, from UI mockups to vector graphics, but one visual domain resists this progress: shaders, the small GPU programs that compute per-pixel color. We show that state-of-the-art models, including GPT and Gemini, generate compil…",
+  "ai": {
+   "summary": "论文指出当前视觉语言模型（GPT、Gemini 等）在图像到 shader 代码生成任务上虽能产出可编译的 GLSL，但渲染结果与目标图像差异很大，原因是训练只把代码当文本监督、从未接触其实际渲染输出。作者提出 ShaderArt：基于 Qwen2.5-VL-7B 做 LoRA 微调，再用 GRPO 强化学习，以渲染结果与目标图像的 CLIP 距离作为奖励提供视觉反馈，并只保留组内最高分与最低分样本的策略梯度以去除中间样本的噪声。同时发布 ShadeSet 数据集，包含 18 万对程序化生成的 GLSL shader 及其静态/动画渲染结果。在测试集上相比 GPT-5.5，CLIP 距离降低 61.1%、像素 L1 距离降低 30.7%，动画 shader 上提升更大，说明视觉 grounding 而非代码流畅度是当前瓶颈。",
+   "points": [
+    "现有 VLM 生成的 shader 代码可编译但渲染结果与目标图像视觉差异大，文本监督无法反映渲染输出。",
+    "ShaderArt 用渲染-对比 CLIP 奖励做 GRPO 强化学习，并只保留组内最高/最低分样本的策略梯度。",
+    "发布 ShadeSet：18 万对 GLSL shader 与渲染结果，覆盖静态与动画构图。",
+    "相比 GPT-5.5，CLIP 距离降 61.1%、像素 L1 降 30.7%，动画 shader 提升更明显。"
+   ],
+   "tags": [
+    "着色器",
+    "神经渲染",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "7a70f338ef30",
+  "url": "https://arxiv.org/abs/2612.47338",
+  "title": "Spacetimer: Space-Time Video Reshooting from Correspondence Alone",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Denis Rozumny",
+  "published": "2026-12-29T20:39:26.000Z",
+  "fetched": "2026-12-31T03:47:07.754058Z",
+  "snippet": "Video models can reshoot a video along a new camera path, but each output frame still shows the same instant as its input frame. We introduce Spacetimer, which follows a new camera path and a time map (the source instant each output frame shows), enabling bullet time, slow motion, reversal and other…",
+  "ai": {
+   "summary": "Spacetimer 提出一种从单目视频中学习时空视频重拍（reshooting）的方法，使输出帧可沿新相机路径并对应任意源时刻，从而实现子弹时间、慢动作、倒放等效果。训练数据由普通单目视频构造：两个移动裁剪窗口充当同步相机，并在不同时刻读取同一裁剪以生成真实素材样本；再用时间重索引的小规模多视角视频补充视差。模型不显式输入相机或时间参数，而是由目标帧的锚视频设定时间、由基于估计深度计算的 token 位置设定相机。在合成与真实多视角真值上，该方法达到或超过现有方法，且无需重训练即可完成视频转立体与手持视频稳定。",
+   "points": [
+    "将视频重拍扩展为同时控制相机路径与时间映射，支持子弹时间、慢动作与倒放。",
+    "用两个移动裁剪窗口从单目视频合成同步多视角训练数据，并以时间重索引的多视角视频补充视差。",
+    "模型以锚视频设定时间、以深度估计得到的 token 位置隐式设定相机，无需显式相机或时间输入。",
+    "在合成与真实多视角真值上匹配或超越现有方法，并可零重训练完成立体转换与视频稳定。"
+   ],
+   "tags": [
+    "神经渲染",
+    "光线追踪"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f8a530b79d3b",
+  "url": "https://arxiv.org/abs/2612.47329",
+  "title": "WiGS: WiFi-Informed Gaussian Splatting for Physically Grounded Reconstruction and Relighting",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Weiying Chen",
+  "published": "2026-12-29T20:34:37.000Z",
+  "fetched": "2026-12-31T03:47:07.754058Z",
+  "snippet": "Physically based inverse rendering with Gaussian splatting estimates geometry, materials, and illumination to enable relighting. However, conductors and dielectrics can exhibit similar appearances under limited illumination, leading to ambiguous material estimates and inaccurate relighting. We prese…",
+  "ai": {
+   "summary": "WiGS 针对基于 Gaussian splatting 的物理逆渲染中导体与电介质在有限光照下外观相似、材质估计歧义的问题，提出联合光学与射频（Wi-Fi）的逆渲染框架。方法将 conductor-aware Gaussian surfel 渲染器与可微 Wi-Fi 前向模型耦合，用重建几何预测依赖材质电磁属性的 RF 散射，并将学到的 RF 导体分数与光学 metalness 对齐，从而在不依赖偏振观测时提供互补材质约束。有偏振数据时，RF 条件门控按推断材质选择性施加 Stokes 监督，减少导体表面的冲突约束并保留电介质线索。三个数据集实验显示材质区分与重光照更均衡。",
+   "points": [
+    "用 Wi-Fi 电磁响应（介电常数、电导率）补充光学逆渲染，缓解导体/电介质材质歧义。",
+    "耦合 conductor-aware Gaussian surfel 渲染器与可微 RF 前向模型，实现联合光学-射频优化。",
+    "RF 导体分数与光学 metalness 对齐，无需偏振观测即可提供材质约束。",
+    "偏振可用时通过 RF 条件门控选择性施加 Stokes 监督，降低冲突约束。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "神经渲染",
+    "PBR",
+    "全局光照"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -974,36 +1266,6 @@
   }
  },
  {
-  "id": "84ee47b4f133",
-  "url": "https://www.jacktollenaar.top/articles/meshblending.html",
-  "title": "Mesh seam smoothing & blending",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-27T04:00:00.000Z",
-  "fetched": "2026-12-30T19:50:41.088240Z",
-  "snippet": "• presents a screen-space post-process that blends seams between adjacent meshes without requiring overlapping geometry\n• detects seams with a per-object ID buffer, mirrors the closest color across the boundary, and lerps based on distance from the seam\n• adds a depth falloff so blending only occurs where surfaces are near each other",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 469 - December 27th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-469/"
-  },
-  "ai": {
-   "summary": "文章提出一种屏幕空间后处理技术，用于平滑相邻网格之间的接缝，无需几何重叠。方法通过为每个对象生成 ID 并渲染到纹理，在屏幕空间检测 ID 变化的接缝位置，然后镜像接缝另一侧的颜色并按距离进行插值混合，同时加入深度衰减以限制混合仅发生在表面接近处。该技术适用于游戏地形等场景的接缝融合，但属于通用渲染后处理，与 CAD 几何内核及 CAD 渲染核心主题关联较弱。",
-   "points": [
-    "使用对象 ID 缓冲检测网格接缝，避免依赖法线变化而误平滑网格内部接缝。",
-    "通过镜像接缝另一侧颜色并基于距离插值实现屏幕空间混合，无需重叠几何。",
-    "加入深度衰减控制混合范围，仅当表面距离接近时生效。",
-    "属于游戏渲染中的通用后处理技巧，与 CAD 几何建模和 CAD 渲染管线关联有限。"
-   ],
-   "tags": [
-    "渲染管线",
-    "着色器",
-    "CAD渲染"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "9fbd22855b60",
   "url": "https://elmseedbug35.pages.dev/tiled-deferred-xbox360/",
   "title": "Tiled Deferred Rendering with dynamic lights on the 7th gen. Part I: Xbox 360",
@@ -1269,6 +1531,36 @@
     "着色器",
     "光栅化",
     "性能优化",
+    "CAD渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "84ee47b4f133",
+  "url": "https://www.jacktollenaar.top/articles/meshblending.html",
+  "title": "Mesh seam smoothing & blending",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-27T04:00:00.000Z",
+  "fetched": "2026-12-30T19:50:41.088240Z",
+  "snippet": "• presents a screen-space post-process that blends seams between adjacent meshes without requiring overlapping geometry\n• detects seams with a per-object ID buffer, mirrors the closest color across the boundary, and lerps based on distance from the seam\n• adds a depth falloff so blending only occurs where surfaces are near each other",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 469 - December 27th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-469/"
+  },
+  "ai": {
+   "summary": "文章提出一种屏幕空间后处理技术，用于平滑相邻网格之间的接缝，无需几何重叠。方法通过为每个对象生成 ID 并渲染到纹理，在屏幕空间检测 ID 变化的接缝位置，然后镜像接缝另一侧的颜色并按距离进行插值混合，同时加入深度衰减以限制混合仅发生在表面接近处。该技术适用于游戏地形等场景的接缝融合，但属于通用渲染后处理，与 CAD 几何内核及 CAD 渲染核心主题关联较弱。",
+   "points": [
+    "使用对象 ID 缓冲检测网格接缝，避免依赖法线变化而误平滑网格内部接缝。",
+    "通过镜像接缝另一侧颜色并基于距离插值实现屏幕空间混合，无需重叠几何。",
+    "加入深度衰减控制混合范围，仅当表面距离接近时生效。",
+    "属于游戏渲染中的通用后处理技巧，与 CAD 几何建模和 CAD 渲染管线关联有限。"
+   ],
+   "tags": [
+    "渲染管线",
+    "着色器",
     "CAD渲染"
    ],
    "relevance": 2,
@@ -3383,36 +3675,6 @@
   }
  },
  {
-  "id": "1ee005ec874e",
-  "url": "https://www.youtube.com/watch?v=DLEItuXaqNw",
-  "title": "[video] Not Your Grandma's HLSL",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• traces the HLSL history from FXC and the DXC fork toward upstream Clang support\n• covers Shader Model 6.10 additions, including shader debugging, clustered geometry, work lists, and more\n• outlines the planned DXIL to SPIR-V transition, compiler migration tooling, and experiments around safer diagnostics",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "该视频梳理了 HLSL 编译器从 FXC 到 DXC 分支、再到上游 Clang 支持的演进历程，并介绍了 Shader Model 6.10 的新特性，包括着色器调试、clustered geometry、work lists 等。内容还涵盖 DXIL 向 SPIR-V 迁移的计划、编译器迁移工具，以及更安全的诊断机制实验。整体偏向着色器语言与编译工具链的现状与路线图，而非几何建模或渲染算法本身。",
-   "points": [
-    "HLSL 编译链从 FXC、DXC 分支走向上游 Clang 支持的历史与现状",
-    "Shader Model 6.10 新增着色器调试、clustered geometry、work lists 等特性",
-    "DXIL 到 SPIR-V 的迁移计划与编译器迁移工具",
-    "围绕更安全诊断机制的实验性工作"
-   ],
-   "tags": [
-    "着色器",
-    "渲染管线",
-    "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "367b09103ccf",
   "url": "https://www.linkedin.com/pulse/wave-optics-glints-brdf-from-research-production-maximilian-tarpini-z6sme/",
   "title": "Wave-Optics Glints BRDF: from Research to Production",
@@ -3524,6 +3786,36 @@
    "tags": [
     "渲染管线",
     "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "1ee005ec874e",
+  "url": "https://www.youtube.com/watch?v=DLEItuXaqNw",
+  "title": "[video] Not Your Grandma's HLSL",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• traces the HLSL history from FXC and the DXC fork toward upstream Clang support\n• covers Shader Model 6.10 additions, including shader debugging, clustered geometry, work lists, and more\n• outlines the planned DXIL to SPIR-V transition, compiler migration tooling, and experiments around safer diagnostics",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "该视频梳理了 HLSL 编译器从 FXC 到 DXC 分支、再到上游 Clang 支持的演进历程，并介绍了 Shader Model 6.10 的新特性，包括着色器调试、clustered geometry、work lists 等。内容还涵盖 DXIL 向 SPIR-V 迁移的计划、编译器迁移工具，以及更安全的诊断机制实验。整体偏向着色器语言与编译工具链的现状与路线图，而非几何建模或渲染算法本身。",
+   "points": [
+    "HLSL 编译链从 FXC、DXC 分支走向上游 Clang 支持的历史与现状",
+    "Shader Model 6.10 新增着色器调试、clustered geometry、work lists 等特性",
+    "DXIL 到 SPIR-V 的迁移计划与编译器迁移工具",
+    "围绕更安全诊断机制的实验性工作"
+   ],
+   "tags": [
+    "着色器",
+    "渲染管线",
+    "版本发布"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -4936,6 +5228,31 @@
   }
  },
  {
+  "id": "88c9c7adfbe4",
+  "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+  "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Shokoufeh Monejzi Kouchak",
+  "published": "2026-12-16T17:00:00.000Z",
+  "fetched": "2026-12-16T21:20:23.581535Z",
+  "snippet": "Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts. Before a team approves one, it needs to...",
+  "ai": {
+   "summary": "NVIDIA 介绍了一种面向 coding agent 的 skill/plugin 安全分发方案：将 skill 打包为带签名的 OCI 制品，发布到 NGC Catalog Registry，并开源 Agent Package Specification 与 SkillEvaluator。团队可在内部 registry 中审核、验证包签名与内嵌 skill 签名后再安装，从而确保开发者拿到的是经批准的精确版本。文章以 cuOpt 数值优化 API skill 为例演示了检索、验签与安装流程。",
+   "points": [
+    "将 skill/plugin 作为版本化 OCI 制品分发，支持内部 registry 与离线环境，避免 agent 直接访问 GitHub。",
+    "每个发布可关联签名、评估报告、SBOM 与 VEX 声明，便于团队审核发布者身份与内容完整性。",
+    "开源 SkillEvaluator 与 Agent Package Specification，用于评估 skill 质量/安全/性能并推动格式标准化。",
+    "以 cuOpt skill 为例演示从 NGC 获取、验证 OCI 包与内嵌 skill 签名并安装到 coding agent 的完整流程。"
+   ],
+   "tags": [
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "入门"
+  }
+ },
+ {
   "id": "ca51a32a9e00",
   "url": "https://developer.nvidia.com/blog/streaming-market-data-at-scale-with-nvidia-holoscan-finance/",
   "title": "Streaming Market Data at Scale with NVIDIA Holoscan Finance",
@@ -4959,31 +5276,6 @@
    ],
    "relevance": 1,
    "level": "进阶"
-  }
- },
- {
-  "id": "88c9c7adfbe4",
-  "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
-  "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Shokoufeh Monejzi Kouchak",
-  "published": "2026-12-16T17:00:00.000Z",
-  "fetched": "2026-12-16T21:20:23.581535Z",
-  "snippet": "Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts. Before a team approves one, it needs to...",
-  "ai": {
-   "summary": "NVIDIA 介绍了一种面向 coding agent 的 skill/plugin 安全分发方案：将 skill 打包为带签名的 OCI 制品，发布到 NGC Catalog Registry，并开源 Agent Package Specification 与 SkillEvaluator。团队可在内部 registry 中审核、验证包签名与内嵌 skill 签名后再安装，从而确保开发者拿到的是经批准的精确版本。文章以 cuOpt 数值优化 API skill 为例演示了检索、验签与安装流程。",
-   "points": [
-    "将 skill/plugin 作为版本化 OCI 制品分发，支持内部 registry 与离线环境，避免 agent 直接访问 GitHub。",
-    "每个发布可关联签名、评估报告、SBOM 与 VEX 声明，便于团队审核发布者身份与内容完整性。",
-    "开源 SkillEvaluator 与 Agent Package Specification，用于评估 skill 质量/安全/性能并推动格式标准化。",
-    "以 cuOpt skill 为例演示从 NGC 获取、验证 OCI 包与内嵌 skill 签名并安装到 coding agent 的完整流程。"
-   ],
-   "tags": [
-    "版本发布"
-   ],
-   "relevance": 1,
-   "level": "入门"
   }
  },
  {
@@ -6936,37 +7228,6 @@
   }
  },
  {
-  "id": "4e3bf81b87f0",
-  "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research",
-  "title": "Anisotropic filtering for neural texture compression",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-13T04:00:00.000Z",
-  "fetched": "2026-12-17T11:09:36.698327Z",
-  "snippet": "• extends feature-pyramid neural texture compression with explicit anisotropic filtering driven by the pixel footprint’s size, shape, and direction\n• places a line of taps along the long axis and blends four grid levels across the short axis, training the decoder against anisotropically filtered targets\n• compares against BC7",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
-  },
-  "ai": {
-   "summary": "AMD 发布研究，将 feature-pyramid 神经纹理压缩（NTC）扩展为支持显式各向异性过滤：根据像素足迹的大小、形状与方向，沿长轴布置采样点并在短轴方向混合四个网格层级，同时以各向异性过滤后的目标训练解码器，并与 BC7 对比。该工作属于神经纹理压缩与 GPU 纹理采样优化方向，与 CAD 几何内核无直接关系。",
-   "points": [
-    "在 feature-pyramid NTC 上加入由像素足迹驱动的显式各向异性过滤",
-    "沿长轴布置采样点、短轴混合四个网格层级以近似各向异性采样",
-    "训练解码器时使用各向异性过滤后的目标图像，并与 BC7 对比",
-    "同期 AMD 提供 D3D12 State Object Compiler 插件以支持 Advanced Shader Delivery"
-   ],
-   "tags": [
-    "神经渲染",
-    "GPU驱动渲染",
-    "性能优化",
-    "D3D12"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "8a78f38c2755",
   "url": "https://www.youtube.com/watch?v=Nid6JQrGEDE",
   "title": "[video] Substrate Performance Indicators - Unreal Substrate - Episode 16",
@@ -7147,6 +7408,37 @@
     "性能优化"
    ],
    "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "4e3bf81b87f0",
+  "url": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research",
+  "title": "Anisotropic filtering for neural texture compression",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-13T04:00:00.000Z",
+  "fetched": "2026-12-17T11:09:36.698327Z",
+  "snippet": "• extends feature-pyramid neural texture compression with explicit anisotropic filtering driven by the pixel footprint’s size, shape, and direction\n• places a line of taps along the long axis and blends four grid levels across the short axis, training the decoder against anisotropically filtered targets\n• compares against BC7",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 467 - December 13th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-467/"
+  },
+  "ai": {
+   "summary": "AMD 发布研究，将 feature-pyramid 神经纹理压缩（NTC）扩展为支持显式各向异性过滤：根据像素足迹的大小、形状与方向，沿长轴布置采样点并在短轴方向混合四个网格层级，同时以各向异性过滤后的目标训练解码器，并与 BC7 对比。该工作属于神经纹理压缩与 GPU 纹理采样优化方向，与 CAD 几何内核无直接关系。",
+   "points": [
+    "在 feature-pyramid NTC 上加入由像素足迹驱动的显式各向异性过滤",
+    "沿长轴布置采样点、短轴混合四个网格层级以近似各向异性采样",
+    "训练解码器时使用各向异性过滤后的目标图像，并与 BC7 对比",
+    "同期 AMD 提供 D3D12 State Object Compiler 插件以支持 Advanced Shader Delivery"
+   ],
+   "tags": [
+    "神经渲染",
+    "GPU驱动渲染",
+    "性能优化",
+    "D3D12"
+   ],
+   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -7644,33 +7936,6 @@
   }
  },
  {
-  "id": "83d80ef77a47",
-  "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
-  "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Richard Thomson",
-  "published": "2026-12-10T17:00:00.000Z",
-  "fetched": "2026-12-10T19:58:32.105928Z",
-  "snippet": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
-  "ai": {
-   "summary": "NVIDIA 发布 MockOptix，一个基于 Google Mock 的 OptiX API 单元测试框架，通过拦截动态加载的 OptiX 函数表，在不执行 GPU 代码的情况下验证主机端对 OptiX API 的调用参数与返回值。文章给出三种工作流：重构前编写特征测试锁定 API 交互、用严格 mock 期望驱动 TDD 开发新功能、以及逐调用注入错误以覆盖失败处理路径。该工具帮助 AI 编码代理安全地重构 OptiX 应用，在 GPU 集成测试前快速发现主机端调用错误。",
-   "points": [
-    "MockOptix 利用 OptiX 动态函数表间接层，用 Google Mock 替换全局 API 实现，实现无需 GPU 的单元测试。",
-    "特征测试可记录现有 OptiX 调用模式，确保 AI 代理重构代码时不改变 API 交互。",
-    "严格 mock 期望支持红/绿/重构 TDD 循环，并可在每个 API 调用点注入错误以测试失败处理。",
-    "提供 Matchers.h 命名匹配器和 OptixCompare.h 比较/诊断打印，简化复杂 OptiX 结构体的断言与失败输出。"
-   ],
-   "tags": [
-    "光线追踪",
-    "性能优化",
-    "GPU驱动渲染"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
   "id": "34c176541e3c",
   "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
   "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
@@ -7719,6 +7984,33 @@
    ],
    "relevance": 2,
    "level": "专业"
+  }
+ },
+ {
+  "id": "83d80ef77a47",
+  "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+  "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Richard Thomson",
+  "published": "2026-12-10T17:00:00.000Z",
+  "fetched": "2026-12-10T19:58:32.105928Z",
+  "snippet": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
+  "ai": {
+   "summary": "NVIDIA 发布 MockOptix，一个基于 Google Mock 的 OptiX API 单元测试框架，通过拦截动态加载的 OptiX 函数表，在不执行 GPU 代码的情况下验证主机端对 OptiX API 的调用参数与返回值。文章给出三种工作流：重构前编写特征测试锁定 API 交互、用严格 mock 期望驱动 TDD 开发新功能、以及逐调用注入错误以覆盖失败处理路径。该工具帮助 AI 编码代理安全地重构 OptiX 应用，在 GPU 集成测试前快速发现主机端调用错误。",
+   "points": [
+    "MockOptix 利用 OptiX 动态函数表间接层，用 Google Mock 替换全局 API 实现，实现无需 GPU 的单元测试。",
+    "特征测试可记录现有 OptiX 调用模式，确保 AI 代理重构代码时不改变 API 交互。",
+    "严格 mock 期望支持红/绿/重构 TDD 循环，并可在每个 API 调用点注入错误以测试失败处理。",
+    "提供 Matchers.h 命名匹配器和 OptixCompare.h 比较/诊断打印，简化复杂 OptiX 结构体的断言与失败输出。"
+   ],
+   "tags": [
+    "光线追踪",
+    "性能优化",
+    "GPU驱动渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
   }
  },
  {
@@ -10349,99 +10641,6 @@
   }
  },
  {
-  "id": "0b26f4794308",
-  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
-  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
-   "points": [
-    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
-    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
-    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
-    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "着色器",
-    "D3D12",
-    "版本发布",
-    "光线追踪"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "15f9416b42f3",
-  "url": "https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/",
-  "title": "DirectStorage 1.4 and the Game Asset Conditioning Library 1.2 are now available",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• announces generally available DirectStorage 1.4 Zstd decompression and Game Asset Conditioning Library 1.2\n• explains CPU or GPU Zstd decompression and GACL techniques for conditioning BCn textures before compression\n• provides NuGet, GitHub, vcpkg, benchmark, and demo paths for integrating the released packages",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "DirectStorage 1.4 和 Game Asset Conditioning Library (GACL) 1.2 正式发布，为 Windows 游戏资产引入 Zstd 压缩支持。DirectStorage 1.4 支持在 CPU 或 GPU 上使用 Zstd 解压，GPU 解压通过 Microsoft 开源 Zstd compute shader 在 D3D12 上实现，并可在加载时反转 GACL 的 shuffle 操作（现包括 BC7）。GACL 1.2 提供 Shuffle（无损）、BLER（有损可调）和 CLER（实验性）三种技术，帮助 BCn 纹理在 Zstd 下获得更高压缩率，其中 BLER 可减少最多 50% 压缩体积且 PSNR 保持 40 dB 以上。这些更新旨在减小游戏包体并提升资产流送效率，同时保持对 GDeflate 的完全支持。",
-   "points": [
-    "DirectStorage 1.4 新增 Zstd 解压，支持 CPU 或 GPU 执行，GPU 路径使用 D3D12 compute shader，并可在加载时反转 GACL 的 shuffle（含 BC7）。",
-    "GACL 1.2 提供 Shuffle（无损，额外减少最多 10%）、BLER（有损可调，最多减少 50% 且 PSNR≥40 dB）和 CLER（实验性，基于机器学习感知度量）三种纹理调理技术。",
-    "GACL 1.2 将 BC7 split mode 移出实验阶段，并新增索引预测编码、重映射等功能以提升压缩率。",
-    "与 AMD、Intel、NVIDIA、Qualcomm 合作优化，部分 GPU 上 Zstd 解压自动回退到 CPU；GDeflate 仍完全支持。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "性能优化",
-    "D3D12",
-    "版本发布"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "401f148d5b7c",
-  "url": "https://www.youtube.com/watch?v=kFwv2a_DEn8",
-  "title": "[video] Programming & Technology | Mattias Liljeson | GPU Submission Strategies | DD 2026",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• explains how GPU submission timing and strategy affect application performance\n• covers recommended submission practices and anti-patterns across differnt OSs’, drivers, and GPUs\n• traces why certain submission choices change observed frame behavior",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该视频讲解 GPU 提交（submission）的时机与策略如何影响应用性能，覆盖不同操作系统、驱动和 GPU 上的推荐做法与反模式，并通过 trace 分析说明某些提交选择为何会改变实际观察到的帧行为。内容聚焦于 CPU 侧向 GPU 提交命令的调度机制，而非几何建模或 CAD 渲染算法本身。对从事 GPU 驱动渲染与性能优化的学习者有参考价值，但属于通用图形管线底层实践。",
-   "points": [
-    "讨论 GPU submission 的时机与策略对帧行为和应用性能的影响",
-    "总结跨 OS、驱动与 GPU 的推荐提交实践与常见反模式",
-    "用 trace 解释特定提交选择为何改变观察到的帧行为",
-    "属于通用 GPU 驱动层性能话题，与 CAD 渲染管线间接相关"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "性能优化",
-    "渲染管线"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "837bcd92d29e",
   "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
   "title": "D3D12 Work Lists",
@@ -10596,31 +10795,34 @@
   }
  },
  {
-  "id": "1b62848f4d35",
-  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
-  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
+  "id": "15f9416b42f3",
+  "url": "https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/",
+  "title": "DirectStorage 1.4 and the Game Asset Conditioning Library 1.2 are now available",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-12-06T04:00:00.000Z",
   "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
+  "snippet": "• announces generally available DirectStorage 1.4 Zstd decompression and Game Asset Conditioning Library 1.2\n• explains CPU or GPU Zstd decompression and GACL techniques for conditioning BCn textures before compression\n• provides NuGet, GitHub, vcpkg, benchmark, and demo paths for integrating the released packages",
   "via": {
    "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
   },
   "ai": {
-   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
+   "summary": "DirectStorage 1.4 和 Game Asset Conditioning Library (GACL) 1.2 正式发布，为 Windows 游戏资产引入 Zstd 压缩支持。DirectStorage 1.4 支持在 CPU 或 GPU 上使用 Zstd 解压，GPU 解压通过 Microsoft 开源 Zstd compute shader 在 D3D12 上实现，并可在加载时反转 GACL 的 shuffle 操作（现包括 BC7）。GACL 1.2 提供 Shuffle（无损）、BLER（有损可调）和 CLER（实验性）三种技术，帮助 BCn 纹理在 Zstd 下获得更高压缩率，其中 BLER 可减少最多 50% 压缩体积且 PSNR 保持 40 dB 以上。这些更新旨在减小游戏包体并提升资产流送效率，同时保持对 GDeflate 的完全支持。",
    "points": [
-    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
-    "涉及纹理导入自动化与游戏内编辑工具",
-    "分享 Vampire Tactics 项目的代码质量与工作流教训",
-    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
+    "DirectStorage 1.4 新增 Zstd 解压，支持 CPU 或 GPU 执行，GPU 路径使用 D3D12 compute shader，并可在加载时反转 GACL 的 shuffle（含 BC7）。",
+    "GACL 1.2 提供 Shuffle（无损，额外减少最多 10%）、BLER（有损可调，最多减少 50% 且 PSNR≥40 dB）和 CLER（实验性，基于机器学习感知度量）三种纹理调理技术。",
+    "GACL 1.2 将 BC7 split mode 移出实验阶段，并新增索引预测编码、重映射等功能以提升压缩率。",
+    "与 AMD、Intel、NVIDIA、Qualcomm 合作优化，部分 GPU 上 Zstd 解压自动回退到 CPU；GDeflate 仍完全支持。"
    ],
    "tags": [
-    "渲染管线"
+    "GPU驱动渲染",
+    "性能优化",
+    "D3D12",
+    "版本发布"
    ],
-   "relevance": 1,
-   "level": "入门"
+   "relevance": 3,
+   "level": "进阶"
   }
  },
  {
@@ -10651,6 +10853,96 @@
    ],
    "relevance": 3,
    "level": "专业"
+  }
+ },
+ {
+  "id": "0b26f4794308",
+  "url": "https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/",
+  "title": "LinAlg Matrix and Shader Model 6.10 are now generally available with Agility SDK 1.621",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• announces retail Agility SDK 1.621 and DXC 1.10.2611 with Shader Model 6.10\n• adds LinAlg Matrix APIs, DebugBreak, cluster intrinsics, per-wave group data, variable groupshared memory, and UAV access to depth\n• releases a redistributable WARP build",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "微软发布 Agility SDK 1.621 与 DXC 1.10.2611，将 Shader Model 6.10 推向正式版。核心新增 LinAlg Matrix，为神经渲染、机器学习等提供跨厂商硬件加速矩阵运算的统一 HLSL API；同时加入 DebugBreak 着色器断点、可变 groupshared 内存、三角形对象位置与 ClusterID 等内建函数，以及 D3D12 深度缓冲 UAV 访问。WARP 首次获得可再分发许可，PIX 首日支持。",
+   "points": [
+    "Shader Model 6.10 正式引入 LinAlg Matrix，统一 HLSL 矩阵 API 以利用各 GPU 厂商的硬件矩阵加速，Traverse Research 报告神经辐射缓存推理提速 4–10 倍。",
+    "新增 DebugBreak 内建函数，可在 PSO 创建时开关断点而无需重新编译着色器前端。",
+    "TriangleObjectPositions 与 ClusterID 内建函数让光线追踪着色器直接读取加速结构中的三角形顶点与簇 ID。",
+    "D3D12 新增深度缓冲 UAV 访问，WARP 1.0.23 首次允许随应用再分发。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "着色器",
+    "D3D12",
+    "版本发布",
+    "光线追踪"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "401f148d5b7c",
+  "url": "https://www.youtube.com/watch?v=kFwv2a_DEn8",
+  "title": "[video] Programming & Technology | Mattias Liljeson | GPU Submission Strategies | DD 2026",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• explains how GPU submission timing and strategy affect application performance\n• covers recommended submission practices and anti-patterns across differnt OSs’, drivers, and GPUs\n• traces why certain submission choices change observed frame behavior",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该视频讲解 GPU 提交（submission）的时机与策略如何影响应用性能，覆盖不同操作系统、驱动和 GPU 上的推荐做法与反模式，并通过 trace 分析说明某些提交选择为何会改变实际观察到的帧行为。内容聚焦于 CPU 侧向 GPU 提交命令的调度机制，而非几何建模或 CAD 渲染算法本身。对从事 GPU 驱动渲染与性能优化的学习者有参考价值，但属于通用图形管线底层实践。",
+   "points": [
+    "讨论 GPU submission 的时机与策略对帧行为和应用性能的影响",
+    "总结跨 OS、驱动与 GPU 的推荐提交实践与常见反模式",
+    "用 trace 解释特定提交选择为何改变观察到的帧行为",
+    "属于通用 GPU 驱动层性能话题，与 CAD 渲染管线间接相关"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "性能优化",
+    "渲染管线"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "1b62848f4d35",
+  "url": "https://www.youtube.com/watch?v=VtRfD6vw3wQ",
+  "title": "[video] How The Hell Do I Make A Pixel-Perfect Game?! - Kamil Kosowski || Pixel Conspiracy",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• presents a practical workflow for creating pixel-art games in Unity\n• covers artist collaboration, project setup, texture import automation, and in-game content creation tools\n• discusses code quality and workflow lessons from developing the Vampire Tactics game",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该视频介绍在 Unity 中制作像素完美（pixel-perfect）像素艺术游戏的实用工作流，涵盖与美术协作、项目设置、纹理导入自动化以及游戏内内容创建工具，并分享开发 Vampire Tactics 过程中的代码质量与工作流经验。内容属于游戏开发工程与美术管线，不涉及 CAD 几何内核或 GPU 驱动渲染。",
+   "points": [
+    "主题是 Unity 像素艺术游戏的制作流程与团队协作",
+    "涉及纹理导入自动化与游戏内编辑工具",
+    "分享 Vampire Tactics 项目的代码质量与工作流教训",
+    "与 B-Rep、NURBS、GPU 剔除等核心方向无关"
+   ],
+   "tags": [
+    "渲染管线"
+   ],
+   "relevance": 1,
+   "level": "入门"
   }
  },
  {
@@ -10994,9 +11286,9 @@
   }
  },
  {
-  "id": "bd5341eb6289",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
-  "title": "wgpu-naga-bridge-v31.0.1",
+  "id": "72cd8f515a37",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
+  "title": "wgpu-hal-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -11004,43 +11296,15 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
+   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
    "points": [
-    "发布页面未包含任何可读的变更日志或修复说明",
-    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
-    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
-    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
+    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
+    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
+    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
    ],
    "tags": [
     "WebGPU",
-    "着色器",
     "版本发布"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "f1eb7f5846cc",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
-  "title": "wgpu-core-v31.0.1",
-  "source": "wgpu Releases",
-  "topic": "general",
-  "author": "cwfitzgerald",
-  "published": "2026-12-05T00:25:12.000Z",
-  "fetched": "2026-12-05T01:08:53.043404Z",
-  "snippet": "Release v31.0.1",
-  "ai": {
-   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
-   "points": [
-    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
-    "页面未渲染出实际变更条目，无法获知具体修复内容",
-    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
-   ],
-   "tags": [
-    "WebGPU",
-    "版本发布",
-    "渲染管线"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -11072,9 +11336,9 @@
   }
  },
  {
-  "id": "72cd8f515a37",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-hal-v31.0.1",
-  "title": "wgpu-hal-v31.0.1",
+  "id": "bd5341eb6289",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-naga-bridge-v31.0.1",
+  "title": "wgpu-naga-bridge-v31.0.1",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -11082,14 +11346,16 @@
   "fetched": "2026-12-05T01:08:53.043404Z",
   "snippet": "Release v31.0.1",
   "ai": {
-   "summary": "这是 wgpu-hal 的 v31.0.1 补丁版本发布页面，但页面正文没有加载出任何实质内容，只有 GitHub 的界面元素和加载错误提示，因此无法得知具体修复或改动。wgpu-hal 是 wgpu 的底层硬件抽象层，对应 Vulkan、D3D12、Metal 等后端。该版本对 CAD 渲染方向只有间接参考价值。",
+   "summary": "这是 wgpu 项目下 wgpu-naga-bridge 的 v31.0.1 补丁版本发布页面，但页面正文只有 GitHub 的加载错误提示，没有列出任何实际的变更内容或修复说明。wgpu-naga-bridge 是连接 wgpu 与 naga 着色器编译器的桥接组件，属于 WebGPU 生态的基础设施。由于缺少发布说明，无法判断本次补丁具体改动了什么。",
    "points": [
-    "发布页面内容缺失，无法确认 v31.0.1 的具体变更",
-    "wgpu-hal 是 wgpu 的底层后端抽象层，涉及 Vulkan、D3D12、Metal",
-    "与几何内核主题无关，对 WebGPU 渲染管线仅有间接参考"
+    "发布页面未包含任何可读的变更日志或修复说明",
+    "wgpu-naga-bridge 是 wgpu 与 naga 着色器编译器之间的桥接层",
+    "该版本为 v31.0.1 补丁版本，推测为小范围修复",
+    "对 CAD 几何内核与 CAD 渲染方向无直接可学习内容"
    ],
    "tags": [
     "WebGPU",
+    "着色器",
     "版本发布"
    ],
    "relevance": 2,
@@ -11249,6 +11515,32 @@
     "WebGPU",
     "Vulkan",
     "D3D12"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f1eb7f5846cc",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v31.0.1",
+  "title": "wgpu-core-v31.0.1",
+  "source": "wgpu Releases",
+  "topic": "general",
+  "author": "cwfitzgerald",
+  "published": "2026-12-05T00:25:12.000Z",
+  "fetched": "2026-12-05T01:08:53.043404Z",
+  "snippet": "Release v31.0.1",
+  "ai": {
+   "summary": "这是 wgpu-core 的 v31.0.1 补丁版本发布说明页面，但页面正文没有加载出实际的变更内容，只显示 GitHub 的标签比较界面和加载错误提示。wgpu-core 是 wgpu（Rust 的 WebGPU 实现）的核心层，负责资源管理、校验与后端调度。由于缺少具体 changelog，无法判断本次修复涉及渲染管线、绑定组还是驱动后端。对关注 WebGPU 与 GPU 驱动渲染的读者，仅能确认版本号更新。",
+   "points": [
+    "发布 wgpu-core v31.0.1 补丁版本，属 WebGPU 实现栈的核心库",
+    "页面未渲染出实际变更条目，无法获知具体修复内容",
+    "wgpu-core 涉及资源校验与后端调度，与 GPU 渲染管线相关"
+   ],
+   "tags": [
+    "WebGPU",
+    "版本发布",
+    "渲染管线"
    ],
    "relevance": 2,
    "level": "进阶"
@@ -13728,32 +14020,6 @@
   }
  },
  {
-  "id": "d418c4f02858",
-  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
-  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Hiral Jasani",
-  "published": "2026-12-01T19:00:00.000Z",
-  "fetched": "2026-12-01T22:57:23.888732Z",
-  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
-  "ai": {
-   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
-   "points": [
-    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
-    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
-    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
-    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
   "id": "634d171c27b9",
   "url": "https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/",
   "title": "NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks",
@@ -13775,6 +14041,32 @@
     "GPU架构",
     "性能优化",
     "版本发布"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "d418c4f02858",
+  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
+  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Hiral Jasani",
+  "published": "2026-12-01T19:00:00.000Z",
+  "fetched": "2026-12-01T22:57:23.888732Z",
+  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
+  "ai": {
+   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
+   "points": [
+    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
+    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
+    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
+    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
    ],
    "relevance": 1,
    "level": "进阶"
@@ -14674,6 +14966,34 @@
   }
  },
  {
+  "id": "524ea888fb08",
+  "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
+  "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• presents the architecture of RAD Debugger’s compiler for interactive watch expressions\n• covers lightweight type keys, evaluation across process, thread, and stack-frame contexts, and iterative yield-and-resume compilation\n• explains a bring-your-own-semantics API that keeps identifier, call, and member-access behavior decoupled from the compiler",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "这是 RAD Debugger 评估编译器（evaluation compiler）的架构演讲，用于在调试会话中解析、编译并解释 watch 表达式。它采用轻量级 type key 做类型检查以应对快速变化的大型类型图，支持在单个表达式内跨调用栈帧、线程和进程等多种上下文求值。其核心是“Bring Your Own Semantics”API：编译器被迭代调用，标识符解析、函数调用、成员访问等语义完全由调用方提供，从而适配不同截止时间与异步模型（UI 线程与调试进程控制线程）。该设计使编译器与调试引擎、UI 层解耦，同时保持表达式语言高度可定制。",
+   "points": [
+    "用轻量级 type key 做类型检查，适应调试中快速变化的大型类型图。",
+    "支持在单个表达式内跨栈帧、线程、进程等多种上下文求值。",
+    "编译器迭代式 yield-and-resume 调用，语义（标识符、调用、成员访问）由调用方注入。",
+    "编译器与调试引擎及 UI 解耦，可按不同线程与异步模型定制编译行为。"
+   ],
+   "tags": [
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "e126d81ebc34",
   "url": "https://gpfault.net/posts/roughness.html",
   "title": "What is 'Roughness' Really?",
@@ -14700,35 +15020,6 @@
     "渲染管线"
    ],
    "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
-  "id": "acfd6fe6daff",
-  "url": "https://costrice.github.io/remedi/",
-  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
-   "points": [
-    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
-    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
-    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
-    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
-   ],
-   "tags": [
-    "PBR",
-    "神经渲染"
-   ],
-   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -14946,30 +15237,31 @@
   }
  },
  {
-  "id": "524ea888fb08",
-  "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
-  "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
+  "id": "acfd6fe6daff",
+  "url": "https://costrice.github.io/remedi/",
+  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents the architecture of RAD Debugger’s compiler for interactive watch expressions\n• covers lightweight type keys, evaluation across process, thread, and stack-frame contexts, and iterative yield-and-resume compilation\n• explains a bring-your-own-semantics API that keeps identifier, call, and member-access behavior decoupled from the compiler",
+  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "这是 RAD Debugger 评估编译器（evaluation compiler）的架构演讲，用于在调试会话中解析、编译并解释 watch 表达式。它采用轻量级 type key 做类型检查以应对快速变化的大型类型图，支持在单个表达式内跨调用栈帧、线程和进程等多种上下文求值。其核心是“Bring Your Own Semantics”API：编译器被迭代调用，标识符解析、函数调用、成员访问等语义完全由调用方提供，从而适配不同截止时间与异步模型（UI 线程与调试进程控制线程）。该设计使编译器与调试引擎、UI 层解耦，同时保持表达式语言高度可定制。",
+   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
    "points": [
-    "用轻量级 type key 做类型检查，适应调试中快速变化的大型类型图。",
-    "支持在单个表达式内跨栈帧、线程、进程等多种上下文求值。",
-    "编译器迭代式 yield-and-resume 调用，语义（标识符、调用、成员访问）由调用方注入。",
-    "编译器与调试引擎及 UI 解耦，可按不同线程与异步模型定制编译行为。"
+    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
+    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
+    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
+    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
    ],
    "tags": [
-    "性能优化"
+    "PBR",
+    "神经渲染"
    ],
-   "relevance": 1,
+   "relevance": 2,
    "level": "进阶"
   }
  },
