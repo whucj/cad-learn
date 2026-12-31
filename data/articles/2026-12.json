@@ -1,5 +1,188 @@
 [
  {
+  "id": "25a23eeb07ae",
+  "url": "https://arxiv.org/abs/2612.49140",
+  "title": "A Near Linear EPTAS for Square Packing in Polygonal Domains",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Reilly Browne",
+  "published": "2026-12-30T18:56:52.000Z",
+  "fetched": "2026-12-31T12:36:10.955966Z",
+  "snippet": "Given a polygonal domain $P$ (possibly with holes) of $n$ vertices, maximum square packing problem seeks to find the maximum number of axis-aligned interior-disjoint unit squares that can fit inside of $P$. The problem was recently proved to be NP-hard even in the case of simple polygons due to Abra…",
+  "ai": {
+   "summary": "该论文研究多边形区域（可含孔洞）内最大轴对齐单位正方形填充问题。该问题已被证明在简单多边形上也是 NP-hard 且不存在 FPTAS，此前仅有针对正交多边形的伪多项式时间近似方案。作者给出任意多边形区域的近线性 EPTAS，在 O_ε(n log n + OPT) 时间内输出至少 (1-ε)OPT 个正方形，并可在 O_ε(n log n) 时间内估计最优值。核心方法是将问题归约为多个不连通 M-2SAT 实例，并证明该连续约束满足问题关于变量与约束数量是固定参数可解的。",
+   "points": [
+    "给出任意多边形区域内最大单位正方形填充的近线性 EPTAS，输出显式正方形集合，时间 O_ε(n log n + OPT)。",
+    "可在 O_ε(n log n) 时间内得到最优值的 (1-ε) 近似估计，区别于离散正方形填充不存在 EPTAS 的结果。",
+    "通过归约到不连通 M-2SAT（变量域为不连通区间并集、约束单调半连续）实现算法。",
+    "证明不连通 M-2SAT 关于变量与约束数量是固定参数可解的，该结果本身具有独立价值。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "fd8dc68ac99b",
+  "url": "https://arxiv.org/abs/2612.49000",
+  "title": "Shape optimization of waveguide junctions with Boundary Integral Neural Networks",
+  "source": "arXiv NURBS / B-Rep",
+  "topic": "geometry",
+  "author": "Mehdi Elasmi",
+  "published": "2026-12-30T18:00:01.000Z",
+  "fetched": "2026-12-31T12:36:14.590668Z",
+  "snippet": "We consider time-harmonic scattering of a guided mode at a two-dimensional junction connecting two semi-infinite waveguides with Dirichlet walls. The problem is reduced to the bounded junction by exact Dirichlet-to-Neumann (DtN) operators on the ports and recast as a direct boundary integral equatio…",
+  "ai": {
+   "summary": "该论文研究二维波导结的时谐散射形状优化问题，目标是在给定频带内最大化透射能量。作者用端口上的精确 Dirichlet-to-Neumann 算子将问题约化到有界结区，并写成直接边界积分方程，用 Boundary Integral Neural Network（BINN）在配点残差上训练来表征未知 Cauchy 数据。波导壁用 NURBS 曲线参数化并与直波导保持 C1 耦合；优化分两阶段：先用接收形状参数和波数的 BINN 作为可微代理做信赖域全局探索，再用前向与伴随 BINN 提供形状梯度做信赖域拟牛顿局部精化。数值实验表明 BINN 能准确复现边界元解（包括强反射结），对尖锐 S 弯在宽带目标加弯曲能量惩罚下得到平滑结型，在设计频带内几乎全透射，并与基于边界元的伴随优化结果一致。",
+   "points": [
+    "用端口精确 DtN 算子把半无限波导散射约化为有界结区的直接边界积分方程，并以 BINN 拟合配点残差。",
+    "波导壁以 NURBS 曲线参数化并保证与直波导的 C1 耦合，形状参数直接作为网络输入。",
+    "两阶段优化：BINN 可微代理做信赖域全局探索，前向/伴随 BINN 形状梯度做拟牛顿局部精化。",
+    "尖锐 S 弯在宽带目标与弯曲能量惩罚下得到平滑结型，透射率接近 1，与边界元伴随优化结果吻合。"
+   ],
+   "tags": [
+    "NURBS",
+    "计算几何",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "cfdfcbc32de2",
+  "url": "https://arxiv.org/abs/2612.48944",
+  "title": "Weighted Multi-Robot Patrolling: Constant-Factor Approximations on Trees",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Soroush Sahraei",
+  "published": "2026-12-30T17:35:38.000Z",
+  "fetched": "2026-12-31T12:36:10.955966Z",
+  "snippet": "We consider the weighted min-max latency multi-robot patrolling problem. Given $n$ sites, each with a weight $w_v > 0$, and $k$ robots, a patrolling schedule specifies the trajectory of each robot over an infinite time horizon. The latency $L_v$ of a site $v$ is the supremum of the lengths of time i…",
+  "ai": {
+   "summary": "本文研究加权 min-max 延迟多机器人巡逻问题：给定带权站点与 k 台机器人，最小化最大加权延迟 max_v w_v L_v。针对树度量，作者给出多项式时间 (2k²+5k+1)-近似，以及运行时间关于输入长度与 1/ε 多项式的 (28k-12+ε)-近似，首次使近似因子只依赖 k 而与权重比 ρ 无关。同时证明树上的加权巡逻对任意固定 k≥1 都是强 NP-hard，并在路径上给出 (4+ε)-近似，改进了此前一维加权情形的 12 倍近似。",
+   "points": [
+    "树度量下给出两个近似算法，近似因子仅依赖机器人数 k，不依赖权重比 ρ",
+    "证明加权巡逻在树上对任意固定 k 均为强 NP-hard，即使权重与边长多项式有界",
+    "路径情形得到 (4+ε)-近似，优于此前 WAFR 2021 的 12 倍近似",
+    "结果属于计算几何/组合优化中的近似算法，与 CAD 几何内核及 GPU 渲染无直接关联"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "60bec1c45fb4",
+  "url": "https://arxiv.org/abs/2612.48892",
+  "title": "City-Mesh3R-v2: Efficient and High-Quality City-Scale 3D Mesh Reconstruction",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Sourav Ghosh",
+  "published": "2026-12-30T17:12:33.000Z",
+  "fetched": "2026-12-31T12:36:17.881088Z",
+  "snippet": "High-fidelity, simulation-ready city-scale 3D mesh reconstruction from multi-view RGB images remains an open challenge due to the scale and geometric complexity of recovering fine-grained urban surfaces solely from 2D image cues. Existing scalable approaches typically adopt hierarchical pipelines ba…",
+  "ai": {
+   "summary": "该论文针对从多视角 RGB 图像重建城市级高保真网格时，现有分层管线（场景分区、分区高斯或网格重建、全局合并）会产生不规则表面与结构畸变的问题，提出 City-Mesh3R-v2 框架。核心方法包括三阶段混合优化策略、细节感知的表面正则化损失，以及边界感知的分区优化与冻结边界支持带，以提升收敛性、几何保真度与表面规整性。实验表明该方法在大规模城市重建基准上取得更高的几何精度与网格质量，网格细化速度相对 City-Mesh3R 最高提升 3 倍，端到端耗时最低。",
+   "points": [
+    "提出三阶段混合优化策略，联合改善收敛性、几何保真度与表面规整性。",
+    "引入细节感知表面正则化损失，抑制局部网格噪声与几何畸变。",
+    "边界感知分区优化与冻结边界支持带稳定网格细化，并带来最高 3 倍加速。",
+    "在大规模城市重建基准上几何精度与网格质量优于现有城市级重建方法。"
+   ],
+   "tags": [
+    "网格处理",
+    "神经渲染",
+    "高斯泼溅",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "d9b584b49bc9",
+  "url": "https://arxiv.org/abs/2612.48847",
+  "title": "What Improves a Native Vector Illustration Generator? An Empirical Study of a Set-Flow Model Developed under 43 Blind Pairwise Tests",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Bo-Kai Liao",
+  "published": "2026-12-30T16:52:13.000Z",
+  "fetched": "2026-12-31T12:36:17.881088Z",
+  "snippet": "We present DreamDraw v40, an open text-to-vector generator that produces layered, editable colour SVG illustrations natively: a 420M-parameter transformer generates an unordered set of path tokens by rectified flow, with no raster model, tracing or templates at generation time. Its training data are…",
+  "ai": {
+   "summary": "DreamDraw v40 是一个原生文本到矢量生成器，用 420M 参数 transformer 通过 rectified flow 直接生成无序的 path token 集合，输出分层可编辑的彩色 SVG，生成阶段不使用栅格模型、描摹或模板。在 MMSVG-Bench 上，视觉语言评判认为其 32% 的绘图清晰，而参数量大 20 倍的 OmniSVG-8B 为 15%；12 名独立评分者的盲测中，插画、通用提示和日常物体上 86–89% 选择 DreamDraw。作者基于 43 次盲测对开发过程做实证分析，发现主要增益来自数据（更好的 teacher、剔除劣质来源），模型放大只在数据清洗后才有收益，架构、损失项与 path codec 改动均无帮助。",
+   "points": [
+    "原生生成无序 path token 集合，直接输出分层可编辑 SVG，无需栅格化或描摹。",
+    "数据质量是主要增益来源：更好的 teacher 与剔除劣质来源，模型放大需在数据清洗后才有收益。",
+    "描述性 caption 有助于长提示清晰度，按噪声水平分解的 held-out loss 揭示了平均损失掩盖的训练增益。",
+    "架构、损失项与 path codec 改动未带来提升，自动指标适合数据过滤但不适合模型选择。"
+   ],
+   "tags": [
+    "版本发布",
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "c23f98f8dea9",
+  "url": "https://arxiv.org/abs/2612.48648",
+  "title": "Bivariate Splines with Two Meeting Totally Interior Edges: A homological presentation and an exact Hilbert-function criterion",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Yicheng Xiao",
+  "published": "2026-12-30T15:29:56.000Z",
+  "fetched": "2026-12-31T12:36:10.955966Z",
+  "snippet": "We study a planar triangulated disk with exactly two totally interior edges meeting at one interior vertex. The Billera-Schenck-Stillman (BSS) complex converts the dimension problem for bivariate splines into the computation of a graded first homology module with finite-dimensional degree pieces. Fo…",
+  "ai": {
+   "summary": "本文研究平面三角剖分盘上恰有两条完全内部边交于同一内部顶点的双变量样条（bivariate splines）维数问题。作者利用 Billera-Schenck-Stillman (BSS) 复形将维数问题转化为计算分级一阶同调模，通过直接余核约化给出修正模的两生成元表示，从而将维数表示为 Schumaker 下界加上该商模的 Hilbert 函数。在显式 syzygetic 分离条件下模可分裂为两条单边贡献之和；耦合情形下则用精确的 Macaulay 矩阵秩（等价于行列式条件）计算修正量，并给出有理数示例与可复现的精确 smoothing-cofactor 基准。该表示对所述两内部边关联模式是无条件成立的，但未推广到含更多完全内部边的三角剖分。",
+   "points": [
+    "将双变量样条维数问题转化为 BSS 复形的分级一阶同调模计算",
+    "给出两条相交完全内部边情形下修正模的两生成元表示，维数等于 Schumaker 下界加商模 Hilbert 函数",
+    "在 syzygetic 分离条件下模分裂为两条单边贡献之和，耦合情形用 Macaulay 矩阵秩精确判定",
+    "提供有理数示例与可复现的精确 smoothing-cofactor 基准验证判据"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "b36581c2098e",
+  "url": "https://arxiv.org/abs/2612.48367",
+  "title": "An $O(nk^{3/2-\\varepsilon})$ Bound for $k$-Sets in Three Dimensions",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Yang Cao",
+  "published": "2026-12-30T12:36:22.000Z",
+  "fetched": "2026-12-31T12:36:10.955966Z",
+  "snippet": "A $k$-set of a finite set $P\\subset\\mathbb{R}^3$ is a subset of $k$ points that a plane strictly separates from the rest of $P$. We prove that $n$ points in $\\mathbb{R}^3$ have $O(nk^{3/2-\\varepsilon})$ $k$-sets for some absolute constant $\\varepsilon>0$ and all $1\\le k\\le n/2$. This improves the $O…",
+  "ai": {
+   "summary": "该论文研究三维点集中 k-set 的组合复杂度上界。作者证明 n 个三维点最多有 O(nk^{3/2-ε}) 个 k-set（ε 为绝对常数），改进了 Sharir、Smorodinsky 与 Tardos 在 2001 年给出的 O(nk^{3/2}) 上界。作为推论，一般位置下奇数 n 点的 halving triangle 数量为 O(n^{5/2-ε})，并给出平面下方点数落在区间 [j, j+b-1] 的三角形数量的更一般上界。",
+   "points": [
+    "证明三维 k-set 数量的新上界 O(nk^{3/2-ε})，优于此前 O(nk^{3/2}) 的结果。",
+    "推论给出一般位置下 halving triangle 数量为 O(n^{5/2-ε})。",
+    "推广到平面下方点数落在 [j, j+b-1] 区间的三角形计数上界。",
+    "属于计算几何组合复杂度理论，与 CAD 几何内核及 GPU 渲染无直接关联。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
   "id": "0b67d5c73336",
   "url": "https://arxiv.org/abs/2612.48186",
   "title": "DriveWeave: Feed-Forward Dynamic Scene Geometry for Autonomous Driving",
@@ -1298,37 +1481,6 @@
   }
  },
  {
-  "id": "d6c11a510f5b",
-  "url": "https://www.youtube.com/watch?v=bl_o9icG4Kg",
-  "title": "[video] What a Flickering Bug Taught Me About GPU Memory",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-27T04:00:00.000Z",
-  "fetched": "2026-12-30T19:50:41.088240Z",
-  "snippet": "• explains how a flickering order-independent-transparency bug came from missing cache coherency\n• shows that without globally coherent or equivalent SPIR-V decorations, a thread can read a stale cached copy after another thread writes\n• extends the lesson to CPU-GPU memory flushes, compiler instruction reordering, and atomic producer-consumer patterns",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 469 - December 27th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-469/"
-  },
-  "ai": {
-   "summary": "该视频讲述一个顺序无关透明（OIT）渲染中的闪烁 bug，其根因是缺少缓存一致性：若没有全局一致的 SPIR-V 内存装饰（如 Coherent/Volatile），一个线程在另一线程写入后仍可能读到过期的缓存副本。作者进一步把这一教训扩展到 CPU-GPU 内存刷新、编译器指令重排以及原子操作的生产者-消费者模式。",
-   "points": [
-    "OIT 闪烁 bug 源于 GPU 缓存一致性问题，而非算法逻辑错误",
-    "SPIR-V 缺少 Coherent/Volatile 等装饰时，线程可能读到过期缓存数据",
-    "讨论了 CPU-GPU 内存刷新与编译器指令重排对同步正确性的影响",
-    "给出原子操作实现生产者-消费者同步的实践要点"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "着色器",
-    "性能优化",
-    "CAD渲染"
-   ],
-   "relevance": 3,
-   "level": "进阶"
-  }
- },
- {
   "id": "96c8b8bce9a0",
   "url": "https://gzhihongwei.github.io/rgbx-sr/",
   "title": "RGB-guided intrinsic super-resolution",
@@ -1564,6 +1716,37 @@
     "CAD渲染"
    ],
    "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "d6c11a510f5b",
+  "url": "https://www.youtube.com/watch?v=bl_o9icG4Kg",
+  "title": "[video] What a Flickering Bug Taught Me About GPU Memory",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-27T04:00:00.000Z",
+  "fetched": "2026-12-30T19:50:41.088240Z",
+  "snippet": "• explains how a flickering order-independent-transparency bug came from missing cache coherency\n• shows that without globally coherent or equivalent SPIR-V decorations, a thread can read a stale cached copy after another thread writes\n• extends the lesson to CPU-GPU memory flushes, compiler instruction reordering, and atomic producer-consumer patterns",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 469 - December 27th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-469/"
+  },
+  "ai": {
+   "summary": "该视频讲述一个顺序无关透明（OIT）渲染中的闪烁 bug，其根因是缺少缓存一致性：若没有全局一致的 SPIR-V 内存装饰（如 Coherent/Volatile），一个线程在另一线程写入后仍可能读到过期的缓存副本。作者进一步把这一教训扩展到 CPU-GPU 内存刷新、编译器指令重排以及原子操作的生产者-消费者模式。",
+   "points": [
+    "OIT 闪烁 bug 源于 GPU 缓存一致性问题，而非算法逻辑错误",
+    "SPIR-V 缺少 Coherent/Volatile 等装饰时，线程可能读到过期缓存数据",
+    "讨论了 CPU-GPU 内存刷新与编译器指令重排对同步正确性的影响",
+    "给出原子操作实现生产者-消费者同步的实践要点"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "着色器",
+    "性能优化",
+    "CAD渲染"
+   ],
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -3675,35 +3858,6 @@
   }
  },
  {
-  "id": "367b09103ccf",
-  "url": "https://www.linkedin.com/pulse/wave-optics-glints-brdf-from-research-production-maximilian-tarpini-z6sme/",
-  "title": "Wave-Optics Glints BRDF: from Research to Production",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-20T04:00:00.000Z",
-  "fetched": "2026-12-21T12:09:38.444810Z",
-  "snippet": "• presents an implementation of wave-optics glints that keeps the colored sparkle missing from conventional microfacet BRDFs\n• explains techniques to reduce the evaluation cost for sampling\n• covers defensive sampling and horizon compensation that keep sample weights bounded while preserving energy at grazing angles",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
-  },
-  "ai": {
-   "summary": "文章介绍了基于波动光学的 glints BRDF 从研究到生产的实现，用于补足传统 microfacet BRDF 缺失的彩色闪烁效果。作者说明了降低采样评估开销的技术，包括防御性采样（defensive sampling）与地平线补偿（horizon compensation），使采样权重保持有界，同时在掠射角下保持能量守恒。",
-   "points": [
-    "提出波动光学 glints BRDF 的生产级实现，恢复传统 microfacet 模型缺失的彩色闪烁。",
-    "通过防御性采样降低评估开销并保持采样权重有界。",
-    "引入地平线补偿，在掠射角下维持能量守恒。"
-   ],
-   "tags": [
-    "PBR",
-    "着色器",
-    "性能优化"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
   "id": "78a1dbd22c3f",
   "url": "https://www.youtube.com/watch?v=T7vcden_eB8",
   "title": "[video] Fastest Madden Ever! Practical Lessons from Shipping High Frame Rate Sports Rendering",
@@ -3819,6 +3973,35 @@
    ],
    "relevance": 2,
    "level": "进阶"
+  }
+ },
+ {
+  "id": "367b09103ccf",
+  "url": "https://www.linkedin.com/pulse/wave-optics-glints-brdf-from-research-production-maximilian-tarpini-z6sme/",
+  "title": "Wave-Optics Glints BRDF: from Research to Production",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-20T04:00:00.000Z",
+  "fetched": "2026-12-21T12:09:38.444810Z",
+  "snippet": "• presents an implementation of wave-optics glints that keeps the colored sparkle missing from conventional microfacet BRDFs\n• explains techniques to reduce the evaluation cost for sampling\n• covers defensive sampling and horizon compensation that keep sample weights bounded while preserving energy at grazing angles",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/"
+  },
+  "ai": {
+   "summary": "文章介绍了基于波动光学的 glints BRDF 从研究到生产的实现，用于补足传统 microfacet BRDF 缺失的彩色闪烁效果。作者说明了降低采样评估开销的技术，包括防御性采样（defensive sampling）与地平线补偿（horizon compensation），使采样权重保持有界，同时在掠射角下保持能量守恒。",
+   "points": [
+    "提出波动光学 glints BRDF 的生产级实现，恢复传统 microfacet 模型缺失的彩色闪烁。",
+    "通过防御性采样降低评估开销并保持采样权重有界。",
+    "引入地平线补偿，在掠射角下维持能量守恒。"
+   ],
+   "tags": [
+    "PBR",
+    "着色器",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -10641,68 +10824,6 @@
   }
  },
  {
-  "id": "837bcd92d29e",
-  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
-  "title": "D3D12 Work Lists",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
-   "points": [
-    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
-    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
-    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
-    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "D3D12",
-    "渲染管线",
-    "性能优化"
-   ],
-   "relevance": 4,
-   "level": "专业"
-  }
- },
- {
-  "id": "c0326f26dd67",
-  "url": "https://arxiv.org/abs/2605.17557",
-  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-12-06T04:00:00.000Z",
-  "fetched": "2026-12-09T07:47:53.522047Z",
-  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
-  },
-  "ai": {
-   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
-   "points": [
-    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
-    "在空间与时间两个维度联合重建 coverage 与 tangent。",
-    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
-    "与现有头发专用降噪器做质量对比，验证重建效果。"
-   ],
-   "tags": [
-    "抗锯齿",
-    "着色器",
-    "神经渲染",
-    "渲染管线"
-   ],
-   "relevance": 2,
-   "level": "专业"
-  }
- },
- {
   "id": "91f20ee76823",
   "url": "https://erfan-ahmadi.github.io/blog/templates-in-gpu-shaders/",
   "title": "Wait, we have templates in GPU shaders?",
@@ -10943,6 +11064,68 @@
    ],
    "relevance": 1,
    "level": "入门"
+  }
+ },
+ {
+  "id": "837bcd92d29e",
+  "url": "https://microsoft.github.io/DirectX-Specs/d3d/WorkLists.html",
+  "title": "D3D12 Work Lists",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• the work in progress spec explains ExecuteIndirect limitiations around PSOs selection on the GPU timeline\n• introduces Work Lists for GPU-driven pipeline selection, per-program indirect layouts, and primary/secondary binding sources in one dispatch\n• describes GPU-resident work records and optional progress and timing instrumentation",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "D3D12 Work Lists 是微软提出的新规范（v0.86），旨在解决 ExecuteIndirect 无法在 GPU 时间线上动态切换 PSO/程序的问题。它引入 GPU 驻留的工作记录、程序表（program table）和主/次级绑定源，允许在单次 dispatch 中根据 GPU 端数据选择管线状态，并支持可选的进度与计时插桩。该特性分为 Tier 1 和 Tier 2，Tier 2 增加了图形主列表等能力，为 GPU 驱动渲染中的大规模 PSO 管理提供了原生支持。",
+   "points": [
+    "Work Lists 允许在 GPU 时间线上动态选择 PSO/程序，弥补 ExecuteIndirect 的不足。",
+    "通过程序表（program table）和主/次级记录布局，实现每个绑定的间接参数源。",
+    "支持 GPU 驻留的工作记录，并可选地提供进度与计时插桩。",
+    "规范定义了 Tier 1 和 Tier 2 特性层级，Tier 2 包含图形主列表等扩展。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "D3D12",
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 4,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "c0326f26dd67",
+  "url": "https://arxiv.org/abs/2605.17557",
+  "title": "Real-Time Neural Hair G-Buffer Anti-Aliasing",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-12-06T04:00:00.000Z",
+  "fetched": "2026-12-09T07:47:53.522047Z",
+  "snippet": "• presents a lightweight neural pipeline for reconstructing strand-based hair G-buffers from undersampled rasterized inputs\n• combines spatial and temporal reconstruction of coverage and tangent with tangent-guided position completion\n• shows result quality comparisions against existing hair-specific denoisers",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 466 - December 6th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-466/"
+  },
+  "ai": {
+   "summary": "该工作针对基于发丝（strand）的头发渲染在欠采样光栅化下 G-Buffer 质量不足的问题，提出一种轻量级神经重建管线。方法结合空间与时间维度重建覆盖度（coverage）与切线（tangent），并利用切线引导的位置补全来恢复发丝几何信息。结果与现有头发专用降噪器进行了质量对比，表明该方案能更有效地从低采样输入重建头发 G-Buffer。",
+   "points": [
+    "从欠采样的光栅化输入重建基于发丝的头发 G-Buffer，降低采样需求。",
+    "在空间与时间两个维度联合重建 coverage 与 tangent。",
+    "用 tangent 引导的位置补全恢复缺失的发丝几何细节。",
+    "与现有头发专用降噪器做质量对比，验证重建效果。"
+   ],
+   "tags": [
+    "抗锯齿",
+    "着色器",
+    "神经渲染",
+    "渲染管线"
+   ],
+   "relevance": 2,
+   "level": "专业"
   }
  },
  {
@@ -14020,6 +14203,32 @@
   }
  },
  {
+  "id": "d418c4f02858",
+  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
+  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+  "source": "NVIDIA Technical Blog",
+  "topic": "rendering",
+  "author": "Hiral Jasani",
+  "published": "2026-12-01T19:00:00.000Z",
+  "fetched": "2026-12-01T22:57:23.888732Z",
+  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
+  "ai": {
+   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
+   "points": [
+    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
+    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
+    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
+    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
+   ],
+   "tags": [
+    "GPU架构",
+    "性能优化"
+   ],
+   "relevance": 1,
+   "level": "进阶"
+  }
+ },
+ {
   "id": "634d171c27b9",
   "url": "https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/",
   "title": "NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks",
@@ -14041,32 +14250,6 @@
     "GPU架构",
     "性能优化",
     "版本发布"
-   ],
-   "relevance": 1,
-   "level": "进阶"
-  }
- },
- {
-  "id": "d418c4f02858",
-  "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
-  "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
-  "source": "NVIDIA Technical Blog",
-  "topic": "rendering",
-  "author": "Hiral Jasani",
-  "published": "2026-12-01T19:00:00.000Z",
-  "fetched": "2026-12-01T22:57:23.888732Z",
-  "snippet": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
-  "ai": {
-   "summary": "NVIDIA 发布面向 agentic 数据处理的参考架构（RA），指出传统部署中存储流量走 BlueField-4 DPU 的 scale-in 网络，每 GPU 仅 12.5 GB/s，而 Parquet 等压缩格式的扫描密集型负载需要至少 35 GB/s 每 GPU，形成带宽瓶颈。方案将计算与存储流量统一放到 scale-out 网络，由 ConnectX SuperNIC 经 Spectrum-X 以太网提供最高 50 GB/s 每 GPU，并结合 RDMA 与 GPUDirect Storage 实现远程存储到 GPU 显存的直接传输。架构提供 Vera RTX PRO 与 Vera CPU 两种配置，并用 cuDF、cuVS 等 CUDA-X 库加速 SQL、向量索引与相似度检索。",
-   "points": [
-    "指出 scale-in 网络每 GPU 12.5 GB/s 与扫描密集型负载所需 35 GB/s 之间的带宽缺口",
-    "将存储与计算流量合并到 scale-out 网络，ConnectX SuperNIC 提供最高 50 GB/s 每 GPU",
-    "采用 RDMA 与 GPUDirect Storage 让数据从远程存储直达 GPU 显存，降低 CPU 开销",
-    "提供 Vera RTX PRO（最多 8 块 RTX PRO 6000 Blackwell）与 Vera CPU 两种配置，并以 cuDF/cuVS 加速数据处理"
-   ],
-   "tags": [
-    "GPU架构",
-    "性能优化"
    ],
    "relevance": 1,
    "level": "进阶"
@@ -14966,30 +15149,94 @@
   }
  },
  {
-  "id": "524ea888fb08",
-  "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
-  "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
+  "id": "3d1139b148e4",
+  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
+  "title": "Being Preemptive With UDIM Atlases",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• presents the architecture of RAD Debugger’s compiler for interactive watch expressions\n• covers lightweight type keys, evaluation across process, thread, and stack-frame contexts, and iterative yield-and-resume compilation\n• explains a bring-your-own-semantics API that keeps identifier, call, and member-access behavior decoupled from the compiler",
+  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "这是 RAD Debugger 评估编译器（evaluation compiler）的架构演讲，用于在调试会话中解析、编译并解释 watch 表达式。它采用轻量级 type key 做类型检查以应对快速变化的大型类型图，支持在单个表达式内跨调用栈帧、线程和进程等多种上下文求值。其核心是“Bring Your Own Semantics”API：编译器被迭代调用，标识符解析、函数调用、成员访问等语义完全由调用方提供，从而适配不同截止时间与异步模型（UI 线程与调试进程控制线程）。该设计使编译器与调试引擎、UI 层解耦，同时保持表达式语言高度可定制。",
+   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
    "points": [
-    "用轻量级 type key 做类型检查，适应调试中快速变化的大型类型图。",
-    "支持在单个表达式内跨栈帧、线程、进程等多种上下文求值。",
-    "编译器迭代式 yield-and-resume 调用，语义（标识符、调用、成员访问）由调用方注入。",
-    "编译器与调试引擎及 UI 解耦，可按不同线程与异步模型定制编译行为。"
+    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
+    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
+    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
+    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
    ],
    "tags": [
-    "性能优化"
+    "CAD渲染",
+    "GPU驱动渲染",
+    "性能优化",
+    "虚拟纹理"
    ],
-   "relevance": 1,
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8a083b5eab09",
+  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
+  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
+   "points": [
+    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
+    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
+    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
+    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
+   ],
+   "tags": [
+    "GPU驱动渲染",
+    "LOD",
+    "剔除",
+    "MeshShader",
+    "CAD渲染"
+   ],
+   "relevance": 4,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "acfd6fe6daff",
+  "url": "https://costrice.github.io/remedi/",
+  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
+  "source": "Graphics Programming Weekly",
+  "topic": "rendering",
+  "published": "2026-11-30T04:00:00.000Z",
+  "fetched": "2026-12-01T08:38:21.115084Z",
+  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
+  "via": {
+   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
+   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
+  },
+  "ai": {
+   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
+   "points": [
+    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
+    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
+    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
+    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
+   ],
+   "tags": [
+    "PBR",
+    "神经渲染"
+   ],
+   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -15024,33 +15271,30 @@
   }
  },
  {
-  "id": "3d1139b148e4",
-  "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
-  "title": "Being Preemptive With UDIM Atlases",
+  "id": "524ea888fb08",
+  "url": "https://www.dgtlgrove.com/p/a-compiler-design-for-debugger-evaluation",
+  "title": "A Compiler Design For Debugger Evaluation — REBASE 2026",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-30T04:00:00.000Z",
   "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains how shared UDIM atlases can prevent Nanite shading bin growth in a dense, procedural world\n• groups related assets behind one virtual-textured master material per domain while retaining independent UV and resolution per tile\n• build a version-controlled UDIM Builder that protects shared texture sets and imports them into Unreal with a single operation\n• release a base version of the developed texture processor tool",
+  "snippet": "• presents the architecture of RAD Debugger’s compiler for interactive watch expressions\n• covers lightweight type keys, evaluation across process, thread, and stack-frame contexts, and iterative yield-and-resume compilation\n• explains a bring-your-own-semantics API that keeps identifier, call, and member-access behavior decoupled from the compiler",
   "via": {
    "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
   },
   "ai": {
-   "summary": "文章讨论在 Nanite 密集开放世界项目中，如何通过共享 UDIM 图集避免着色 bin 数量膨胀。每个资产独立材质实例会导致大量着色 bin 和间接计算调度，即使不可见也产生开销。作者采用每个领域（植被、树木、建筑等）一个支持 UDIM 的主材质，将纹理预先制作到共享 UDIM 图集中，从而将多个资产合并为单个着色 bin。相比传统打包图集，UDIM 无需手动打包、避免接缝问题，并支持每 tile 独立分辨率。",
+   "summary": "这是 RAD Debugger 评估编译器（evaluation compiler）的架构演讲，用于在调试会话中解析、编译并解释 watch 表达式。它采用轻量级 type key 做类型检查以应对快速变化的大型类型图，支持在单个表达式内跨调用栈帧、线程和进程等多种上下文求值。其核心是“Bring Your Own Semantics”API：编译器被迭代调用，标识符解析、函数调用、成员访问等语义完全由调用方提供，从而适配不同截止时间与异步模型（UI 线程与调试进程控制线程）。该设计使编译器与调试引擎、UI 层解耦，同时保持表达式语言高度可定制。",
    "points": [
-    "Nanite 渲染中每个唯一材质对应一个着色 bin，CPU 需为所有可能 bin 启动间接调度，即使被剔除或不可见仍产生开销。",
-    "植被等资产变体多且常含多个材质，导致着色 bin 数量爆炸，是性能瓶颈。",
-    "解决方案：每个领域使用一个支持 UDIM 的主材质，将纹理制作到共享 UDIM 图集，合并为单个着色 bin。",
-    "UDIM 相比打包图集无需手动打包、避免接缝，支持每 tile 独立分辨率，便于团队协作和版本管理。"
+    "用轻量级 type key 做类型检查，适应调试中快速变化的大型类型图。",
+    "支持在单个表达式内跨栈帧、线程、进程等多种上下文求值。",
+    "编译器迭代式 yield-and-resume 调用，语义（标识符、调用、成员访问）由调用方注入。",
+    "编译器与调试引擎及 UI 解耦，可按不同线程与异步模型定制编译行为。"
    ],
    "tags": [
-    "CAD渲染",
-    "GPU驱动渲染",
-    "性能优化",
-    "虚拟纹理"
+    "性能优化"
    ],
-   "relevance": 3,
+   "relevance": 1,
    "level": "进阶"
   }
  },
@@ -15199,67 +15443,6 @@
     "计算几何",
     "性能优化",
     "着色器"
-   ],
-   "relevance": 2,
-   "level": "进阶"
-  }
- },
- {
-  "id": "8a083b5eab09",
-  "url": "https://www.youtube.com/watch?v=uvHhrPY8bwY",
-  "title": "[video] See Through Nanite — How Unreal Engine 5 Draws Billions of Triangles",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• explains Nanite’s cluster hierarchy, staggered simplification, and per-frame selection through pixel-error budgets\n• follows the DAG traversal, hierarchical occlusion culling, persistent compute threads, and visibility-buffer rasterization pipeline\n• shows how subpixel error, packed cluster and triangle identifiers, and hardware and software rasterization let dense source assets render as a view-dependent surface",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该视频讲解 Unreal Engine 5 的 Nanite 虚拟几何系统：通过 cluster 层次结构、交错简化和基于像素误差预算的逐帧选择，结合 DAG 遍历、层次遮挡剔除、持久化 compute 线程与可见性缓冲光栅化，实现数十亿三角形的视图相关渲染。核心在于用亚像素误差控制 LOD、打包 cluster 与三角形 ID，并混合硬件与软件光栅化处理密集源资产。",
-   "points": [
-    "Nanite 用 cluster 层次与交错简化构建 DAG，按像素误差预算逐帧选择可见 cluster。",
-    "渲染管线包含层次遮挡剔除、持久化 compute 线程和 visibility-buffer 光栅化。",
-    "亚像素误差与打包的 cluster/三角形标识符共同决定 LOD 切换与几何细节。",
-    "硬件与软件光栅化结合，使数十亿三角形的源资产可实时渲染。"
-   ],
-   "tags": [
-    "GPU驱动渲染",
-    "LOD",
-    "剔除",
-    "MeshShader",
-    "CAD渲染"
-   ],
-   "relevance": 4,
-   "level": "进阶"
-  }
- },
- {
-  "id": "acfd6fe6daff",
-  "url": "https://costrice.github.io/remedi/",
-  "title": "Single-Image PBR Material Estimation via Reparameterization between Metal and Dielectric Hypotheses",
-  "source": "Graphics Programming Weekly",
-  "topic": "rendering",
-  "published": "2026-11-30T04:00:00.000Z",
-  "fetched": "2026-12-01T08:38:21.115084Z",
-  "snippet": "• introduces ReMeDi for estimating metallic-roughness PBR maps from a single image\n• reparameterizes base color and roughness as blends of separate all-metal and all-dielectric predictions, weighted by the estimated metalness\n• shows comparisons against other solutions",
-  "via": {
-   "title": "Graphics Programming weekly - Issue 465 - November 30th, 2026",
-   "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-465/"
-  },
-  "ai": {
-   "summary": "该论文提出 ReMeDi 方法，从单张图像估计 metallic-roughness PBR 材质贴图。核心问题是 base color 与 metalness 不匹配会导致物理上不合理的材质。方法将 base color 和 roughness 重参数化为全金属与全电介质两种假设下预测值的 metalness 加权混合，并用两个独立网络分别约束每种假设。实验表明在材质精度和重光照保真度上优于现有方法。",
-   "points": [
-    "提出重参数化：base color 和 roughness 由全金属与全电介质两种预测按 metalness 加权混合得到。",
-    "使用两个独立网络分别学习全金属和全电介质假设，确保每种变体符合其假设。",
-    "在 SynTest 和 WildTest 上定量与定性比较，材质精度和重光照效果均优于 SOTA。",
-    "消融实验验证联合预测或单网络双假设仍会导致 base color 与 metalness 不匹配。"
-   ],
-   "tags": [
-    "PBR",
-    "神经渲染"
    ],
    "relevance": 2,
    "level": "进阶"
