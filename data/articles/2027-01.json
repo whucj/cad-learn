@@ -1,5 +1,266 @@
 [
  {
+  "id": "7727dc2e8fac",
+  "url": "https://arxiv.org/abs/2612.51139",
+  "title": "LEGO SAM: Segment Any LEGO Model through Chain of Disassembly",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Jiahao Ge",
+  "published": "2026-12-31T18:49:35.000Z",
+  "fetched": "2027-01-01T13:03:05.297499Z",
+  "snippet": "This paper introduces LEGO SAM, the first 3D segmentation framework for partitioning LEGO models into semantic parts. To start, we formulate LEGO segmentation at atom level with our generalized LEGO-Atomizer to bypass ambiguities in brick-level semantics. We then design a training-free Chain-of-Disa…",
+  "ai": {
+   "summary": "本文提出 LEGO SAM，首个将 LEGO 模型分割为语义部件的 3D 分割框架。方法在 atom 级别建模，用 generalized LEGO-Atomizer 规避 brick 级语义歧义，并设计免训练的 Chain-of-Disassembly（CoD）迭代拆解流程，结合 2D MLLM 的视觉证据与基础 3D 分割模型的结构先验，按多视角一致性逐步取出分割良好的部件。CoD 同时作为数据引擎生成 1.86M atoms、67K 语义部件标注，用于训练端到端快速分割器 LEGO SAM Flash；作者还构建了首个 LEGO 分割基准 LEGO SAM Bench。实验显示其性能领先最强基线 31.18%，并支持语义指令生成、文本引导定位与部件检索等装配感知应用。",
+   "points": [
+    "提出 atom 级 LEGO 分割表示与 generalized LEGO-Atomizer，规避 brick 级语义歧义。",
+    "免训练的 Chain-of-Disassembly 迭代拆解，融合 2D MLLM 视觉证据与 3D 分割先验，利用多视角一致性减少遮挡。",
+    "CoD 作为数据引擎生成大规模标注，训练带 residual adapters 与 atom 级分割头的端到端分割器 LEGO SAM Flash。",
+    "构建首个 LEGO 分割基准 LEGO SAM Bench，性能超最强基线 31.18%。"
+   ],
+   "tags": [
+    "网格处理",
+    "神经渲染"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f8f781ff1af5",
+  "url": "https://arxiv.org/abs/2612.51081",
+  "title": "Post-Training Compression of Triangle Splatting with Geometry-Guided Appearance Coding",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Rezvan Joshaghani",
+  "published": "2026-12-31T18:27:18.000Z",
+  "fetched": "2027-01-01T13:03:05.297499Z",
+  "snippet": "Triangle Splatting represents a scene with millions of triangles, and one trained model takes hundreds of megabytes. This paper proposes a codec that compresses a trained model without training images, cameras, or retraining. The geometry is coded first. The encoder and the decoder then build the sa…",
+  "ai": {
+   "summary": "该论文针对 Triangle Splatting 训练模型体积过大（数百 MB）的问题，提出一种无需训练图像、相机或重训练的后训练压缩编解码器。方法先编码几何，再由编解码器从解码后的三角形构建相同的 octree，并在该不存储的 octree 上变换外观信息。在 13 个场景上，文件平均缩小 21.2 倍，PSNR 平均仅下降 0.28 dB；在相同 PSNR 下文件比 JPEG XL 基线小 47.7%。此外，按 Morton 顺序配对三角形的更简单层次变换可保留 octree 92% 的外观压缩收益，完整文件仅大 2.1%。",
+   "points": [
+    "提出无需训练数据与重训练的后训练压缩编解码器，几何先编码、外观在隐式 octree 上变换",
+    "13 个场景平均压缩 21.2 倍，PSNR 平均下降 0.28 dB",
+    "相同 PSNR 下文件比基于图像的 JPEG XL 基线平均小 47.7%",
+    "Morton 顺序配对三角形的简化层次变换可保留 92% 外观压缩收益，文件仅大 2.1%"
+   ],
+   "tags": [
+    "神经渲染",
+    "网格处理",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "f4e094a2cdb3",
+  "url": "https://arxiv.org/abs/2612.51075",
+  "title": "CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Cosmin Bararu",
+  "published": "2026-12-31T18:24:31.000Z",
+  "fetched": "2027-01-01T13:03:05.297499Z",
+  "snippet": "CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras. It replaces 3DGUT's 7-point Unscented Transform (UT) so wide-angle fisheye, telephoto, and moving sensors used in auto…",
+  "ai": {
+   "summary": "CATCH 提出一种无需训练的保守解析 tile 覆盖层次结构，用于判断 3D Gaussian 在非线性投影与 rolling-shutter 相机下可能覆盖哪些图像 tile，替代 3DGUT 的 7 点 Unscented Transform。它复用抗锯齿已计算的相机导数处理小 splat，对困难投影做几何包围，并用相机实际采样的光线剔除空 tile，从而避免广角鱼眼、长焦和运动传感器下可见几何被误剔除。实验显示在 4K 静态与 rolling-shutter 场景中与未剪枝参考逐像素一致，且比高度优化的 UT 更快，并用 Lean 4 机器验证了 89 条代数与离散命题。",
+   "points": [
+    "用保守解析包围替代 7 点 UT，避免大尺寸、边缘或运动 Gaussian 被错误丢弃。",
+    "复用抗锯齿相机导数并基于实际采样光线剔除空 tile，保证不丢失可见几何。",
+    "在 4K 静态与 rolling-shutter 测试中与参考逐像素一致，剔除与 tile 发射快 3–12%。",
+    "对连续与浮点步骤分别测试，并用 Lean 4 机器检查 89 条代数与离散陈述。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "剔除",
+    "渲染管线",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "66de1c30d81c",
+  "url": "https://arxiv.org/abs/2612.51054",
+  "title": "PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Cosmin Bararu",
+  "published": "2026-12-31T18:15:19.000Z",
+  "fetched": "2027-01-01T13:03:05.297499Z",
+  "snippet": "PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones. Sensor simulation for driving, aerial autonomy, and robotic…",
+  "ai": {
+   "summary": "PrefixSplat 提出一种免训练的 3D Gaussian Splatting 层次细节（LOD）算法，面向自动驾驶、无人机等多相机共享同一场景的渲染场景。它按空间块对原始 splat 排序一次，各相机从块首读取并在所需位置截断，使最长请求自然包含较短请求，从而共享 LOD 范围。实验显示，在相同渲染预算下，该方法比 PRoGS 等基线降低感知误差，并减少 25.7–29.8% 的原始记录存储；在 L40S 上，11 路同步 4K 相机以共享场景达到中位 51–52 FPS。",
+   "points": [
+    "按空间块对原始 splat 排序，实现多相机共享的免训练 LOD，避免为每级存储副本或重训练。",
+    "四相机测试中，在相同每块计数下，平均感知误差低于块匹配的 PRoGS，且共享范围节省 25.7–29.8% 原始记录。",
+    "用每块 4 字节的下凸包摘要指导升级时机，并在离线测试中优于屏幕密度、离散层级和误差曲线等选择规则。",
+    "单次轻量可见性 pass 在匹配 GPU 时间下平均降低前景误差 10.1%，11 路 4K 相机共享场景达 51–52 FPS。"
+   ],
+   "tags": [
+    "高斯泼溅",
+    "LOD",
+    "GPU驱动渲染",
+    "性能优化"
+   ],
+   "relevance": 3,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "3513ddae33d9",
+  "url": "https://arxiv.org/abs/2612.51048",
+  "title": "Circular Topological Transforms: Geometric Chirality with Completeness",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Jorge Luiz Franco",
+  "published": "2026-12-31T18:12:25.000Z",
+  "fetched": "2027-01-01T13:02:58.334403Z",
+  "snippet": "Geometric graphs such as point clouds, 3D shapes, and molecular conformations require representations that are both (1) \\emph{$\\operatorname{SE}(n)$-complete}, that representations agree if and only if they differ only by translations and rotations, and (2) \\emph{chirality-aware}, that distinct geom…",
+  "ai": {
+   "summary": "该论文针对几何图（点云、3D 形状、分子构象）表示中难以同时满足 SE(n)-完备性与手性感知的问题，提出 Circular Topological Transforms（CIRCUiT）方法。其核心思路是将持久同调变换（PHT）等可容许的单射方向变换组织为对真旋转不变的有序环形扫描，而反射会在适当离散化下反转扫描方向，从而同时获得 SE(n)-完备性与手性区分能力。作者还证明群平均与最佳方向规范化两种朴素对称化方案无法检测手性。将方法应用于 PHT 得到的 Circ-PHT 在多个分子基准上实现完美的手性敏感检索，并能捕捉长程手性，且无需像等变 Transformer 那样增加图密度。",
+   "points": [
+    "提出 CIRCUiT 框架，把 PHT 等单射方向变换转为 SE(n)-完备且手性感知的表示。",
+    "通过有序环形扫描实现旋转不变、反射反转，从而区分几何体与其镜像。",
+    "证明群平均和最佳方向规范化两种朴素对称化方法无法检测手性。",
+    "Circ-PHT 在分子基准上实现完美手性敏感检索，且不增加图密度。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性",
+    "拓扑变换"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "f5c2c62b6f48",
+  "url": "https://arxiv.org/abs/2612.51025",
+  "title": "Translation lattices and normal forms for tilings of the plane by regular polygons",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Pedro Zühlke",
+  "published": "2026-12-31T18:05:46.000Z",
+  "fetched": "2027-01-01T13:02:58.334403Z",
+  "snippet": "Soto Sánchez, Weyrich, Medeiros e Sá and de Figueiredo have represented the periodic edge-to-edge tilings of the plane by regular polygons through small matrices of integers. The first two rows of such a matrix are translations that preserve the tiling, and the other rows are vertices, called seeds.…",
+  "ai": {
+   "summary": "本文研究正多边形周期边对边平面铺砌的整数矩阵表示，该表示的前两行为保持铺砌的平移向量，其余行为种子顶点。作者给出了平移对可出现的充要条件（前两行子式满足一个线性等式和五个不等式），并构造了三角形与正方形铺砌来证明；同时定义了矩阵的标准形，可在 O(n log n + log M) 次整数运算内判定两个矩阵是否表示相似等价的铺砌，并判定矩阵是否有效、求出铺砌的全部对称性。精确算术实现已应用于 97648 个铺砌。",
+   "points": [
+    "给出平移对可出现的充要条件：前两行子式满足一个线性等式与五个不等式。",
+    "构造三角形与正方形铺砌证明条件充分性，种子数由子式线性决定。",
+    "定义矩阵标准形，判定两个矩阵是否表示相似等价的铺砌。",
+    "算法同时判定矩阵有效性并求出铺砌全部对称性，复杂度 O(n log n + log M)。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "aa20830a2bdb",
+  "url": "https://arxiv.org/abs/2612.50687",
+  "title": "Optimal Segment-to-Segment Guarding in Simple Polygons",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Arash Vaezi",
+  "published": "2026-12-31T15:23:08.000Z",
+  "fetched": "2027-01-01T13:02:58.334403Z",
+  "snippet": "Visibility is inherently continuous and may not admit finite discretization. The bounded diameter ratio $(DR)$ captures the width imbalance of a simple polygon $(P)$ with respect to the visibility of a segment. We show that polynomially bounded diameter ratio is a structural condition that guarantee…",
+  "ai": {
+   "summary": "该论文研究简单多边形中线段到线段可见性（segment-to-segment visibility）的离散化与最优守卫选取问题。作者提出有界直径比（diameter ratio, DR）这一结构条件，证明当 DR = poly(n) 时，线段可见性可被有限且多项式规模的离散化表示，并可在一条线段上选取最优守卫集合覆盖另一条线段。论文同时给出匹配的下界，说明该条件在保证有限多项式规模输出方面有时是必要的。",
+   "points": [
+    "提出直径比 DR 刻画简单多边形中线段可见性的宽度不平衡程度。",
+    "证明 DR = poly(n) 是线段可见性存在有限多项式规模离散化的充分条件。",
+    "在 DR = poly(n) 条件下可求得一条线段上的最优守卫集合以覆盖另一条线段。",
+    "给出匹配下界，表明该结构条件在部分情形下是必要的。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "13c48b9e4039",
+  "url": "https://arxiv.org/abs/2612.50654",
+  "title": "A third component does not reduce the minimum length of an interior barrier for the square",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Zehua Li",
+  "published": "2026-12-31T15:06:01.000Z",
+  "fetched": "2027-01-01T13:02:58.334403Z",
+  "snippet": "A subset of the unit square is an interior barrier if it meets every line that meets the square. We prove that the least length of such a barrier with at most three components is $(2+\\sqrt{3})/\\sqrt{2}$, attained by the classical two-component construction. We also characterize all cases of equality…",
+  "ai": {
+   "summary": "该论文研究单位正方形内“内部屏障”（interior barrier）的最小长度问题：内部屏障是单位正方形的子集，需与每条穿过正方形的直线相交。作者证明，当屏障至多由三个连通分量组成时，其最小长度仍为 (2+√3)/√2，由经典的双分量构造达到；并刻画了所有取等情形。结论是：任何极小化构造都由两个正长度分量和至多一个孤立点组成；若要求三个分量均为正长度，则下确界不变但无法达到。",
+   "points": [
+    "证明至多三个分量的内部屏障最小长度仍为 (2+√3)/√2，与经典双分量构造相同。",
+    "刻画所有取等情形：极小化构造由两个正长度分量和至多一个孤立点组成。",
+    "若强制三个分量均为正长度，则下确界不变但不可达到。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "457599272247",
+  "url": "https://arxiv.org/abs/2612.50562",
+  "title": "Carving Segments out of the Plane with Branch Decompositions",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Vera Chekan",
+  "published": "2026-12-31T14:18:32.000Z",
+  "fetched": "2027-01-01T13:02:58.334403Z",
+  "snippet": "In the Maximum Independent Set of Segments (MISS) problem, we are given a set of segments in the plane and the objective is to select a subset of non-intersecting segments that has maximum size. More generally, the segments may have assigned weights and the goal becomes to find a solution of maximum…",
+  "ai": {
+   "summary": "本文研究平面线段最大独立集（MISS）问题，即从给定线段集合中选出最多互不相交的线段（加权版本为最大权重）。作者用分支分解（branch decomposition）重新分析已有的 PTAS，建立了结构图论与几何动态规划算法之间的新联系，并将结论推广到线段方向来自固定方向集合且长度比有界的情形。同时给出了更强的 NP-hard 性结果，即使对单位长度的轴平行线段也成立。",
+   "points": [
+    "用 branch decomposition 给出 MISS 的 PTAS 的替代分析，连接结构图论与几何动态规划。",
+    "将 PTAS 推广到加权 MISS，条件是线段方向来自固定方向集合且长度比有界。",
+    "证明单位长度轴平行线段的 MISS 仍为 NP-hard，强化了已有下界。"
+   ],
+   "tags": [
+    "计算几何",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "2c2f7cc2e0af",
+  "url": "https://arxiv.org/abs/2612.50436",
+  "title": "Towards proving R(5, 5) = 43: A reduction to three completion problems on K43",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Liyun Dai",
+  "published": "2026-12-31T13:07:37.000Z",
+  "fetched": "2027-01-01T13:03:05.297499Z",
+  "snippet": "We reduce the conjecture $R(5,5)=43$ to three explicit edge-colouring problems on $K_{43}$. Each asks whether a partial colouring can be completed without a monochromatic $K_5$, subject to degree bounds. The largest degree in either colour must be 22, 23 or 24. We fix 129 of the 903 pairs in each of…",
+  "ai": {
+   "summary": "本文把 Ramsey 数猜想 R(5,5)=43 归约为 K43 上三个显式的边着色补全问题：在给定度数上界（22、23 或 24）下，判断部分着色能否补全为不含单色 K5 的完全着色。关键计算步骤证明 K18 的每个避免红色 K5 与蓝色 K4 的红蓝着色都包含一个固定的 40 对公共模式，该步骤使用 1584 个证书并由两个独立检查器验证。作者还给出避免该计算的第二种归约，并用 Lean 4 验证了两个等价性。三个补全问题仍未解决。",
+   "points": [
+    "将 R(5,5)=43 归约为 K43 上三个带度数约束的边着色补全问题，猜想成立当且仅当三者均无解。",
+    "关键计算步骤用 1584 个证书证明 K18 着色中必然出现固定的 40 对公共模式，并由两个独立检查器交叉验证。",
+    "第二种归约绕开该计算，固定 115、115、184 对边，并复用已发表的 24 阶分类结果。",
+    "Lean 4 形式化验证了两个等价性，但三个补全问题本身仍为开放问题。"
+   ],
+   "tags": [
+    "计算几何"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
   "id": "d719b0a0906b",
   "url": "https://arxiv.org/abs/2612.50153",
   "title": "The Next Step in 3D Generation Post-Training",
