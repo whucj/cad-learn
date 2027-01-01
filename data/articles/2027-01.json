@@ -1,0 +1,189 @@
+[
+ {
+  "id": "d719b0a0906b",
+  "url": "https://arxiv.org/abs/2612.50153",
+  "title": "The Next Step in 3D Generation Post-Training",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Cao Duy",
+  "published": "2026-12-31T09:54:52.000Z",
+  "fetched": "2027-01-01T03:53:30.552933Z",
+  "snippet": "Post-training has become an effective approach for aligning generative models with human preferences and task-specific objectives, yet its application to 3D generation remains limited. Existing methods primarily target text-to-3D generation, support only specific model architectures, and rely on ins…",
+  "ai": {
+   "summary": "本文提出 Next3DGen，一个面向 3D 生成模型后训练（post-training）的统一框架，支持文本条件与图像条件生成，并覆盖单阶段与多阶段模型架构。方法上系统调研了高效 RL 算法，基于明确的 3D 生成质量准则构建奖励管线；对图像到 3D 生成，在参考对齐视角及其对跖视角上施加互补奖励以改善未观测区域；对多阶段生成器提出树状 rollout，通过分阶段信用分配联合优化几何与纹理。实验表明其在视觉质量、条件对齐和 3D 合理性上稳定优于预训练模型与现有后训练方法，同时保持训练效率。",
+   "points": [
+    "提出统一的 3D 生成后训练框架，兼容文本/图像条件与单阶段/多阶段模型",
+    "基于显式质量准则设计奖励管线，并采用高效 RL 算法降低训练成本",
+    "图像到 3D 场景用参考视角与对跖视角的互补奖励改善不可见区域",
+    "多阶段生成器采用树状 rollout 与分阶段信用分配联合优化几何和纹理"
+   ],
+   "tags": [
+    "神经渲染",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "8ed80233784a",
+  "url": "https://arxiv.org/abs/2612.50053",
+  "title": "Mask Fields in Video Diffusion Transformers: Diagnosing and Calibrating Internal Localization for Training-Free Editing",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Tong Zhang",
+  "published": "2026-12-31T08:34:15.000Z",
+  "fetched": "2027-01-01T03:53:30.552933Z",
+  "snippet": "Training-free video editors often turn subject-token cross-attention from a hand-picked block into a spatio-temporal mask restricting where generation may change. Probing video diffusion transformers across blocks, backbones, and model scales reveals this signal does not behave like a coherent mask;…",
+  "ai": {
+   "summary": "该论文研究免训练视频编辑中，视频扩散 Transformer 的主体 token 交叉注意力无法形成稳定掩码的问题：注意力信号在空间上碎裂成孤岛、在帧间剧烈抖动，且手工选层启发式会失效。作者提出 MAFIC 框架，利用编辑流程已有的前向传播信号，按前景-背景分离度给各层打分，用相邻 token 自注意力亲和度做局部扩散以合并空间碎片，并用零相位双向指数滤波对齐相邻帧。在 FiVE 和 TGVE-2023 上，MAFIC 同时提升了掩码的空间重叠度与时间稳定性，减少背景泄漏，并允许 FlowDirector 去掉速度平均以降低延迟。",
+   "points": [
+    "揭示视频扩散 Transformer 的主体 token 交叉注意力是碎裂且帧间抖动的潜在场，而非连贯掩码。",
+    "区分可修复的空间碎片/时间抖动与不可修复的前景-背景分离缺失，后者必须靠层选择解决。",
+    "MAFIC 用层打分、局部注意力传导扩散和零相位双向指数滤波完成免训练掩码场校准。",
+    "在 FiVE 与 TGVE-2023 上同时改善空间重叠与时间稳定性，并支持去掉速度平均以降低延迟。"
+   ],
+   "tags": [
+    "神经渲染",
+    "版本发布"
+   ],
+   "relevance": 1,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "0aa5b7889a51",
+  "url": "https://arxiv.org/abs/2612.49574",
+  "title": "Optimal Homology in Codimension One over the Integers is Network Flow",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Bala Krishnamoorthy",
+  "published": "2026-12-31T01:57:34.000Z",
+  "fetched": "2027-01-01T03:53:23.746578Z",
+  "snippet": "The optimal homologous cycle problem (OHCP) asks for a minimum-weight $d$-cycle homologous to a given $d$-cycle $z$ in a simplicial complex $K$; the simplicial flat norm (SFN) also charges, at a scale $λ$, for the volume of the $(d+1)$-chain that realizes the homology. Over the integers and in codim…",
+  "ai": {
+   "summary": "该论文研究整数系数、余维一情形下的最优同调圈问题（OHCP）与单纯形平坦范数（SFN），证明在可定向弱 (d+1)-伪流形上二者都是对偶图加一个节点上的最小费用循环的线性规划对偶。最优链对应节点势与约化费用，因此可用近线性时间的最小费用流算法求解。对于嵌入 R^{d+1} 的复形，SFN 等价于对绕数做 L^1 保真度的全变差最小化，并借助 Hochbaum 阈值定理把最优同调圈表示为至多 β_d 个嵌套最小割的加权和。",
+   "points": [
+    "明确给出最优同调与网络流之间的对应关系，使 OHCP 和 SFN 可归约为最小费用循环问题。",
+    "最优链可由节点势与约化费用读出，从而适用近线性时间的最小费用流算法。",
+    "在嵌入 R^{d+1} 的复形上，SFN 等价于对绕数做 L^1 保真度的全变差最小化。",
+    "最优同调圈可表示为至多 β_d 个嵌套最小割按绕数间隙加权求和，并讨论了与早期源汇网络构造一致的条件。"
+   ],
+   "tags": [
+    "计算几何",
+    "网格处理",
+    "几何鲁棒性"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "f63b0863694e",
+  "url": "https://arxiv.org/abs/2612.49533",
+  "title": "Mayer-Vietoris and Stability of Planar Spline Dimensions",
+  "source": "arXiv cs.CG 计算几何",
+  "topic": "geometry",
+  "author": "Yicheng Xiao",
+  "published": "2026-12-31T01:09:25.000Z",
+  "fetched": "2027-01-01T03:53:23.746578Z",
+  "snippet": "We develop a degree-wise sheaf and Mayer-Vietoris method for dimension defects of bivariate polynomial splines on a straight-line triangulated disk. Following Yuan's face-poset framework, we place truncated polynomial modules on triangles, edge quotients, and vertex quotients of the lower Alexandrov…",
+  "ai": {
+   "summary": "本文针对平面直线三角剖分上的二元多项式样条空间，提出按次数分层的层论与 Mayer-Vietoris 方法，刻画样条维数缺陷。作者在三角形、边商与顶点商上放置截断多项式模，使全局截面恢复普通样条空间，并用限制-差映射控制子复形覆盖的粘合。在 U、V 的一阶上同调于次数 d 消失的假设下，核为全局样条空间、余核为一阶障碍群；借助对偶胞腔识别，该障碍与 Billera-Schenck-Stillman 复形的一阶同调及 Schumaker 修正逐次一致。进一步用边界导向分片过滤复形，得到障碍的过滤与最后非零修正次数的界，并说明该次数即有限长修正模的正则性、稳定化从下一次数开始。",
+   "points": [
+    "用层论与 Mayer-Vietoris 覆盖把样条维数缺陷转化为限制-差映射的核与余核，并显式保留无环性与对偶性假设。",
+    "在给定对偶胞腔识别下，障碍群与 Billera-Schenck-Stillman 复形的一阶同调及 Schumaker 修正逐次一致。",
+    "通过边界导向分片过滤复形，界定最后非零修正次数，并给出修正模正则性与稳定化起点。",
+    "将部分几何跳跃问题化为精确秩计算，并以 Wu-Deng、Zheng-Deng-Wu 族作为基准算例。"
+   ],
+   "tags": [
+    "计算几何",
+    "NURBS",
+    "几何鲁棒性"
+   ],
+   "relevance": 3,
+   "level": "专业"
+  }
+ },
+ {
+  "id": "aafdf2b9d344",
+  "url": "https://arxiv.org/abs/2612.49473",
+  "title": "DistribINR: Multi-scale Distribution Modeling Through Implicit Neural Representation",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Zhimin Li",
+  "published": "2026-12-30T23:17:42.000Z",
+  "fetched": "2027-01-01T03:53:30.552933Z",
+  "snippet": "Implicit neural representations (INRs) are becoming an effective way of compactly representing large-scale scientific volume data. However, scientific analysis and visualization often ask where values or features of interest occur, yet point-wise INRs cannot summarize a region directly, requiring th…",
+  "ai": {
+   "summary": "DistribINR 针对隐式神经表示（INR）只能逐点查询、无法直接概括空间区域数值分布的问题，提出一种多尺度分布建模框架，使 INR 能按需查询任意空间块的数值分布。该方法利用区域分布预测作为统计摘要，并指导高效的数据查询与特征搜索，从而显著减少感兴趣区域的推理查询次数。作者分析了区域分布建模的挑战与性质，并在值域查询、自适应体数据重建、时间自适应细化、基于分布的特征跟踪和重建不确定性估计等用例中验证了有效性，同时展示了该方法对不同 INR 架构的泛化能力。",
+   "points": [
+    "提出 DistribINR，使 INR 可同时支持逐点数值查询与空间块数值分布查询。",
+    "区域分布预测可作为统计摘要并引导查询，大幅减少感兴趣区域的推理次数。",
+    "在值域查询、自适应体数据重建、特征跟踪等用例中取得 4.3x 至 1560.9x 的加速。",
+    "方法可泛化到不同 INR 架构，并支持重建不确定性估计。"
+   ],
+   "tags": [
+    "神经渲染",
+    "网格处理",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "70e19d690235",
+  "url": "https://arxiv.org/abs/2612.49472",
+  "title": "ScoutNVS: Learning Where to Look for Long-Context Real-Time View Synthesis",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Youngrae Kim",
+  "published": "2026-12-30T23:17:04.000Z",
+  "fetched": "2027-01-01T03:53:30.552933Z",
+  "snippet": "Online novel view synthesis (NVS) renders a scene from a synthetic viewpoint using only the frames observed so far. When a camera operates continuously (e.g., AR/VR headsets or mobile robots) this context can grow long. Each new frame may reveal surfaces that were previously occluded. Most methods o…",
+  "ai": {
+   "summary": "ScoutNVS 针对在线新视角合成（NVS）中上下文不断增长的问题，提出一种近实时的流式模型：低分辨率的“scout”处理每一帧，并利用其注意力模式从已存储帧中选出少量区域，再由高分辨率模型渲染目标视角。由于所选区域数量固定，高分辨率渲染成本不随上下文长度增长。实验表明，随着上下文增长，效果持续提升，并能恢复数百帧前观察到的内容，在 512² 分辨率下达到 25–30 FPS。",
+   "points": [
+    "用低分辨率 scout 的注意力模式定位需要的高分辨率区域，避免全量处理长上下文",
+    "固定数量的选中区域使高分辨率渲染开销与上下文长度解耦",
+    "上下文越长效果越好，可回溯数百帧前的观测内容",
+    "512² 下达到 25–30 FPS 的近实时性能"
+   ],
+   "tags": [
+    "神经渲染",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "进阶"
+  }
+ },
+ {
+  "id": "e74e14737e50",
+  "url": "https://arxiv.org/abs/2612.49288",
+  "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+  "source": "arXiv cs.GR 图形学",
+  "topic": "rendering",
+  "author": "Chong Zeng",
+  "published": "2026-12-30T19:58:55.000Z",
+  "fetched": "2027-01-01T03:53:30.552933Z",
+  "snippet": "Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generating them automatically is a challenging problem that involves both discrete program design and continuous parameter fitting. We introduce Mat…",
+  "ai": {
+   "summary": "MatDuet 提出从单张材质图像或文本提示自动生成可执行程序化材质（procedural shader）的流程。它先用微调的视频生成模型充当“虚拟测角反射仪”，在指定光照与视角下生成 81 帧序列，并挑选 6 个正面重光照与 6 个斜视角作为目标。随后交替进行离散与连续优化：编码 agent 编写 Blender 程序并声明连续参数，可微渲染器在固定程序结构下拟合参数，再将残差与视觉批评反馈给 agent 以修订程序。输出为分辨率无关、可编辑的 Blender 源码，在合成材质、Blender/Substance 材质与真实照片上 LPIPS 相对最强基线降低 9.3–26.1%。",
+   "points": [
+    "用微调视频生成模型合成多光照多视角图像，替代真实测角反射仪采集材质外观。",
+    "编码 agent 与可微渲染器交替优化：agent 负责程序结构，渲染器负责连续参数拟合。",
+    "拟合残差与视觉批评回传 agent，形成闭环的程序修订与 agentic 搜索。",
+    "输出分辨率无关的 Blender 程序化材质源码，可继续渲染与编辑。"
+   ],
+   "tags": [
+    "PBR",
+    "着色器",
+    "神经渲染",
+    "性能优化"
+   ],
+   "relevance": 2,
+   "level": "专业"
+  }
+ }
+]
