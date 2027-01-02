@@ -2365,32 +2365,33 @@
   }
  },
  {
-  "id": "c3b55d004048",
-  "url": "https://www.youtube.com/watch?v=MFgptB5tpxk",
-  "title": "Siggraph 2026: smolder real-time volumetric effect rendering in glacier & 007 first light (Advances)",
+  "id": "258f568e0fde",
+  "url": "https://bkaradzic.github.io/posts/memory-management/",
+  "title": "Blocks with ownership: a novel approach to CPU and GPU memory in C++",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-23T04:00:00.000Z",
   "fetched": "2026-11-25T14:46:16.969422Z",
-  "snippet": "• presents Smolder, a real-time volumetric effect rendering framework\n• uses Moment-based Order Independent Transparency (MBI) for shadows and transmittance\n• custom OpenVDB-based runtime density format integrated with lighting and volumetric fog\n• presents how cross-target hardware scaling is approached",
+  "snippet": "• presents bx::Blk, a 24-byte non-copyable block handle storing a 64-bit pointer or GPU offset, size, alignment, last operation, and an 8-bit allocator handle\n• unifies CPU and GPU sub-allocation by keeping allocator bookkeeping inside the block rather than memory headers\n• presents how multiple allocators can be used to manage VkDeviceMemory or ID3D12Heaps",
   "via": {
    "title": "Graphics Programming weekly - Issue 464 - November 23rd, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-464/"
   },
   "ai": {
-   "summary": "该演讲介绍 Smolder，一个实时体积特效渲染框架，用于《冰川》与《007 First Light》等游戏。核心方法包括基于矩的 Order Independent Transparency（MBI）处理阴影与透射率，以及自定义的 OpenVDB 运行时密度格式，并与光照和体积雾集成；同时讨论了跨目标硬件的缩放策略。内容属于通用实时体积渲染技术，与 CAD 几何内核及 CAD 渲染的核心主题关联较弱。",
+   "summary": "文章介绍 bx::Blk，一个 24 字节、不可拷贝的内存块句柄，将指针或 GPU 偏移、大小、对齐、最后操作和分配器句柄统一封装，把分配器元数据从内存头部移到块本身，从而统一 CPU 与 GPU 的子分配。它回顾了可组合分配器的历史（Vmalloc、Heap Layers、Alexandrescu 的 Blk 提案），并展示如何用多个分配器管理 VkDeviceMemory 或 ID3D12Heaps。核心价值在于提供一种更安全、可组合且同时覆盖 CPU/GPU 内存的分配抽象。",
    "points": [
-    "提出 Smolder 实时体积特效框架，用于游戏中的烟雾、雾等体积效果。",
-    "使用 Moment-based Order Independent Transparency（MBI）计算体积阴影与透射率。",
-    "采用自定义 OpenVDB 运行时密度格式，并与光照、体积雾管线集成。",
-    "讨论跨目标硬件的性能缩放方案，偏向游戏引擎工程实践。"
+    "bx::Blk 用 24 字节块句柄替代裸指针，携带大小、对齐、分配器来源和最后操作信息，避免在内存头部存储元数据。",
+    "块不可拷贝且能检测重复释放，无效时给出原因，并统一描述 CPU 内存与 GPU 偏移内存。",
+    "设计继承自 Alexandrescu 2015 年的可组合分配器思想，并扩展到 GPU 子分配场景。",
+    "配套提供可组合分配器、分配调试、内存跟踪和通用堆，可用于管理 Vulkan/D3D12 的显存堆。"
    ],
    "tags": [
-    "渲染管线",
+    "GPU驱动渲染",
     "性能优化",
-    "全局光照"
+    "Vulkan",
+    "D3D12"
    ],
-   "relevance": 2,
+   "relevance": 3,
    "level": "进阶"
   }
  },
@@ -2638,33 +2639,32 @@
   }
  },
  {
-  "id": "258f568e0fde",
-  "url": "https://bkaradzic.github.io/posts/memory-management/",
-  "title": "Blocks with ownership: a novel approach to CPU and GPU memory in C++",
+  "id": "c3b55d004048",
+  "url": "https://www.youtube.com/watch?v=MFgptB5tpxk",
+  "title": "Siggraph 2026: smolder real-time volumetric effect rendering in glacier & 007 first light (Advances)",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-23T04:00:00.000Z",
   "fetched": "2026-11-25T14:46:16.969422Z",
-  "snippet": "• presents bx::Blk, a 24-byte non-copyable block handle storing a 64-bit pointer or GPU offset, size, alignment, last operation, and an 8-bit allocator handle\n• unifies CPU and GPU sub-allocation by keeping allocator bookkeeping inside the block rather than memory headers\n• presents how multiple allocators can be used to manage VkDeviceMemory or ID3D12Heaps",
+  "snippet": "• presents Smolder, a real-time volumetric effect rendering framework\n• uses Moment-based Order Independent Transparency (MBI) for shadows and transmittance\n• custom OpenVDB-based runtime density format integrated with lighting and volumetric fog\n• presents how cross-target hardware scaling is approached",
   "via": {
    "title": "Graphics Programming weekly - Issue 464 - November 23rd, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-464/"
   },
   "ai": {
-   "summary": "文章介绍 bx::Blk，一个 24 字节、不可拷贝的内存块句柄，将指针或 GPU 偏移、大小、对齐、最后操作和分配器句柄统一封装，把分配器元数据从内存头部移到块本身，从而统一 CPU 与 GPU 的子分配。它回顾了可组合分配器的历史（Vmalloc、Heap Layers、Alexandrescu 的 Blk 提案），并展示如何用多个分配器管理 VkDeviceMemory 或 ID3D12Heaps。核心价值在于提供一种更安全、可组合且同时覆盖 CPU/GPU 内存的分配抽象。",
+   "summary": "该演讲介绍 Smolder，一个实时体积特效渲染框架，用于《冰川》与《007 First Light》等游戏。核心方法包括基于矩的 Order Independent Transparency（MBI）处理阴影与透射率，以及自定义的 OpenVDB 运行时密度格式，并与光照和体积雾集成；同时讨论了跨目标硬件的缩放策略。内容属于通用实时体积渲染技术，与 CAD 几何内核及 CAD 渲染的核心主题关联较弱。",
    "points": [
-    "bx::Blk 用 24 字节块句柄替代裸指针，携带大小、对齐、分配器来源和最后操作信息，避免在内存头部存储元数据。",
-    "块不可拷贝且能检测重复释放，无效时给出原因，并统一描述 CPU 内存与 GPU 偏移内存。",
-    "设计继承自 Alexandrescu 2015 年的可组合分配器思想，并扩展到 GPU 子分配场景。",
-    "配套提供可组合分配器、分配调试、内存跟踪和通用堆，可用于管理 Vulkan/D3D12 的显存堆。"
+    "提出 Smolder 实时体积特效框架，用于游戏中的烟雾、雾等体积效果。",
+    "使用 Moment-based Order Independent Transparency（MBI）计算体积阴影与透射率。",
+    "采用自定义 OpenVDB 运行时密度格式，并与光照、体积雾管线集成。",
+    "讨论跨目标硬件的性能缩放方案，偏向游戏引擎工程实践。"
    ],
    "tags": [
-    "GPU驱动渲染",
+    "渲染管线",
     "性能优化",
-    "Vulkan",
-    "D3D12"
+    "全局光照"
    ],
-   "relevance": 3,
+   "relevance": 2,
    "level": "进阶"
   }
  },
@@ -4761,33 +4761,31 @@
   }
  },
  {
-  "id": "c8676ae60766",
-  "url": "https://www.jacktollenaar.top/articles/split-rc.html",
-  "title": "Split Radiance Cascades",
+  "id": "0fe388cf8c03",
+  "url": "https://arxiv.org/abs/2611.13677",
+  "title": "Deformable Texture Maps: Compiling Dynamic Microgeometry into Neural Textures",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-15T04:00:00.000Z",
   "fetched": "2026-11-23T12:05:14.671630Z",
-  "snippet": "• adapts the radiance cascades technique for 3D global illumination\n• allocates sparse probes on visible surfaces and splits traced rays into distance intervals\n• details hash-table probe allocation, directional radiance bins, and probe LODs for controlling memory and quality",
+  "snippet": "• introduces Deformable Texture Maps, a compact neural texture that maps texture coordinates and local deformation\n• caches these maps in persistent texture space and selectively updates them as deformation changes\n• demonstrates the representation on deforming yarn textiles, capturing changing geometry and occlusion",
   "via": {
    "title": "Graphics Programming weekly - Issue 463 - November 15th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-463/"
   },
   "ai": {
-   "summary": "文章介绍 Split Radiance Cascades 技术，将 Radiance Cascades 全局光照方法扩展到 3D 场景。核心改动是仅在可见表面通过屏幕空间深度重建世界位置，用哈希表稀疏分配探针，避免 3D 网格探针的立方级内存开销；同时将追踪光线按距离区间拆分到不同级联，并利用探针 LOD 控制内存与质量。文中给出了探针分配、方向辐射分箱和间接绘制等实现细节。",
+   "summary": "该论文提出 Deformable Texture Maps，一种紧凑的神经纹理表示，将纹理坐标与局部变形映射到持久纹理空间中，并随变形变化选择性更新缓存。作者在变形纱线织物上演示了该表示，能够捕捉随变形变化的几何与遮挡关系。核心贡献在于用神经纹理把动态微观几何编译进纹理空间，避免每帧重建高精度几何。",
    "points": [
-    "利用屏幕空间深度重建世界位置，在可见表面按体素网格稀疏分配探针，用哈希表管理，大幅降低 3D 探针内存。",
-    "通过 AppendBuffer 记录活跃探针，为后续级联的间接绘制提供列表，避免逐像素重复遍历。",
-    "将追踪光线按距离区间拆分为多个级联，每个级联使用不同分辨率与方向数，结合 penumbra 假设优化采样。",
-    "探针 LOD 与方向辐射分箱用于在内存和全局光照质量之间取得平衡。"
+    "将纹理坐标与局部变形共同映射到持久纹理空间，实现紧凑的神经纹理表示。",
+    "随变形选择性更新纹理缓存，而非每帧全量重建。",
+    "在变形纱线织物上验证，可捕捉变化的几何与遮挡。",
+    "属于神经纹理与微观几何表示方向，与 CAD 渲染管线关联较间接。"
    ],
    "tags": [
-    "全局光照",
-    "GPU驱动渲染",
-    "LOD",
-    "性能优化"
+    "神经渲染",
+    "渲染管线"
    ],
-   "relevance": 3,
+   "relevance": 2,
    "level": "专业"
   }
  },
@@ -4910,31 +4908,33 @@
   }
  },
  {
-  "id": "0fe388cf8c03",
-  "url": "https://arxiv.org/abs/2611.13677",
-  "title": "Deformable Texture Maps: Compiling Dynamic Microgeometry into Neural Textures",
+  "id": "c8676ae60766",
+  "url": "https://www.jacktollenaar.top/articles/split-rc.html",
+  "title": "Split Radiance Cascades",
   "source": "Graphics Programming Weekly",
   "topic": "rendering",
   "published": "2026-11-15T04:00:00.000Z",
   "fetched": "2026-11-23T12:05:14.671630Z",
-  "snippet": "• introduces Deformable Texture Maps, a compact neural texture that maps texture coordinates and local deformation\n• caches these maps in persistent texture space and selectively updates them as deformation changes\n• demonstrates the representation on deforming yarn textiles, capturing changing geometry and occlusion",
+  "snippet": "• adapts the radiance cascades technique for 3D global illumination\n• allocates sparse probes on visible surfaces and splits traced rays into distance intervals\n• details hash-table probe allocation, directional radiance bins, and probe LODs for controlling memory and quality",
   "via": {
    "title": "Graphics Programming weekly - Issue 463 - November 15th, 2026",
    "url": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-463/"
   },
   "ai": {
-   "summary": "该论文提出 Deformable Texture Maps，一种紧凑的神经纹理表示，将纹理坐标与局部变形映射到持久纹理空间中，并随变形变化选择性更新缓存。作者在变形纱线织物上演示了该表示，能够捕捉随变形变化的几何与遮挡关系。核心贡献在于用神经纹理把动态微观几何编译进纹理空间，避免每帧重建高精度几何。",
+   "summary": "文章介绍 Split Radiance Cascades 技术，将 Radiance Cascades 全局光照方法扩展到 3D 场景。核心改动是仅在可见表面通过屏幕空间深度重建世界位置，用哈希表稀疏分配探针，避免 3D 网格探针的立方级内存开销；同时将追踪光线按距离区间拆分到不同级联，并利用探针 LOD 控制内存与质量。文中给出了探针分配、方向辐射分箱和间接绘制等实现细节。",
    "points": [
-    "将纹理坐标与局部变形共同映射到持久纹理空间，实现紧凑的神经纹理表示。",
-    "随变形选择性更新纹理缓存，而非每帧全量重建。",
-    "在变形纱线织物上验证，可捕捉变化的几何与遮挡。",
-    "属于神经纹理与微观几何表示方向，与 CAD 渲染管线关联较间接。"
+    "利用屏幕空间深度重建世界位置，在可见表面按体素网格稀疏分配探针，用哈希表管理，大幅降低 3D 探针内存。",
+    "通过 AppendBuffer 记录活跃探针，为后续级联的间接绘制提供列表，避免逐像素重复遍历。",
+    "将追踪光线按距离区间拆分为多个级联，每个级联使用不同分辨率与方向数，结合 penumbra 假设优化采样。",
+    "探针 LOD 与方向辐射分箱用于在内存和全局光照质量之间取得平衡。"
    ],
    "tags": [
-    "神经渲染",
-    "渲染管线"
+    "全局光照",
+    "GPU驱动渲染",
+    "LOD",
+    "性能优化"
    ],
-   "relevance": 2,
+   "relevance": 3,
    "level": "专业"
   }
  },
@@ -5392,9 +5392,9 @@
   }
  },
  {
-  "id": "478c2f46545c",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v30.0.2",
-  "title": "wgpu-core-v30.0.2",
+  "id": "73d4b958efa0",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v30.0.2",
+  "title": "wgpu-types-v30.0.2",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -5402,18 +5402,21 @@
   "fetched": "2026-11-23T12:05:13.655237Z",
   "snippet": "Release v30.0.2",
   "ai": {
-   "summary": "这是 wgpu-core 的补丁版本发布（v30.0.2），但发布页面未能加载出具体变更内容，正文只有 GitHub 的签名验证与标签选择界面，没有可读的更新说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层，wgpu-core 是其核心校验与资源管理层，支撑 WebGPU 及 Vulkan/D3D12/Metal 后端。由于缺少实际 changelog，无法判断本次修复涉及几何建模还是渲染管线细节。",
+   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v30.0.2 版本发布说明，但发布页正文没有提供任何变更内容，只有 GitHub 的签名验证和标签比较界面。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal 和 WebGPU 后端；wgpu-types 是其共享类型定义 crate。由于缺少实际的变更日志，无法判断本次发布是否涉及渲染管线或几何相关改动。",
    "points": [
-    "发布为 wgpu-core v30.0.2 补丁版本，由 Connor Fitzgerald 签名提交",
-    "页面正文未加载出变更日志，无法获知具体修复内容",
-    "wgpu-core 是 WebGPU 在 Rust 中的核心实现，可映射到 Vulkan/D3D12/Metal 后端"
+    "发布对象是 wgpu 的 wgpu-types crate，版本号 v30.0.2",
+    "发布说明正文为空，未列出任何新增功能或修复",
+    "wgpu 是 Rust 的跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU",
+    "与 CAD 几何内核及 CAD 渲染主题无直接内容关联"
    ],
    "tags": [
+    "版本发布",
     "WebGPU",
-    "版本发布"
+    "Vulkan",
+    "D3D12"
    ],
    "relevance": 2,
-   "level": "进阶"
+   "level": "入门"
   }
  },
  {
@@ -5496,9 +5499,9 @@
   }
  },
  {
-  "id": "73d4b958efa0",
-  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-types-v30.0.2",
-  "title": "wgpu-types-v30.0.2",
+  "id": "478c2f46545c",
+  "url": "https://github.com/gfx-rs/wgpu/releases/tag/wgpu-core-v30.0.2",
+  "title": "wgpu-core-v30.0.2",
   "source": "wgpu Releases",
   "topic": "general",
   "author": "cwfitzgerald",
@@ -5506,21 +5509,18 @@
   "fetched": "2026-11-23T12:05:13.655237Z",
   "snippet": "Release v30.0.2",
   "ai": {
-   "summary": "这是 wgpu 项目 wgpu-types 子 crate 的 v30.0.2 版本发布说明，但发布页正文没有提供任何变更内容，只有 GitHub 的签名验证和标签比较界面。wgpu 是 Rust 生态的跨平台 GPU 抽象层，支持 Vulkan、D3D12、Metal 和 WebGPU 后端；wgpu-types 是其共享类型定义 crate。由于缺少实际的变更日志，无法判断本次发布是否涉及渲染管线或几何相关改动。",
+   "summary": "这是 wgpu-core 的补丁版本发布（v30.0.2），但发布页面未能加载出具体变更内容，正文只有 GitHub 的签名验证与标签选择界面，没有可读的更新说明。wgpu 是 Rust 生态的跨平台 GPU 抽象层，wgpu-core 是其核心校验与资源管理层，支撑 WebGPU 及 Vulkan/D3D12/Metal 后端。由于缺少实际 changelog，无法判断本次修复涉及几何建模还是渲染管线细节。",
    "points": [
-    "发布对象是 wgpu 的 wgpu-types crate，版本号 v30.0.2",
-    "发布说明正文为空，未列出任何新增功能或修复",
-    "wgpu 是 Rust 的跨平台 GPU 抽象层，支持 Vulkan/D3D12/Metal/WebGPU",
-    "与 CAD 几何内核及 CAD 渲染主题无直接内容关联"
+    "发布为 wgpu-core v30.0.2 补丁版本，由 Connor Fitzgerald 签名提交",
+    "页面正文未加载出变更日志，无法获知具体修复内容",
+    "wgpu-core 是 WebGPU 在 Rust 中的核心实现，可映射到 Vulkan/D3D12/Metal 后端"
    ],
    "tags": [
-    "版本发布",
     "WebGPU",
-    "Vulkan",
-    "D3D12"
+    "版本发布"
    ],
    "relevance": 2,
-   "level": "入门"
+   "level": "进阶"
   }
  },
  {
@@ -9214,16 +9214,6 @@
   "snippet": "A friend recently learned about Proebsting’s law and mentioned it to me off hand. If you aren’t aware, Proebsting’s law states: Compiler Advances Double Computing Power Every 18 Years Which is to say, if you upgrade your compiler every 18 years, you would expect on average your code to double in per…"
  },
  {
-  "id": "7245a0fb3a87",
-  "url": "https://therealmjp.github.io/posts/shader-permutations-part2/",
-  "title": "The Shader Permutation Problem - Part 2: How Do We Fix It?",
-  "source": "MJP 博客",
-  "topic": "rendering",
-  "published": "2021-10-11T00:00:00.000Z",
-  "fetched": "2026-11-23T12:05:14.644312Z",
-  "snippet": "Pictured above: Paul Atreides visualizing his full tree of shader permutations and regretting his decisions If you’ve read the previous article then you hopefully have a decent understanding of how shader permutations ended up being such a common issue. The good news is that there is some hope for t…"
- },
- {
   "id": "cdd7c3eac693",
   "url": "https://therealmjp.github.io/posts/shader-permutations-part1/",
   "title": "The Shader Permutation Problem - Part 1: How Did We Get Here?",
@@ -9232,6 +9222,16 @@
   "published": "2021-10-11T00:00:00.000Z",
   "fetched": "2026-11-23T12:05:14.644312Z",
   "snippet": "It is no secret that we tend to have a bit of a problem with shader permutations in real-time graphics. It’s such a bad problem that it not only affects graphics programmers, but also trickles down to all of the other content creators that use an engine. If you don’t believe me, just go ahead and se…"
+ },
+ {
+  "id": "7245a0fb3a87",
+  "url": "https://therealmjp.github.io/posts/shader-permutations-part2/",
+  "title": "The Shader Permutation Problem - Part 2: How Do We Fix It?",
+  "source": "MJP 博客",
+  "topic": "rendering",
+  "published": "2021-10-11T00:00:00.000Z",
+  "fetched": "2026-11-23T12:05:14.644312Z",
+  "snippet": "Pictured above: Paul Atreides visualizing his full tree of shader permutations and regretting his decisions If you’ve read the previous article then you hopefully have a decent understanding of how shader permutations ended up being such a common issue. The good news is that there is some hope for t…"
  },
  {
   "id": "c5d78a4144eb",
